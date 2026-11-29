@@ -446,7 +446,7 @@
     }
 }
 
-/* View Transition API — theme toggle animation */
+/* View Transition API: the default cross-fade is off; ThemeSwitch runs its own fade on ::view-transition-new(root) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
