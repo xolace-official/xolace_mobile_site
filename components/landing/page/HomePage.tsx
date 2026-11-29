@@ -3,6 +3,7 @@ import { Hero } from "@/components/landing/hero/hero"
 import { ProblemSection } from "@/components/landing/problem-section"
 import { SmoothScroll } from "@/components/shared/smooth-scroll"
 import { MobileDownloadBar } from "@/components/shared/mobile-download-bar"
+import { homeJsonLd } from "@/lib/structured-data"
 
 const HowItWorks = dynamic(() =>
   import("@/components/landing/how-it-works/how-it-works").then((m) => ({
@@ -45,6 +46,13 @@ export function HomePage() {
     <SmoothScroll>
       {/* clip, not hidden: hidden makes <main> a scroll container and breaks the pinned phone in How it works */}
       <main className="relative overflow-clip">
+        <script
+          type="application/ld+json"
+          // Escape "<" so no value can ever close the script tag
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c"),
+          }}
+        />
         <Hero />
         <ProblemSection />
         <HowItWorks />

@@ -8,37 +8,38 @@ import { Reddit } from "@/components/socials/reddit-icon"
 import { CrisisLineInline } from "@/components/shared/crisis-lines"
 import { DANGER_LINE } from "@/lib/crisis-resources"
 import { ProductHuntBadge } from "@/components/shared/product-hunt-badge"
+import { SOCIAL_URLS } from "@/lib/socials"
 
 type NavLink = { label: string; href: string; external?: boolean }
 
 const socials = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/xolace-inc/",
+    href: SOCIAL_URLS.linkedin,
     icon: <LinkedIn className="size-5" />,
     color: undefined,
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/xolaceinc/",
+    href: SOCIAL_URLS.instagram,
     icon: <Instagram className="size-5" />,
     color: undefined,
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@talk.with.xolace",
+    href: SOCIAL_URLS.tiktok,
     icon: <TikTokLight className="size-5" fill="currentColor" />,
     color: "currentColor",
   },
   {
     label: "Reddit",
-    href: "https://www.reddit.com/r/Xolace/",
+    href: SOCIAL_URLS.reddit,
     icon: <Reddit className="size-5" />,
     color: undefined,
   },
   {
     label: "WhatsApp",
-    href: "https://whatsapp.com/channel/0029Vb68RgXGpLHPmY1pL73s",
+    href: SOCIAL_URLS.whatsapp,
     icon: <WhatsApp className="size-5" />,
     color: undefined,
   },

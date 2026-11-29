@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import { Reveal } from "@/components/shared/reveal"
 
 // The one type scale for the document pages (manifesto, pricing, safety): medium-weight headings, tight tracking, left-aligned.
 // Server components on purpose, so client sections can import them without crossing the client boundary.
@@ -37,8 +38,8 @@ export function SectionHeading({ children, className, id }: TextProps) {
     <h2
       id={id}
       className={cn(
-        // 32px phones, 48px tablet, 56px desktop: always one step under the home hero (40 / 56 / 72px)
-        "text-[2rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.05] lg:text-[3.5rem] lg:tracking-[-0.025em]",
+        // 36px phones, 48px tablet, 56px desktop: always one step under the home hero (40 / 56 / 72px)
+        "text-[2.25rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.05] lg:text-[3.5rem] lg:tracking-[-0.025em]",
         className
       )}
     >
@@ -154,8 +155,8 @@ type SectionProps = {
   children: ReactNode
 }
 
-// The wrapper every section uses: the site's section padding, a content width, an optional SectionHeader, and the
-// standard gap before the content. Build sections with this instead of hand-typing padding, widths or gaps.
+// The wrapper every section uses: the site's section padding, a content width, an optional SectionHeader (which rises
+// into place via Reveal the first time it's seen), and the standard gap before the content. Build sections with this instead of hand-typing padding, widths or gaps.
 export function Section({
   id,
   title,
@@ -177,14 +178,15 @@ export function Section({
       <div className={cn(sectionWidths[width], "relative z-10")}>
         {title ? (
           <>
-            <SectionHeader
-              id={titleId}
-              title={title}
-              description={description}
-              eyebrow={eyebrow}
-              align={align}
-              className={headerClassName}
-            />
+            <Reveal className={headerClassName}>
+              <SectionHeader
+                id={titleId}
+                title={title}
+                description={description}
+                eyebrow={eyebrow}
+                align={align}
+              />
+            </Reveal>
             <div className={sectionContentGap}>{children}</div>
           </>
         ) : (

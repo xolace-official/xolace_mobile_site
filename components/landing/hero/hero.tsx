@@ -4,6 +4,7 @@
 // the visitor's words (a 22rem column; the 96px gap gives the beam into the Fire room to read as a line) beam across into the Fire and fan out to the day's
 // four Kindlings from the shelf of five. The 39rem cap keeps the pipeline at the width it was designed at.
 import { createRef, useRef, useState } from "react"
+import { m as motion, useInView, useScroll, useTransform } from "motion/react"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { HeroGlow, Section } from "@/components/shared/ledger"
 import { KINDLINGS } from "@/lib/kindlings"
@@ -31,13 +32,31 @@ const shelfNames = new Intl.ListFormat("en", { type: "conjunction" }).format(
 )
 
 export function Hero() {
-  const { stage, pass, still } = usePipelineLoop()
+  const containerRef = useRef<HTMLDivElement>(null)
+  // The pipeline plays only while it's on screen: no timers or pulses running behind the hero, and the first
+  // pass starts when people actually reach it
+  const inView = useInView(containerRef, { amount: 0.3 })
+  const [started, setStarted] = useState(false)
+  if (inView && !started) setStarted(true)
+  const { stage, pass, still } = usePipelineLoop(inView)
+
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
+  // A function, not a [0, 0.8] → [1, 0.3] range: motion hands range-mapped opacity to the browser's native scroll
+  // timeline, which measures the whole page instead of the hero, so the fade barely moved
+  const heroOpacity = useTransform(
+    scrollYProgress,
+    (p) => 1 - Math.min(p / 0.8, 1) * 0.7
+  )
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -40])
   const scenario = scenarioFor(pass)
   const chosen = scenario.lit
   // Server renders the desktop row; phones re-measure into a column after hydration
   const axis = useMediaQuery("(min-width: 1024px)", true) ? "x" : "y"
 
-  const containerRef = useRef<HTMLDivElement>(null)
   const shareRef = useRef<HTMLDivElement>(null)
   const fireRef = useRef<HTMLDivElement>(null)
   const forkRef = useRef<HTMLDivElement>(null)
@@ -66,20 +85,27 @@ export function Hero() {
   return (
     <>
       {/* The hero is the message alone, filling the first screen; the animation is its own section below */}
-      <section className="section-spacing relative flex min-h-svh flex-col items-center justify-center overflow-hidden">
+      <section
+        ref={heroRef}
+        className="section-spacing relative flex min-h-svh flex-col items-center justify-center overflow-hidden"
+      >
         {/* The same single, still glow as the other pages' heroes: no moving light beams */}
         <HeroGlow />
         {/* mt-16 offsets the fixed 64px navbar, so the content sits centred in the visible screen */}
-        <div className="section-container-wide relative z-10 mt-16 w-full">
+        {/* As you scroll past, the message eases back (fades, rises) so the eye moves on; off under reduced motion */}
+        <motion.div
+          style={still ? undefined : { opacity: heroOpacity, y: heroY }}
+          className="section-container-wide relative z-10 mt-16 w-full"
+        >
           <HeroCopy flowId={FLOW_ID} />
-        </div>
+        </motion.div>
       </section>
 
       {/* scroll-mt-16 keeps the section clear of the fixed 64px navbar when "How it works" scrolls here */}
       <Section
         id={FLOW_ID}
-        title="Half a sentence is enough."
-        description="Say it however it comes. Xolace hears what's underneath, then finds what helps today."
+        title="Understood, then supported."
+        description="The Fire names what's underneath. Kindling gives you support made for it."
         className="scroll-mt-16 overflow-hidden"
         // Starts on the animation's left edge: its 28rem (max-w-md) column on tablets, the 67rem row on desktop
         // (22rem + the 6rem gap + 39rem)
@@ -146,7 +172,8 @@ export function Hero() {
           <div className="relative z-10 lg:flex lg:justify-end">
             <ShareLine
               ref={shareRef}
-              key={`share-${pass}`}
+              // Remounts when the pipeline first comes into view, so the typing starts in front of the visitor
+              key={`share-${pass}-${started}`}
               text={scenario.share}
               still={still}
             />

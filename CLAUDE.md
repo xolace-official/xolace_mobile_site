@@ -147,7 +147,7 @@ The site is being redesigned section by section (branch `feat-site-redesign`) to
 |------|--------------------------|------------------|-------------------|
 | Page title (one `h1` per page) | `DisplayHeading` | 40px → 56px (md) → 64px (lg) | medium, −0.025em → −0.03em |
 | Home hero title (home page only) | `DisplayHeading` + `lg:text-[4.5rem]`, its `Lead` + `lg:text-2xl` | 40px → 56px (md) → 72px (lg); subtitle 24px on lg | medium, −0.03em |
-| Section title (`h2`) | `SectionHeading` | 32px → 48px (md) → 56px (lg) | medium, −0.02em → −0.025em |
+| Section title (`h2`) | `SectionHeading` | 36px → 48px (md) → 56px (lg) | medium, −0.02em → −0.025em |
 | Card / item title (`h3`) | `CardHeading` | 20px → 26px | medium, −0.01em |
 | Subtitle under a title | `Lead` | 18px → 22px, muted | regular |
 | Running text | `Body` | 16px → 17px, muted, `leading-relaxed` | regular |
@@ -163,7 +163,7 @@ The site is being redesigned section by section (branch `feat-site-redesign`) to
 - Headings are `font-medium`. Never `font-semibold` or `font-bold` on a heading.
 - Headings get `text-balance`. Running text stays under ~65 characters: `max-w-2xl` for `Lead` and `Body`, `max-w-3xl` for `DisplayHeading`.
 - If a size you need isn't in the table, ask before adding one. Don't invent `text-[2.2rem]`.
-- The home hero is the one place titles go bigger than the table's page title (72px on desktop, chosen by the user), so it always stays above the section titles (32 / 48 / 56px). On phones it can't grow past 40px and keep its three-line limit. Agreed exception: the landing hero headline also drops to 36px below 360px (`max-[359px]:text-[2.25rem]` on its `DisplayHeading`) so it never wraps past three lines on old iPhone SE-size screens. Don't copy it elsewhere without asking.
+- The home hero is the one place titles go bigger than the table's page title (72px on desktop, chosen by the user), so it always stays above the section titles (36 / 48 / 56px). On phones it can't grow past 40px and keep its three-line limit. Agreed exception: the landing hero headline also drops to 36px below 360px (`max-[359px]:text-[2.25rem]` on its `DisplayHeading`) so it never wraps past three lines on old iPhone SE-size screens. Don't copy it elsewhere without asking.
 
 ### Vertical rhythm — the same gaps everywhere
 
@@ -179,11 +179,21 @@ The site is being redesigned section by section (branch `feat-site-redesign`) to
 
 Use `gap` on flex/grid parents in preference to margins on children. Spacing values come from Tailwind's 4px scale; stick to 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 12, 16, 20, 24. Section padding comes only from the section utilities (see Layout Spacing System).
 
+### Motion, speed and the basics every page keeps
+
+- **Entrances:** a section header rises into place through `Reveal` (`components/shared/reveal.tsx`), which `Section` already applies. Don't hand-write `whileInView` fades in new sections.
+- **The page's largest paint never fades in.** A page's `h1` and its subtitle render at once; only things below them (buttons, sections) animate in. A JS fade on the home headline held it back to 5.1s on a mid-range phone; rendering it at once made it 1.4s.
+- **Work only while seen:** looping animations pause off-screen (`useInView`); the home pipeline starts its first pass when it's reached.
+- **Scroll-linked effects** use `useScroll` + `useTransform` with a function for opacity (`(p) => …`), not a range: motion hands range-mapped opacity to the browser's scroll timeline, which measures the whole page instead of the target.
+- **Every page sets `alternates: { canonical: "/path" }`** in its metadata. Structured data is built in `lib/` and tested (`homeJsonLd` in `lib/structured-data.ts`, injected with `<` escaped like the FAQ page does); never add a rating to it. Social profile URLs live in `lib/socials.ts`.
+- **`SkipLink`** (in the layout) is the first Tab stop on every page and focuses `<main>`.
+- To measure, build (`bun run build`) and run `next start` on a spare port; dev-server numbers are not representative.
+
 ### Sections: one wrapper for every page
 
 Every section is built with `Section` from `ledger.tsx`: `<Section id title description eyebrow align width>…content…</Section>`. It sets the section padding (`section-spacing`), the content width (`width`: `"wide"` by default, `"default"` or `"narrow"`), renders the `SectionHeader` and puts `sectionContentGap` before the content, and wires `aria-labelledby` to the title (`<id>-title`). Use `className` for section-level extras (`scroll-mt-16`, `overflow-hidden`, a background) and `headerClassName` to line the header up with narrower content. Don't hand-build a `<section>` with its own padding, container and header. If a section needs something the wrapper can't do, add a prop to the wrapper so every page gets it. The home page's `#flow` is the reference use.
 
-Section titles are short (a few words, like "You've felt this." or "Half a sentence is enough."); the longer thought goes in `description`, which `SectionHeader` caps at `max-w-xl` so it runs about two lines on desktop. A full-sentence title becomes a wall of type.
+Section titles are short (a few words, like "You've felt this." or "Understood, then supported."); the longer thought goes in `description`, which `SectionHeader` caps at `max-w-xl` so it runs about two lines on desktop. A full-sentence title becomes a wall of type.
 
 Every section header is `SectionHeader` from `ledger.tsx` (optional `eyebrow`, the `title` as the h2, optional `description`, `align="start"` by default or `"center"`), and the section's content after it takes `sectionContentGap`. The fonts, sizes and gaps live in those two, so changing them there changes every page. Don't hand-build an eyebrow + `SectionHeading` + `Lead` stack in a section, and don't type a header-to-content margin. Leave the eyebrow out unless it says something the title doesn't. Sections not yet redesigned move to `SectionHeader` when their turn comes; the home page's animation section (`#flow`) is the first to use it.
 
@@ -252,7 +262,7 @@ components/
   ui/             # shadcn primitives + custom UI (Iphone, Marquee, Spotlight…)
   socials/        # Brand SVG icons (TikTok, Instagram, LinkedIn, WhatsApp) — no lucide equivalent
 providers/        # MotionProvider (and future PostHogProvider)
-lib/              # utils.ts (cn helper). store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). Any "Get the app" outside the phone menu uses `GetAppLink` (`components/shared/get-app-link.tsx`): the visitor's store on iPhone/iPad and Android, `/#download` elsewhere. kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
+lib/              # utils.ts (cn helper). site.ts's SITE_DESCRIPTION is also the home hero's subline (rendered from it). structured-data.ts builds the home schema.org graph; socials.ts holds the social profile URLs. store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). Any "Get the app" outside the phone menu uses `GetAppLink` (`components/shared/get-app-link.tsx`): the visitor's store on iPhone/iPad and Android, `/#download` elsewhere. kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
                   # navigation.ts (navbar + mobile menu links), links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
 hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus; use-scroll-lock.ts and use-inert-outside.ts — for overlays like the phone menu
 utils/supabase/   # Browser client factory — getSupabaseBrowserClient()
@@ -270,7 +280,7 @@ Reference: `waitlist-form.tsx` + `waitlist-cta.tsx`. Every new form (supporters,
 
 ```
 HomePage.tsx            — <main> is overflow-clip, never overflow-hidden (hidden breaks the pinned phone)
-  ├── Hero              — hero/: two sections. The hero fills the first screen (`min-h-svh`, content centred in the visible area below the navbar) with the message alone: the Product Hunt pill during the launch window, the `DisplayHeading` at the hero size (40/56/72px) with "a name yet." in `text-muted-foreground`, the `Lead`, then two equal-width buttons: `GetAppLink` (`ledgerButton.primary`) and "How it works" (`ledgerButton.secondary`, `animate-breathe` with an `animate-nudge-down` arrow), which smooth-scrolls to `#flow`. No store badges in the hero; they live in the download section. Then `#flow`, the animation's own section: a left-aligned `SectionHeader` ("Half a sentence is enough.") on the animation row's left edge, then the Beams pipeline (typed words → the Fire → Kindling → shelf of five). The headline never wraps past three lines. On desktop the pipeline row is centred (`lg:grid-cols-[22rem_minmax(0,39rem)] lg:justify-center lg:gap-24`: the typed line's column sets its box's width, the 96px gap gives its beam into the Fire a visible length, and that beam starts flush against the box via `flushStart`; every other beam keeps the 6px `GAP`). Each statement in `scenarios.ts` must stay under about 75 characters so its typing ends before the first beam. The animation itself is unchanged; don't alter it when restyling the hero
+  ├── Hero              — hero/: two sections. The hero fills the first screen (`min-h-svh`, content centred in the visible area below the navbar) with the message alone: the Product Hunt pill during the launch window, the `DisplayHeading` at the hero size (40/56/72px) with "a name yet." in `text-muted-foreground`, the `Lead`, then two equal-width buttons: `GetAppLink` (`ledgerButton.primary`) and "How it works" (`ledgerButton.secondary`, `animate-breathe` with an `animate-nudge-down` arrow), which smooth-scrolls to `#flow`. No store badges in the hero; they live in the download section. Then `#flow`, the animation's own section: a left-aligned `SectionHeader` ("Understood, then supported.": the hero says why Xolace exists, this section says what happens, so the two never repeat each other) on the animation row's left edge, then the Beams pipeline (typed words → the Fire → Kindling → shelf of five). The headline never wraps past three lines. On desktop the pipeline row is centred (`lg:grid-cols-[22rem_minmax(0,39rem)] lg:justify-center lg:gap-24`: the typed line's column sets its box's width, the 96px gap gives its beam into the Fire a visible length, and that beam starts flush against the box via `flushStart`; every other beam keeps the 6px `GAP`). Each statement in `scenarios.ts` must stay under about 75 characters so its typing ends before the first beam. The animation itself is unchanged; don't alter it when restyling the hero
   ├── ProblemSection    — raw vignettes ("Monday 11pm, chest tight")
   ├── HowItWorks        — how-it-works/: four steps, pinned phone on lg, stories player below; id="paths"
   ├── TrustSection      — privacy promises, only what docs/xolace.md §9/§11 say is true today

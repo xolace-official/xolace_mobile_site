@@ -3,6 +3,7 @@
 import { m as motion } from "motion/react"
 import { ArrowDown } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SITE_DESCRIPTION } from "@/lib/site"
 import { GetAppLink } from "@/components/shared/get-app-link"
 import { DisplayHeading, Lead, ledgerButton } from "@/components/shared/ledger"
 import { ProductHuntBadge } from "@/components/shared/product-hunt-badge"
@@ -33,29 +34,17 @@ export function HeroCopy({ flowId }: { flowId: string }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center text-center lg:max-w-4xl">
       <ProductHuntNote />
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, ease }}
-      >
-        {/* Home-only hero size, always above the section titles: 40px phones, 56px tablet, 72px desktop; 36px below
+      {/* The headline and its line are the page's largest paint, so they render at once instead of fading in
+          after the JavaScript loads (that held them back about two seconds on phones); only the buttons fade in */}
+      {/* Home-only hero size, always above the section titles: 40px phones, 56px tablet, 72px desktop; 36px below
             360px (old iPhone SE-size screens) so it never wraps past three lines */}
-        <DisplayHeading className="max-[359px]:text-[2.25rem] lg:text-[4.5rem]">
-          For the moments that don&apos;t have{" "}
-          <span className="text-muted-foreground">a name yet.</span>
-        </DisplayHeading>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.25, ease }}
-        className="mt-8"
-      >
-        <Lead className="mx-auto max-w-2xl lg:text-2xl">
-          Say what you&apos;re feeling. Xolace helps you see what&apos;s
-          underneath it, then finds support that fits the moment.
-        </Lead>
-      </motion.div>
+      <DisplayHeading className="max-[359px]:text-[2.25rem] lg:text-[4.5rem]">
+        For the moments that don&apos;t have{" "}
+        <span className="text-muted-foreground">a name yet.</span>
+      </DisplayHeading>
+      <Lead className="mx-auto mt-8 max-w-2xl lg:text-2xl">
+        {SITE_DESCRIPTION}
+      </Lead>
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

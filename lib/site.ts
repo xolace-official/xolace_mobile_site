@@ -1,6 +1,6 @@
-// The hero's positioning subline, reused as the default search and share description.
+// The hero's subline, rendered from here, and the default search and share description, so the two never drift apart.
 export const SITE_DESCRIPTION =
-  "Say what you're feeling. Xolace helps you see what's underneath it, then finds support that fits the moment."
+  "What weighs on us rarely gets named, so it never gets dealt with. Xolace helps you name it and gives you support."
 
 export const SITE_URL = "https://www.xolaceinc.com"
 
