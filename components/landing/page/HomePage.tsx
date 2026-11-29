@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic"
 import { Hero } from "@/components/landing/hero/hero"
+import { Flow } from "@/components/landing/hero/flow"
 import { ProblemSection } from "@/components/landing/problem-section"
 import { SmoothScroll } from "@/components/shared/smooth-scroll"
 import { MobileDownloadBar } from "@/components/shared/mobile-download-bar"
@@ -53,8 +54,10 @@ export function HomePage() {
             __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c"),
           }}
         />
+        {/* The arc: feel seen (Hero, ProblemSection) → what it does (Flow, HowItWorks) → trust → real people → download */}
         <Hero />
         <ProblemSection />
+        <Flow />
         <HowItWorks />
         <TrustSection />
         <TestimonialsSection />
