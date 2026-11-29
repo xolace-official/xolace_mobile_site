@@ -265,7 +265,8 @@ export function LedgerSection({
 
 export const ledgerButton = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-ui text-primary-foreground transition-colors hover:bg-primary/85",
+    // bg-primary-strong: white text on the bright pink measured 3.45:1; the deeper fill reads at 5.3:1
+    "inline-flex items-center justify-center gap-2 rounded-full bg-primary-strong px-6 py-3 text-ui text-primary-foreground transition-colors hover:bg-primary-strong/90",
   ghost:
     "inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-6 py-3 text-ui text-primary transition-colors hover:bg-primary/[0.06]",
   // Neutral partner to primary: a soft translucent fill in the text colour, the same material as the navbar's track

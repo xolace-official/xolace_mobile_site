@@ -53,6 +53,7 @@
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
+    --color-primary-strong: var(--primary-strong);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
@@ -82,6 +83,9 @@
     --popover-foreground: oklch(0.1649 0.0352 281.8285);
     --primary: oklch(0.6726 0.2904 341.4084);
     --primary-foreground: oklch(1 0 0);
+    /* Deeper pink for anything carrying small text: button fills (white on it, 5.3:1) and, in light mode, pink text
+       (5.1:1 on the background, 4.7:1 on muted panels). The bright --primary stays for glows, icons, tints and pink text in dark mode. */
+    --primary-strong: oklch(0.55 0.25 345);
     --secondary: oklch(0.9595 0.02 286.0164);
     --secondary-foreground: oklch(0.1649 0.0352 281.8285);
     --muted: oklch(0.9595 0.02 286.0164);
@@ -124,6 +128,9 @@
     --popover-foreground: oklch(0.9513 0.0074 260.7315);
     --primary: oklch(0.6726 0.2904 341.4084);
     --primary-foreground: oklch(1 0 0);
+    /* Deeper pink for anything carrying small text: button fills (white on it, 5.3:1) and, in light mode, pink text
+       (5.1:1 on the background, 4.7:1 on muted panels). The bright --primary stays for glows, icons, tints and pink text in dark mode. */
+    --primary-strong: oklch(0.55 0.25 345);
     --secondary: oklch(0.2542 0.0611 281.1423);
     --secondary-foreground: oklch(0.9513 0.0074 260.7315);
     --muted: oklch(0.2123 0.0522 280.9917);
@@ -168,7 +175,13 @@
     }
 }
 
-/* Xolace — Animations */
+/* Pink text in light mode reads at 3.3:1 in the bright brand pink, under the 4.5:1 minimum; the deeper shade fixes
+   every text-primary at once. Unlayered, so it wins over the utility; dark mode is untouched. */
+:root:not(.dark) .text-primary {
+    color: var(--primary-strong);
+}
+
+/* Xolace — Animations (calm, slow) */
 @keyframes gentle-pulse {
     0%,
     100% {

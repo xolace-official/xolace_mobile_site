@@ -118,7 +118,7 @@ The website's job: move someone from "I feel seen by this" → "I trust them" �
 
 Every design decision should feel like it belongs in the same room as the app: **dark, warm, still**. Not bouncy, not corporate wellness.
 
-- **Primary** — deep rose/pink (`--primary`)
+- **Primary** — deep rose/pink (`--primary`). Anything carrying small text uses **`--primary-strong`** (`oklch(0.55 0.25 345)`): pink button fills with white text (`bg-primary-strong`; `ledgerButton.primary` and the shadcn `Button` default already do), and pink text in light mode (a global rule in `globals.css` maps `text-primary` to it when not `.dark`). The bright pink fails 4.5:1 in both uses (3.45:1 under white, 3.3:1 as light-mode text); keep it for glows, icons, tints, gradient display text and pink text in dark mode, where it passes
 - **Accent** — warm teal-green (`--accent`)
 - **Dark background** — deep indigo (`oklch(0.145 0.04 281)` in dark, hue 285)
 - **Surface hierarchy** — `--xo-surface-lowest` → `--xo-surface-low` → `--xo-surface-bright` → `--xo-outline-variant`

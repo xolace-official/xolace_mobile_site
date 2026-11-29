@@ -47,7 +47,7 @@ export function BillingToggle({
               className={cn(
                 "px-2 py-0.5 text-xs",
                 billing === "annual"
-                  ? "bg-primary text-primary-foreground"
+                  ? "bg-primary-strong text-primary-foreground"
                   : "bg-primary/15 text-primary"
               )}
             />
