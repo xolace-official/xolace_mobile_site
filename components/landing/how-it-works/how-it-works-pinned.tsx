@@ -3,11 +3,10 @@
 // lg and up: steps scroll past one pinned phone; each title lights up as it becomes active.
 import { useEffect, useRef, useState } from "react"
 import { useInView } from "motion/react"
-import { ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Eyebrow, Lead, SectionHeading } from "@/components/shared/ledger"
 import { PlusLine } from "./plus-line"
-import { SAFETY_NOTE, STEPS, type Step } from "./steps"
+import { STEPS, type Step } from "./steps"
 import { StepPhone } from "./step-phone"
 
 function PinnedStep({
@@ -60,22 +59,6 @@ function PinnedStep({
   )
 }
 
-// Sits between saying and being named, because that's where the safety check runs
-function SafetyInterlude() {
-  return (
-    <div className="flex max-w-2xl gap-5 py-10">
-      <ShieldCheck
-        className="mt-2 size-6 shrink-0 text-accent"
-        strokeWidth={1.5}
-      />
-      <Lead>
-        <span className="text-foreground">{SAFETY_NOTE.title},</span>{" "}
-        {SAFETY_NOTE.body.charAt(0).toLowerCase() + SAFETY_NOTE.body.slice(1)}
-      </Lead>
-    </div>
-  )
-}
-
 export function HowItWorksPinned() {
   const [active, setActive] = useState(0)
 
@@ -91,7 +74,6 @@ export function HowItWorksPinned() {
                 active={active === i}
                 onActive={setActive}
               />
-              {step.key === "say" && <SafetyInterlude />}
             </div>
           ))}
         </div>

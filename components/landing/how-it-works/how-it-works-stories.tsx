@@ -4,12 +4,11 @@
 // press and hold to pause.
 import { useEffect, useRef, useState } from "react"
 import { m as motion, AnimatePresence, useInView } from "motion/react"
-import { ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePrefersReducedMotion } from "@/hooks/use-media-query"
 import { Eyebrow, Lead, SectionHeading } from "@/components/shared/ledger"
 import { PlusLine } from "./plus-line"
-import { SAFETY_NOTE, STEPS } from "./steps"
+import { STEPS } from "./steps"
 import { StepPhone } from "./step-phone"
 
 const DURATION = 6000
@@ -124,15 +123,6 @@ export function HowItWorksStories() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={step.key} {...fade}>
             <Lead>{step.body}</Lead>
-            {step.key === "named" && (
-              <p className="mt-6 flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                <ShieldCheck
-                  className="mt-0.5 size-4 shrink-0 text-accent"
-                  strokeWidth={1.5}
-                />
-                {SAFETY_NOTE.body}
-              </p>
-            )}
             {step.key === "support" && <PlusLine className="mt-6 text-sm" />}
           </motion.div>
         </AnimatePresence>

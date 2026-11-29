@@ -38,11 +38,6 @@ export const STEPS: Step[] = [
   },
 ]
 
-export const SAFETY_NOTE = {
-  title: "Before anything is written back",
-  body: "Every word is checked for risk first. If it looks like a crisis, you see real help instead of a reflection, and Kindling steps aside.",
-}
-
 export const PLUS_NOTE = {
   title: "Xolace Plus",
   body: "Kindling is part of Xolace Plus. Saying it and seeing it named stay free.",
