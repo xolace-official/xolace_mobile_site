@@ -7,6 +7,14 @@ import { Reveal } from "@/components/shared/reveal"
 
 type TextProps = { children: ReactNode; className?: string; id?: string }
 
+// The same styles as CardHeading and Body, for elements that can't be those components (an accordion trigger,
+// a paragraph a shared renderer already owns). One source, so they never drift from the components.
+export const textStyles = {
+  cardHeading:
+    "text-xl leading-snug font-medium tracking-[-0.01em] text-foreground md:text-[1.625rem] md:leading-[1.15]",
+  body: "text-base leading-relaxed text-muted-foreground md:text-[1.0625rem]",
+} as const
+
 export function Eyebrow({ children, className }: TextProps) {
   return (
     <p
@@ -61,16 +69,7 @@ export function CardHeading({
   className,
   as: Tag = "h3",
 }: TextProps & { as?: "h3" | "p" }) {
-  return (
-    <Tag
-      className={cn(
-        "text-xl leading-snug font-medium tracking-[-0.01em] text-foreground md:text-[1.625rem] md:leading-[1.15]",
-        className
-      )}
-    >
-      {children}
-    </Tag>
-  )
+  return <Tag className={cn(textStyles.cardHeading, className)}>{children}</Tag>
 }
 
 export function Lead({ children, className }: TextProps) {
@@ -87,16 +86,7 @@ export function Lead({ children, className }: TextProps) {
 }
 
 export function Body({ children, className }: TextProps) {
-  return (
-    <p
-      className={cn(
-        "text-base leading-relaxed text-muted-foreground md:text-[1.0625rem]",
-        className
-      )}
-    >
-      {children}
-    </p>
-  )
+  return <p className={cn(textStyles.body, className)}>{children}</p>
 }
 
 // Soft rose and teal light behind a hero; the parent must be `relative`

@@ -2,10 +2,12 @@ import { describe, expect, test } from "bun:test"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import {
+  HOME_FAQ_IDS,
   buildFaqCategories,
   faqAnswerText,
   faqCategories,
   faqJsonLd,
+  homeFaqItems,
 } from "./faq-data"
 import { getCrisisTier } from "./crisis-resources"
 import { plusPrices } from "./pricing"
@@ -131,5 +133,21 @@ describe("faqJsonLd", () => {
       expect(q.acceptedAnswer["@type"]).toBe("Answer")
       expect(q.acceptedAnswer.text).toBe(faqAnswerText(items[i]))
     })
+  })
+})
+
+describe("homeFaqItems", () => {
+  test("returns the six home questions, in order, from the same data as /faq", () => {
+    const home = homeFaqItems()
+    expect(home.map((i) => i.id)).toEqual([...HOME_FAQ_IDS])
+    expect(home.map((i) => i.question)).toEqual([
+      "Is this therapy?",
+      "Who is it for?",
+      "Is Xolace free?",
+      "Do I need an account?",
+      "What happens to what I share?",
+      "What if I'm in crisis?",
+    ])
+    for (const item of home) expect(items).toContain(item)
   })
 })
