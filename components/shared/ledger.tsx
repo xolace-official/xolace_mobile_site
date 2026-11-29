@@ -34,9 +34,15 @@ export function DisplayHeading({ children, className }: TextProps) {
   )
 }
 
-export function SectionHeading({ children, className, id }: TextProps) {
+// `as="h3"` gives a sub-heading the section-title size (e.g. the steps in "Inside the app") while keeping the outline right
+export function SectionHeading({
+  children,
+  className,
+  id,
+  as: Tag = "h2",
+}: TextProps & { as?: "h2" | "h3" }) {
   return (
-    <h2
+    <Tag
       id={id}
       className={cn(
         // 36px phones, 48px tablet, 56px desktop: always one step under the home hero (40 / 56 / 72px)
@@ -45,7 +51,7 @@ export function SectionHeading({ children, className, id }: TextProps) {
       )}
     >
       {children}
-    </h2>
+    </Tag>
   )
 }
 
