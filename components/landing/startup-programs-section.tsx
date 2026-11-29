@@ -3,6 +3,8 @@
 import Image from "next/image"
 import { m as motion } from "motion/react"
 import { ClaudeIcon } from "@/components/socials/claude-icon"
+import { Eyebrow } from "@/components/shared/ledger"
+import { Reveal } from "@/components/shared/reveal"
 
 const ELEVENLABS_LOGO = {
   light:
@@ -61,17 +63,18 @@ const programs = [
 
 export function StartupProgramsSection() {
   return (
-    <section className="relative overflow-hidden bg-xo-surface-lowest pt-[var(--section-py)]">
+    // A slim strip under the reviews, not a full section: no title, so it's named for screen readers.
+    // "Member of", not "Backed by": these are startup programs, not investors.
+    <section
+      aria-label="Startup programs Xolace is a member of"
+      className="relative overflow-hidden bg-xo-surface-lowest pt-[var(--section-py)]"
+    >
       <div className="section-spacing-x section-container relative z-10">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="section-label text-center text-xs! font-semibold md:text-[0.8125rem]!"
-        >
-          Member of these startup programs
-        </motion.p>
+        <Reveal>
+          <Eyebrow className="text-center">
+            Member of these startup programs
+          </Eyebrow>
+        </Reveal>
 
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-16 gap-y-8">
           {programs.map(({ name, Logo }, i) => (

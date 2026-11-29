@@ -166,6 +166,8 @@ type SectionProps = {
   headerClassName?: string
   // Decorative layers behind the content (glows, flourishes), drawn under the container; mark them aria-hidden
   backdrop?: ReactNode
+  // The content runs the full screen width (e.g. a marquee) while the header keeps the page's width
+  fullBleed?: boolean
   children: ReactNode
 }
 
@@ -181,9 +183,22 @@ export function Section({
   className,
   headerClassName,
   backdrop,
+  fullBleed = false,
   children,
 }: SectionProps) {
   const titleId = title && id ? `${id}-title` : undefined
+  const header = title ? (
+    <Reveal className={headerClassName}>
+      <SectionHeader
+        id={titleId}
+        title={title}
+        description={description}
+        eyebrow={eyebrow}
+        align={align}
+      />
+    </Reveal>
+  ) : null
+  const container = cn(sectionWidths[width], "relative z-10")
   return (
     <section
       id={id}
@@ -191,24 +206,23 @@ export function Section({
       className={cn("section-spacing relative", className)}
     >
       {backdrop}
-      <div className={cn(sectionWidths[width], "relative z-10")}>
-        {title ? (
-          <>
-            <Reveal className={headerClassName}>
-              <SectionHeader
-                id={titleId}
-                title={title}
-                description={description}
-                eyebrow={eyebrow}
-                align={align}
-              />
-            </Reveal>
+      {fullBleed ? (
+        <>
+          {header && <div className={container}>{header}</div>}
+          <div className={cn("relative z-10", header && sectionContentGap)}>
+            {children}
+          </div>
+        </>
+      ) : (
+        <div className={container}>
+          {header}
+          {header ? (
             <div className={sectionContentGap}>{children}</div>
-          </>
-        ) : (
-          children
-        )}
-      </div>
+          ) : (
+            children
+          )}
+        </div>
+      )}
     </section>
   )
 }
