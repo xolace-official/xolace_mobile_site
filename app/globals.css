@@ -199,6 +199,42 @@
     animation: gentle-pulse 4s ease-in-out infinite;
 }
 
+/* "Scroll down" cues: the arrow drifts down and back; the button breathes a soft rose halo. Calm, slow, no bounce. */
+@keyframes nudge-down {
+    0%,
+    100% {
+        transform: translateY(-1px);
+    }
+    50% {
+        transform: translateY(3px);
+    }
+}
+
+@keyframes breathe-ring {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 oklch(from var(--primary) l c h / 0);
+    }
+    50% {
+        box-shadow: 0 0 0 6px oklch(from var(--primary) l c h / 0.16);
+    }
+}
+
+.animate-nudge-down {
+    animation: nudge-down 2.4s ease-in-out infinite;
+}
+
+.animate-breathe {
+    animation: breathe-ring 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-nudge-down,
+    .animate-breathe {
+        animation: none;
+    }
+}
+
 /*
   Mobile gate: the decorative glow orbs use very large blur() filters
   (blur-[100px]–blur-[160px]) on 400–700px surfaces. Animating/compositing
@@ -280,16 +316,16 @@
    ───────────────────────────────────────────────────────────────── */
 
 :root {
-    --section-py:        5rem;   /* 80px  — vertical section padding, mobile  */
+    --section-py:        4rem;   /* 64px  — vertical section padding, mobile  */
     --section-px:        1rem;   /* 32px  — horizontal padding, guaranteed min */
     --content-w:        64rem;   /* 1024px — standard content width            */
     --content-w-wide:   80rem;   /* 1280px — wide two-column layouts           */
     --content-w-narrow: 48rem;   /* 768px  — focused single-column (download)  */
 }
 
-/* Desktop: more vertical breathing room */
+/* Desktop: more vertical breathing room (96px) */
 @media (min-width: 768px) {
-    :root { --section-py: 8rem; }
+    :root { --section-py: 6rem; }
 }
 
 @layer components {

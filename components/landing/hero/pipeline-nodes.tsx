@@ -41,7 +41,8 @@ export function ShareLine({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8, delay: 0.35, ease }}
-      className="mx-auto mt-10 w-full max-w-md lg:mx-0 lg:mt-9"
+      // Narrower on desktop, so the longer statements wrap like a chat message
+      className="mx-auto mt-10 w-full max-w-md lg:mx-0 lg:mt-9 lg:max-w-sm"
     >
       <div
         ref={ref}
@@ -145,12 +146,13 @@ export function ForkNode({
             : "border-xo-outline-variant bg-xo-surface-low"
         )}
       />
-      <p className="absolute top-1/2 left-full ml-4 w-max -translate-y-1/2 text-xs text-muted-foreground lg:top-auto lg:bottom-full lg:left-1/2 lg:mb-4 lg:ml-0 lg:translate-x-[-50%] lg:translate-y-0">
+      {/* Below lg both labels wrap onto two short lines beside the diamond, so neither runs off a phone screen; lg is unchanged */}
+      <p className="absolute top-1/2 left-full ml-4 w-24 -translate-y-1/2 text-xs text-muted-foreground lg:top-auto lg:bottom-full lg:left-1/2 lg:mb-4 lg:ml-0 lg:w-max lg:translate-x-[-50%] lg:translate-y-0">
         Need support right now?
       </p>
       <div
         ref={noRef}
-        className="absolute top-1/2 right-full mr-16 w-max -translate-y-1/2 text-xs text-muted-foreground/70 lg:top-full lg:right-auto lg:left-1/2 lg:mt-20 lg:mr-0 lg:-translate-x-1/2 lg:translate-y-0"
+        className="absolute top-1/2 right-full mr-8 w-24 -translate-y-1/2 text-right text-xs text-muted-foreground/70 lg:top-full lg:right-auto lg:left-1/2 lg:mt-20 lg:mr-0 lg:w-max lg:-translate-x-1/2 lg:translate-y-0 lg:text-left"
       >
         If not, you keep talking
       </div>

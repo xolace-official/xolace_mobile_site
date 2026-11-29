@@ -124,7 +124,7 @@ Every design decision should feel like it belongs in the same room as the app: *
 - **Surface hierarchy** — `--xo-surface-lowest` → `--xo-surface-low` → `--xo-surface-bright` → `--xo-outline-variant`
 - **One typeface: DM Sans** (`font-sans`, loaded in `app/layout.tsx`). `font-serif` is mapped to DM Sans in `globals.css`, so it changes nothing; don't add it to new code. **Geist Mono** (`font-mono`) is for small labels only. Do not add another font without asking.
 - **Minimal motion** — fades and breath animations only. Nothing bouncy except the download/celebration moment.
-- **Global utility classes** (defined in `globals.css`): `.cta-gradient`, `.liquid-glass` (the navbar's glass surface; in `@layer components`, so utilities override it), `.animate-gentle-pulse`, `.screen-content-gradient`, `.section-label`. `.texture` exists but is switched off in `layout.tsx`.
+- **Global utility classes** (defined in `globals.css`): `.cta-gradient`, `.animate-breathe` and `.animate-nudge-down` (calm scroll-down cues, off under reduced motion; plain CSS, since new `@theme` animations didn't reach the dev server), `.liquid-glass` (the navbar's glass surface; in `@layer components`, so utilities override it), `.animate-gentle-pulse`, `.screen-content-gradient`, `.section-label`. `.texture` exists but is switched off in `layout.tsx`.
 - **Document pages (manifesto, pricing, safety) use the ledger style** from `components/shared/ledger.tsx`: `Eyebrow`, `DisplayHeading` (h1), `SectionHeading` (h2), `CardHeading` (h3), `Lead`, `Body`, `Hairline`, `LedgerSection` (label left, content right, hairline above) and `ledgerButton` classes, plus `HeroGlow` for the soft rose/teal light behind each page hero. "Warm Stripe": `font-medium` headings (never semibold/bold), tight tracking, left-aligned, hairline dividers between sections, `rounded-2xl` cards on `bg-xo-surface-lowest`, pill buttons and toggles, no drop shadows. Rose tints (`bg-primary/[0.03–0.04]`) mark the warm moments: the Never band, example quotes, the Plus column, the closing panel. `accent` only marks crisis help. Use these components instead of typing sizes, so the scale stays the same across pages. All three pages use `section-container-wide` and `main.pt-16 md:pt-20`.
 
 ---
@@ -146,7 +146,8 @@ The site is being redesigned section by section (branch `feat-site-redesign`) to
 | Role | Component (`ledger.tsx`) | Mobile → desktop | Weight / tracking |
 |------|--------------------------|------------------|-------------------|
 | Page title (one `h1` per page) | `DisplayHeading` | 40px → 56px (md) → 64px (lg) | medium, −0.025em → −0.03em |
-| Section title (`h2`) | `SectionHeading` | 32px → 48px | medium, −0.02em |
+| Home hero title (home page only) | `DisplayHeading` + `lg:text-[4.5rem]`, its `Lead` + `lg:text-2xl` | 40px → 56px (md) → 72px (lg); subtitle 24px on lg | medium, −0.03em |
+| Section title (`h2`) | `SectionHeading` | 32px → 48px (md) → 56px (lg) | medium, −0.02em → −0.025em |
 | Card / item title (`h3`) | `CardHeading` | 20px → 26px | medium, −0.01em |
 | Subtitle under a title | `Lead` | 18px → 22px, muted | regular |
 | Running text | `Body` | 16px → 17px, muted, `leading-relaxed` | regular |
@@ -159,9 +160,10 @@ The site is being redesigned section by section (branch `feat-site-redesign`) to
 - UI tokens live in the `@theme inline` block of `globals.css` (`--text-ui`, `--text-ui-sm`). A new token must also be registered in `extendTailwindMerge` in `lib/utils.ts`, or `cn()` mistakes it for a colour and drops it.
 - Sections not yet redesigned still use `text-sm` for UI text; move them to `text-ui` when their turn comes.
 - Light-mode `--muted-foreground` is `oklch(0.47 0.03 282)` (it used to equal `--foreground`). Text faded further on top of it (`text-muted-foreground/20` to `/50`, about 130 uses) is now lighter in light mode than when it was written: check each one's contrast when its section is redesigned, and prefer plain `text-muted-foreground` for anything people need to read.
-- Headings are `font-medium`. Never `font-semibold` or `font-bold` on a heading. (The landing hero `h1` still uses semibold; it moves to `DisplayHeading` when the hero is redesigned.)
+- Headings are `font-medium`. Never `font-semibold` or `font-bold` on a heading.
 - Headings get `text-balance`. Running text stays under ~65 characters: `max-w-2xl` for `Lead` and `Body`, `max-w-3xl` for `DisplayHeading`.
 - If a size you need isn't in the table, ask before adding one. Don't invent `text-[2.2rem]`.
+- The home hero is the one place titles go bigger than the table's page title (72px on desktop, chosen by the user), so it always stays above the section titles (32 / 48 / 56px). On phones it can't grow past 40px and keep its three-line limit. Agreed exception: the landing hero headline also drops to 36px below 360px (`max-[359px]:text-[2.25rem]` on its `DisplayHeading`) so it never wraps past three lines on old iPhone SE-size screens. Don't copy it elsewhere without asking.
 
 ### Vertical rhythm — the same gaps everywhere
 
@@ -170,17 +172,25 @@ The site is being redesigned section by section (branch `feat-site-redesign`) to
 | `Eyebrow` → heading | `mt-6` |
 | Heading → `Lead` | `mt-8` |
 | `Lead` → buttons | `mt-10` |
-| Section header → section content | `mt-12 md:mt-16` |
+| Section header → section content | `sectionContentGap` (`mt-10 md:mt-12`) |
 | Paragraph → paragraph | `mt-4` (or `gap-4` in a flex column) |
 | Cards in a grid | `gap-4 md:gap-6` |
 | Inside a card | `p-6 md:p-8`, children `gap-4` |
 
 Use `gap` on flex/grid parents in preference to margins on children. Spacing values come from Tailwind's 4px scale; stick to 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 12, 16, 20, 24. Section padding comes only from the section utilities (see Layout Spacing System).
 
+### Sections: one wrapper for every page
+
+Every section is built with `Section` from `ledger.tsx`: `<Section id title description eyebrow align width>…content…</Section>`. It sets the section padding (`section-spacing`), the content width (`width`: `"wide"` by default, `"default"` or `"narrow"`), renders the `SectionHeader` and puts `sectionContentGap` before the content, and wires `aria-labelledby` to the title (`<id>-title`). Use `className` for section-level extras (`scroll-mt-16`, `overflow-hidden`, a background) and `headerClassName` to line the header up with narrower content. Don't hand-build a `<section>` with its own padding, container and header. If a section needs something the wrapper can't do, add a prop to the wrapper so every page gets it. The home page's `#flow` is the reference use.
+
+Section titles are short (a few words, like "You've felt this." or "Half a sentence is enough."); the longer thought goes in `description`, which `SectionHeader` caps at `max-w-xl` so it runs about two lines on desktop. A full-sentence title becomes a wall of type.
+
+Every section header is `SectionHeader` from `ledger.tsx` (optional `eyebrow`, the `title` as the h2, optional `description`, `align="start"` by default or `"center"`), and the section's content after it takes `sectionContentGap`. The fonts, sizes and gaps live in those two, so changing them there changes every page. Don't hand-build an eyebrow + `SectionHeading` + `Lead` stack in a section, and don't type a header-to-content margin. Leave the eyebrow out unless it says something the title doesn't. Sections not yet redesigned move to `SectionHeader` when their turn comes; the home page's animation section (`#flow`) is the first to use it.
+
 ### Shape, colour and interaction
 
 - Radii: buttons, pills, toggles `rounded-full`; cards and panels `rounded-2xl`; small hover backgrounds (nav links, icon buttons) `rounded-md` or `rounded-full` to match their siblings.
-- Buttons: `ledgerButton.primary` / `.ghost` / `.link`. To make one smaller, override padding with `cn(ledgerButton.primary, "px-4 py-2")`; don't write a new button style.
+- Buttons: `ledgerButton.primary` / `.secondary` / `.ghost` / `.link`. Next to a primary, use `.secondary` (neutral fill), not `.ghost`, so the two don't read as the same colour twice. To make one smaller, override padding with `cn(ledgerButton.primary, "px-4 py-2")`; don't write a new button style.
 - Borders and dividers: `border-border` (or `/60` on glass surfaces) and `Hairline`. No drop shadows on cards.
 - Every interactive element has a hover state, a visible `focus-visible` state, and a touch target of at least 44px on phones (`min-h-11` / `size-11`).
 - Active page: `text-primary` plus `aria-current="page"`. Never colour alone without the attribute.
@@ -242,7 +252,7 @@ components/
   ui/             # shadcn primitives + custom UI (Iphone, Marquee, Spotlight…)
   socials/        # Brand SVG icons (TikTok, Instagram, LinkedIn, WhatsApp) — no lucide equivalent
 providers/        # MotionProvider (and future PostHogProvider)
-lib/              # utils.ts (cn helper). store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
+lib/              # utils.ts (cn helper). store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). Any "Get the app" outside the phone menu uses `GetAppLink` (`components/shared/get-app-link.tsx`): the visitor's store on iPhone/iPad and Android, `/#download` elsewhere. kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
                   # navigation.ts (navbar + mobile menu links), links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
 hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus; use-scroll-lock.ts and use-inert-outside.ts — for overlays like the phone menu
 utils/supabase/   # Browser client factory — getSupabaseBrowserClient()
@@ -260,7 +270,7 @@ Reference: `waitlist-form.tsx` + `waitlist-cta.tsx`. Every new form (supporters,
 
 ```
 HomePage.tsx            — <main> is overflow-clip, never overflow-hidden (hidden breaks the pinned phone)
-  ├── Hero              — hero/: H1, subline, and the Beams pipeline (typed words → the Fire → Kindling → shelf of five)
+  ├── Hero              — hero/: two sections. The hero fills the first screen (`min-h-svh`, content centred in the visible area below the navbar) with the message alone: the Product Hunt pill during the launch window, the `DisplayHeading` at the hero size (40/56/72px) with "a name yet." in `text-muted-foreground`, the `Lead`, then two equal-width buttons: `GetAppLink` (`ledgerButton.primary`) and "How it works" (`ledgerButton.secondary`, `animate-breathe` with an `animate-nudge-down` arrow), which smooth-scrolls to `#flow`. No store badges in the hero; they live in the download section. Then `#flow`, the animation's own section: a left-aligned `SectionHeader` ("Half a sentence is enough.") on the animation row's left edge, then the Beams pipeline (typed words → the Fire → Kindling → shelf of five). The headline never wraps past three lines. On desktop the pipeline row is centred (`lg:grid-cols-[22rem_minmax(0,39rem)] lg:justify-center lg:gap-24`: the typed line's column sets its box's width, the 96px gap gives its beam into the Fire a visible length, and that beam starts flush against the box via `flushStart`; every other beam keeps the 6px `GAP`). Each statement in `scenarios.ts` must stay under about 75 characters so its typing ends before the first beam. The animation itself is unchanged; don't alter it when restyling the hero
   ├── ProblemSection    — raw vignettes ("Monday 11pm, chest tight")
   ├── HowItWorks        — how-it-works/: four steps, pinned phone on lg, stories player below; id="paths"
   ├── TrustSection      — privacy promises, only what docs/xolace.md §9/§11 say is true today
@@ -339,7 +349,7 @@ All section spacing is driven by CSS tokens in `app/globals.css`. **Never hardco
 
 | Token | Default | Desktop (`≥768px`) | Meaning |
 |-------|---------|---------------------|---------|
-| `--section-py` | `5rem` (80px) | `8rem` (128px) | Section top/bottom padding |
+| `--section-py` | `4rem` (64px) | `6rem` (96px) | Section top/bottom padding |
 | `--section-px` | `1rem` (16px) | same | Section left/right padding — **always equal** |
 | `--content-w` | `64rem` (1024px) | — | Standard content max-width |
 | `--content-w-wide` | `80rem` (1280px) | — | Wide two-column layouts |

@@ -37,7 +37,8 @@ export function SectionHeading({ children, className, id }: TextProps) {
     <h2
       id={id}
       className={cn(
-        "text-[2rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.05]",
+        // 32px phones, 48px tablet, 56px desktop: always one step under the home hero (40 / 56 / 72px)
+        "text-[2rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.05] lg:text-[3.5rem] lg:tracking-[-0.025em]",
         className
       )}
     >
@@ -86,6 +87,114 @@ export function Body({ children, className }: TextProps) {
 }
 
 // Soft rose and teal light behind a hero; the parent must be `relative`
+type SectionHeaderProps = {
+  title: ReactNode
+  description?: ReactNode
+  // Small uppercase label above the title; leave it out unless it adds something the title doesn't say
+  eyebrow?: string
+  // Put on the title, for the section's aria-labelledby
+  id?: string
+  align?: "start" | "center"
+  className?: string
+}
+
+// The one header every section uses: optional eyebrow, the h2, an optional description, with the site's fixed gaps.
+// Follow it with `sectionContentGap` on the section's content, so header-to-content spacing is the same everywhere.
+export function SectionHeader({
+  title,
+  description,
+  eyebrow,
+  id,
+  align = "start",
+  className,
+}: SectionHeaderProps) {
+  const center = align === "center"
+  return (
+    <div
+      className={cn(
+        "flex flex-col",
+        center ? "items-center text-center" : "items-start text-left",
+        className
+      )}
+    >
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <SectionHeading id={id} className={eyebrow ? "mt-6" : undefined}>
+        {title}
+      </SectionHeading>
+      {description && (
+        // max-w-xl keeps a description to about two lines on desktop rather than one long line across the page
+        <Lead className={cn("mt-8 max-w-xl", center && "mx-auto")}>
+          {description}
+        </Lead>
+      )}
+    </div>
+  )
+}
+
+// The gap between a section's header and its content, on every page
+export const sectionContentGap = "mt-10 md:mt-12"
+
+const sectionWidths = {
+  default: "section-container",
+  wide: "section-container-wide",
+  narrow: "section-container-narrow",
+} as const
+
+type SectionProps = {
+  // Also the anchor for links (#id) and the base of the title's id for aria-labelledby
+  id?: string
+  title?: ReactNode
+  description?: ReactNode
+  eyebrow?: string
+  align?: "start" | "center"
+  width?: keyof typeof sectionWidths
+  className?: string
+  // Lines the header up with something narrower than the container, e.g. a centred content row
+  headerClassName?: string
+  children: ReactNode
+}
+
+// The wrapper every section uses: the site's section padding, a content width, an optional SectionHeader, and the
+// standard gap before the content. Build sections with this instead of hand-typing padding, widths or gaps.
+export function Section({
+  id,
+  title,
+  description,
+  eyebrow,
+  align,
+  width = "wide",
+  className,
+  headerClassName,
+  children,
+}: SectionProps) {
+  const titleId = title && id ? `${id}-title` : undefined
+  return (
+    <section
+      id={id}
+      aria-labelledby={titleId}
+      className={cn("section-spacing relative", className)}
+    >
+      <div className={cn(sectionWidths[width], "relative z-10")}>
+        {title ? (
+          <>
+            <SectionHeader
+              id={titleId}
+              title={title}
+              description={description}
+              eyebrow={eyebrow}
+              align={align}
+              className={headerClassName}
+            />
+            <div className={sectionContentGap}>{children}</div>
+          </>
+        ) : (
+          children
+        )}
+      </div>
+    </section>
+  )
+}
+
 export function HeroGlow() {
   return (
     <div
@@ -134,5 +243,8 @@ export const ledgerButton = {
     "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-ui text-primary-foreground transition-colors hover:bg-primary/85",
   ghost:
     "inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-6 py-3 text-ui text-primary transition-colors hover:bg-primary/[0.06]",
+  // Neutral partner to primary: a soft translucent fill in the text colour, the same material as the navbar's track
+  secondary:
+    "inline-flex items-center justify-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.06] px-6 py-3 text-ui text-foreground transition-colors hover:bg-foreground/[0.1]",
   link: "inline-flex items-center gap-1.5 text-ui text-primary transition-colors hover:text-primary/75",
 }

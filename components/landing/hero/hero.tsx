@@ -1,10 +1,11 @@
 "use client"
 
-// One scene, not two halves: the flow starts in the copy column (the visitor's words), beams
-// across into the Fire, and fans out to the day's four Kindlings from the shelf of five.
+// The copy leads, centred, on every screen size; the animation sits below it, centred as one row on desktop:
+// the visitor's words (a 22rem column; the 96px gap gives the beam into the Fire room to read as a line) beam across into the Fire and fan out to the day's
+// four Kindlings from the shelf of five. The 39rem cap keeps the pipeline at the width it was designed at.
 import { createRef, useRef, useState } from "react"
 import { useMediaQuery } from "@/hooks/use-media-query"
-import { Spotlight } from "@/components/ui/spotlight"
+import { HeroGlow, Section } from "@/components/shared/ledger"
 import { KINDLINGS } from "@/lib/kindlings"
 import { Beam, useBeamPaths, type Edge } from "./beams"
 import { HeroCopy, PlusNote } from "./hero-copy"
@@ -21,6 +22,9 @@ import {
   SUPPORTS_STAGE,
   usePipelineLoop,
 } from "./use-pipeline-loop"
+
+// The animation's section; the hero's "How it works" button scrolls here
+const FLOW_ID = "flow"
 
 const shelfNames = new Intl.ListFormat("en", { type: "conjunction" }).format(
   KINDLINGS.map((k) => k.name)
@@ -44,7 +48,7 @@ export function Hero() {
   )
 
   const edges: Edge[] = [
-    { id: "share", from: shareRef, to: fireRef },
+    { id: "share", from: shareRef, to: fireRef, flushStart: true },
     { id: "fire", from: fireRef, to: forkRef },
     { id: "no", from: forkRef, to: noRef, cross: true },
     { id: "fork", from: forkRef, to: kindlingRef },
@@ -60,13 +64,30 @@ export function Hero() {
   const once = (at: number) => (!still && stage >= at ? `p${pass}` : null)
 
   return (
-    <section className="section-spacing section-spacing-x relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
-      <Spotlight duration={8} xOffset={80} />
+    <>
+      {/* The hero is the message alone, filling the first screen; the animation is its own section below */}
+      <section className="section-spacing relative flex min-h-svh flex-col items-center justify-center overflow-hidden">
+        {/* The same single, still glow as the other pages' heroes: no moving light beams */}
+        <HeroGlow />
+        {/* mt-16 offsets the fixed 64px navbar, so the content sits centred in the visible screen */}
+        <div className="section-container-wide relative z-10 mt-16 w-full">
+          <HeroCopy flowId={FLOW_ID} />
+        </div>
+      </section>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
+      {/* scroll-mt-16 keeps the section clear of the fixed 64px navbar when "How it works" scrolls here */}
+      <Section
+        id={FLOW_ID}
+        title="Half a sentence is enough."
+        description="Say it however it comes. Xolace hears what's underneath, then finds what helps today."
+        className="scroll-mt-16 overflow-hidden"
+        // Starts on the animation's left edge: its 28rem (max-w-md) column on tablets, the 67rem row on desktop
+        // (22rem + the 6rem gap + 39rem)
+        headerClassName="mx-auto w-full md:max-w-md lg:max-w-[67rem]"
+      >
         <div
           ref={containerRef}
-          className="relative grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+          className="relative grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[22rem_minmax(0,39rem)] lg:justify-center lg:gap-24"
         >
           <svg
             aria-hidden
@@ -121,31 +142,24 @@ export function Hero() {
             })}
           </svg>
 
-          <div className="relative z-10">
-            <HeroCopy
-              slot={
-                <ShareLine
-                  ref={shareRef}
-                  key={`share-${pass}`}
-                  text={scenario.share}
-                  still={still}
-                />
-              }
+          {/* On desktop the typed line sits at the right of its cell, right beside the Fire it beams into */}
+          <div className="relative z-10 lg:flex lg:justify-end">
+            <ShareLine
+              ref={shareRef}
+              key={`share-${pass}`}
+              text={scenario.share}
+              still={still}
             />
           </div>
 
+          {/* The heading above explains the flow; this names what the hidden animation shows */}
+
           <p className="sr-only">
-            How Xolace works: you say what&apos;s true in your own words. The
-            Fire reflects back what it hears underneath. If you need support
-            right now, Kindling builds three or four supports for today from a
-            shelf of {KINDLINGS.length}: {shelfNames}. Kindling is part of
+            The shelf of {KINDLINGS.length}: {shelfNames}. Kindling is part of
             Xolace Plus, one set a day.
           </p>
 
-          <div
-            aria-hidden
-            className="relative z-10 flex flex-col items-center lg:py-24"
-          >
+          <div aria-hidden className="relative z-10 flex flex-col items-center">
             <div className="flex w-full flex-col items-center gap-16 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
               <FireNode
                 ref={fireRef}
@@ -170,12 +184,7 @@ export function Hero() {
             <PlusNote className="mt-12 text-center lg:mt-14 lg:self-end lg:text-right" />
           </div>
         </div>
-      </div>
-
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 hidden h-175 w-175 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/4 blur-[140px] md:block" />
-        <div className="absolute right-1/3 bottom-0 hidden h-87.5 w-87.5 rounded-full bg-accent/4 blur-[100px] md:block" />
-      </div>
-    </section>
+      </Section>
+    </>
   )
 }
