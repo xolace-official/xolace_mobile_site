@@ -122,13 +122,85 @@ Every design decision should feel like it belongs in the same room as the app: *
 - **Accent** — warm teal-green (`--accent`)
 - **Dark background** — deep indigo (`oklch(0.145 0.04 281)` in dark, hue 285)
 - **Surface hierarchy** — `--xo-surface-lowest` → `--xo-surface-low` → `--xo-surface-bright` → `--xo-outline-variant`
-- **Serif (`font-serif`, Lora)** — for emotional content: mirrors, reflections, quotes, manifesto
-- **Sans (`font-sans`, Space Grotesk)** — for UI: buttons, labels, navigation
+- **One typeface: DM Sans** (`font-sans`, loaded in `app/layout.tsx`). `font-serif` is mapped to DM Sans in `globals.css`, so it changes nothing; don't add it to new code. **Geist Mono** (`font-mono`) is for small labels only. Do not add another font without asking.
 - **Minimal motion** — fades and breath animations only. Nothing bouncy except the download/celebration moment.
-- **Global utility classes** (defined in `globals.css`): `.texture`, `.cta-gradient`, `.animate-gentle-pulse`, `.screen-content-gradient`
+- **Global utility classes** (defined in `globals.css`): `.cta-gradient`, `.liquid-glass` (the navbar's glass surface; in `@layer components`, so utilities override it), `.animate-gentle-pulse`, `.screen-content-gradient`, `.section-label`. `.texture` exists but is switched off in `layout.tsx`.
 - **Document pages (manifesto, pricing, safety) use the ledger style** from `components/shared/ledger.tsx`: `Eyebrow`, `DisplayHeading` (h1), `SectionHeading` (h2), `CardHeading` (h3), `Lead`, `Body`, `Hairline`, `LedgerSection` (label left, content right, hairline above) and `ledgerButton` classes, plus `HeroGlow` for the soft rose/teal light behind each page hero. "Warm Stripe": `font-medium` headings (never semibold/bold), tight tracking, left-aligned, hairline dividers between sections, `rounded-2xl` cards on `bg-xo-surface-lowest`, pill buttons and toggles, no drop shadows. Rose tints (`bg-primary/[0.03–0.04]`) mark the warm moments: the Never band, example quotes, the Plus column, the closing panel. `accent` only marks crisis help. Use these components instead of typing sizes, so the scale stays the same across pages. All three pages use `section-container-wide` and `main.pt-16 md:pt-20`.
 
 ---
+
+## Design Standards — consistency is the whole job
+
+The site is being redesigned section by section (branch `feat-site-redesign`) to award level. What makes a site look world-class, and not AI-made, is that every page uses the same few sizes, weights, gaps and widths. Nothing here is new: it writes down what `components/shared/ledger.tsx` and `globals.css` already do, and makes them the rule for **every** page, the landing page included.
+
+### Redesign workflow
+
+1. Work on one part at a time, in the order the user sets (navbar first, then the hero, and so on).
+2. When the user hasn't given a direction, show 2–3 options as a published artifact first: live desktop and phone frames, the mobile menu or open state shown, the site's real tokens, logo and copy. The user picks; then build.
+3. When the user gives a reference site, follow its structure and behaviour closely, filled with Xolace's own content and tokens. Don't add features the reference has that Xolace has no content for.
+4. Build with the existing components and patterns below. Check the result at 375px and 1280px, in light and dark, then run `bun run typecheck`, `bun run lint` and `bun run test`.
+5. Anything outside the part being redesigned: flag it and ask.
+
+### Type scale — use the components, never type sizes by hand
+
+| Role | Component (`ledger.tsx`) | Mobile → desktop | Weight / tracking |
+|------|--------------------------|------------------|-------------------|
+| Page title (one `h1` per page) | `DisplayHeading` | 40px → 56px (md) → 64px (lg) | medium, −0.025em → −0.03em |
+| Section title (`h2`) | `SectionHeading` | 32px → 48px | medium, −0.02em |
+| Card / item title (`h3`) | `CardHeading` | 20px → 26px | medium, −0.01em |
+| Subtitle under a title | `Lead` | 18px → 22px, muted | regular |
+| Running text | `Body` | 16px → 17px, muted, `leading-relaxed` | regular |
+| Label above a title | `Eyebrow` | 12px, uppercase, 0.14em | regular, muted |
+| UI text: nav links, dropdown labels, buttons (`ledgerButton`), footer links, menu links | `text-ui` token | 15px / 24px line | medium for nav and buttons |
+| Small UI text: the line under a menu item | `text-ui-sm` token | 13px / 20px line, muted | regular |
+| Fine print, captions | — | 12px `text-xs`, muted | regular |
+
+- **Sizes are set once, for the whole site, never for one component.** A size belongs to a role (page title, subtitle, UI text…), not to a component. To make the nav text bigger, change the `text-ui` token in `globals.css`, and every nav link, button and footer link changes with it. Never give one element its own size (`text-[0.9375rem]`) when it plays a role that's in this table.
+- UI tokens live in the `@theme inline` block of `globals.css` (`--text-ui`, `--text-ui-sm`). A new token must also be registered in `extendTailwindMerge` in `lib/utils.ts`, or `cn()` mistakes it for a colour and drops it.
+- Sections not yet redesigned still use `text-sm` for UI text; move them to `text-ui` when their turn comes.
+- Light-mode `--muted-foreground` is `oklch(0.47 0.03 282)` (it used to equal `--foreground`). Text faded further on top of it (`text-muted-foreground/20` to `/50`, about 130 uses) is now lighter in light mode than when it was written: check each one's contrast when its section is redesigned, and prefer plain `text-muted-foreground` for anything people need to read.
+- Headings are `font-medium`. Never `font-semibold` or `font-bold` on a heading. (The landing hero `h1` still uses semibold; it moves to `DisplayHeading` when the hero is redesigned.)
+- Headings get `text-balance`. Running text stays under ~65 characters: `max-w-2xl` for `Lead` and `Body`, `max-w-3xl` for `DisplayHeading`.
+- If a size you need isn't in the table, ask before adding one. Don't invent `text-[2.2rem]`.
+
+### Vertical rhythm — the same gaps everywhere
+
+| Between | Gap |
+|---------|-----|
+| `Eyebrow` → heading | `mt-6` |
+| Heading → `Lead` | `mt-8` |
+| `Lead` → buttons | `mt-10` |
+| Section header → section content | `mt-12 md:mt-16` |
+| Paragraph → paragraph | `mt-4` (or `gap-4` in a flex column) |
+| Cards in a grid | `gap-4 md:gap-6` |
+| Inside a card | `p-6 md:p-8`, children `gap-4` |
+
+Use `gap` on flex/grid parents in preference to margins on children. Spacing values come from Tailwind's 4px scale; stick to 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 12, 16, 20, 24. Section padding comes only from the section utilities (see Layout Spacing System).
+
+### Shape, colour and interaction
+
+- Radii: buttons, pills, toggles `rounded-full`; cards and panels `rounded-2xl`; small hover backgrounds (nav links, icon buttons) `rounded-md` or `rounded-full` to match their siblings.
+- Buttons: `ledgerButton.primary` / `.ghost` / `.link`. To make one smaller, override padding with `cn(ledgerButton.primary, "px-4 py-2")`; don't write a new button style.
+- Borders and dividers: `border-border` (or `/60` on glass surfaces) and `Hairline`. No drop shadows on cards.
+- Every interactive element has a hover state, a visible `focus-visible` state, and a touch target of at least 44px on phones (`min-h-11` / `size-11`).
+- Active page: `text-primary` plus `aria-current="page"`. Never colour alone without the attribute.
+
+### Navbar (`components/shared/navbar.tsx`)
+
+Fixed, full-width and `h-16` (64px). The glass is a separate layer behind the contents: a `motion.div` with `.liquid-glass` (thin gradient fill, a sheen in `::before`, a bright top lip, a soft shadow; no bottom line) plus `backdrop-blur-2xl backdrop-saturate-200 backdrop-brightness-105`. Its opacity follows the scroll (`useScroll` + `useTransform`, 0 → 1 over the first `GLASS_FADE_PX`), so at the top the bar is clear and the hero shows through, and the glass appears as you scroll. It's a motion value, so scrolling never re-renders the header. Write backdrop filters as these utilities: a `backdrop-filter` inside `globals.css` is dropped by the CSS build. Contents sit in `section-container-wide` so the logo lines up with page content. Logo left (`XolaceLogo size="sm"`, 40px; scaled to 32px on phones), links centred inside a recessed track (`.liquid-glass-track h-10 rounded-full px-0.5`, 36px items; the theme switch matches it at 40px on desktop), and `ThemeSwitch` on the right on every screen size. There is no "Get the app" in the bar. Phones get a 56px bar (`h-14 md:h-16`; the sheet sits at `top-14`). The dropdown panel is solid `bg-background`.
+
+- **Every item in the bar uses one class, `navItemClass()` in `desktop-nav.tsx`**, links and dropdown triggers alike: `text-ui` medium, 36px tall in a 40px track. Items have no background of their own: one `SlidingPill` (`layoutId="nav-pill"`, `bg-background ring-1 ring-border shadow-sm`) glides to the hovered or focused item, stays on an open dropdown (the menu's `value` is controlled for this), and rests on the current page. The current page's text is `text-primary`, the lit item's `text-foreground`, the rest muted. Dropdown items and every phone menu row are `text-ui` too: the nav has one text size.
+- Theme: `ThemeSwitch` (`components/shared/theme-switch.tsx`) on desktop and phone alike: sun and moon side by side in a `.liquid-glass-track`, icons only, 36px on phones and 40px on desktop, the current theme on a raised pill (`layoutId="theme-pill"`) that slides across on click or tap, `aria-pressed` on each button, the new theme fading in through a view transition. Each option keeps a 44px touch area through an invisible `::after`. It shows no current option until mounted, so server and client HTML match. `AnimatedThemeToggler` is no longer used in the bar.
+- Phone bar: logo, theme switch and the menu button (a 44px `size-11 -m-1` button drawing a 36px circle, so it lines up with the switch and stays easy to tap). The right-hand group is `shrink-0` below `md` (both sides are `flex-1` only on desktop, to centre the links). Mobile and desktop are sized separately: don't force phone sizes onto desktop or the reverse.
+- With `asChild`, put classes on `NavigationMenuLink`, never on the child `Link`: Radix Slot joins class strings without `cn()`, so the primitive's `text-xs` and `hover:bg-muted` would win (this made plain links render at 12px).
+
+- **Every nav item lives in `PRIMARY_NAV` in `lib/navigation.ts`. Never add links inside the components.**
+  - A plain link: `{ href: "/blog", label: "Blog", icon: Newspaper }` (the icon shows in the phone menu).
+  - A dropdown with an arrow: `{ label: "Resources", children: [...] }`. Each child takes `href`, `label`, a lucide `icon`, and `external: true` for other sites or files (opens in a new tab, shows ↗).
+  - Order in the array is the order on screen, on desktop and phone alike.
+- Desktop: `components/shared/desktop-nav.tsx`, built on the shadcn `NavigationMenu` (`components/ui/navigation-menu.tsx`, Radix: opens on hover or click, arrow keys, Escape). A dropdown is a panel centred under the links, two columns of icon + label (no descriptions, so there's no second text size); keep each dropdown to an even number of items so the rows fill. Style overrides live in `desktop-nav.tsx`; the primitive stays as generated (apart from the `cn` import fix).
+- Below `md` everything moves into `components/shared/mobile-menu.tsx`: a full-screen sheet under the 56px bar. Mobile is the priority: most visitors are on phones. While it's open the bar drops its glass and takes the same `bg-background`, so bar and sheet read as one surface. Every `PRIMARY_NAV` entry is a row in one rounded card (icon tile, label, chevron; phone-settings style); a dropdown is a row that expands in place (shadcn `Accordion`, `type="single" collapsible`: one dropdown open at a time, and the one holding the current page starts open). Its links hang off a guide line that drops from the parent's icon (`ul.ms-8`; the line and branches are `::after`/`::before` on each `li`), text only, shifted in, in `text-muted-foreground`; the current page's branch and text turn pink. Any number of dropdowns looks the same. The card's last row is "Get the app" (`GET_APP_LINK` in `lib/navigation.ts`, pink icon tile), the nav's only download entry. On an iPhone/iPad it links straight to the App Store and on Android to Google Play, in the same tab so the phone opens the store app (`useStoreUrl` in `hooks/use-store-url.ts` over `detectMobilePlatform`/`storeUrlFor` in `lib/store.ts`, unit-tested; iPads that report as a Mac are caught by their touchscreen). Any other device, and the server render, gets `/#download`: it closes the menu first and pushes the hash on the next tick, because unlocking the scroll would otherwise cancel a same-page jump. Below the card: a "Need to talk to someone now?" panel with the region's crisis lines (`CrisisLineList` + `DANGER_LINE`, faint `accent` border and tint, numbers in the text colour, since `accent` is too light for text in light mode). No store buttons in the drawer. Opening unrolls the sheet top-down with `clip-path` (no reflow) and drops the rows in one after another; closing reverses it. Reduced motion shows and hides it instantly. While open: `useScrollLock` (`hooks/use-scroll-lock.ts`) fixes the body in place (stops iOS touch scroll and Lenis; restores the position on close, unless a link went to another page), `useInertOutside` (`hooks/use-inert-outside.ts`) makes the rest of the page inert, focus moves to the first link once the sheet has opened, and the sheet itself scrolls (`data-lenis-prevent`, `overscroll-contain`). It closes on Escape (focus back to the button), on navigation, on tapping a link, and when the screen widens past `md`. Closed, it is `visibility: hidden` and `inert`. The menu icon turns into the X. Every top-level entry, dropdowns included, has a lucide `icon` in `PRIMARY_NAV` for these rows; the desktop bar shows them as text only.
+- Because the bar is 64px, pages start with `main.pt-16 md:pt-20` and sticky elements use `top-24` or lower (`top-28` is the existing value).
 
 ## Architecture
 
@@ -166,13 +238,13 @@ ThemeProvider (next-themes — defaultTheme="system", keyboard shortcut "D" togg
 components/
   landing/        # One file per landing page section + page/HomePage.tsx
   manifesto/      # v2/ is active; top-level v1 components are kept but unused
-  shared/         # Navbar, Footer, SmoothScroll, MobileDownloadBar
+  shared/         # Navbar + MobileMenu, Footer, SmoothScroll, MobileDownloadBar, ledger.tsx (type scale)
   ui/             # shadcn primitives + custom UI (Iphone, Marquee, Spotlight…)
   socials/        # Brand SVG icons (TikTok, Instagram, LinkedIn, WhatsApp) — no lucide equivalent
 providers/        # MotionProvider (and future PostHogProvider)
-lib/              # utils.ts (cn helper). kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
-                  # links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
-hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus
+lib/              # utils.ts (cn helper). store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
+                  # navigation.ts (navbar + mobile menu links), links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
+hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus; use-scroll-lock.ts and use-inert-outside.ts — for overlays like the phone menu
 utils/supabase/   # Browser client factory — getSupabaseBrowserClient()
 ```
 
@@ -268,7 +340,7 @@ All section spacing is driven by CSS tokens in `app/globals.css`. **Never hardco
 | Token | Default | Desktop (`≥768px`) | Meaning |
 |-------|---------|---------------------|---------|
 | `--section-py` | `5rem` (80px) | `8rem` (128px) | Section top/bottom padding |
-| `--section-px` | `2rem` (32px) | same | Section left/right padding — **always equal** |
+| `--section-px` | `1rem` (16px) | same | Section left/right padding — **always equal** |
 | `--content-w` | `64rem` (1024px) | — | Standard content max-width |
 | `--content-w-wide` | `80rem` (1280px) | — | Wide two-column layouts |
 | `--content-w-narrow` | `48rem` (768px) | — | Focused sections (download, etc.) |

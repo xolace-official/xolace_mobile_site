@@ -131,8 +131,8 @@ export function LedgerSection({
 
 export const ledgerButton = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-colors hover:bg-primary/85",
+    "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-ui text-primary-foreground transition-colors hover:bg-primary/85",
   ghost:
-    "inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-6 py-3 text-sm text-primary transition-colors hover:bg-primary/[0.06]",
-  link: "inline-flex items-center gap-1.5 text-sm text-primary transition-colors hover:text-primary/75",
+    "inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-6 py-3 text-ui text-primary transition-colors hover:bg-primary/[0.06]",
+  link: "inline-flex items-center gap-1.5 text-ui text-primary transition-colors hover:text-primary/75",
 }

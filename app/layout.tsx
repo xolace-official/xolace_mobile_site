@@ -60,6 +60,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      // globals.css sets smooth scrolling on <html>; this tells Next to switch it off during route changes
+      data-scroll-behavior="smooth"
       className={cn(
         "antialiased",
         fontMono.variable,

@@ -129,7 +129,7 @@ export function Footer() {
                         href={l.href}
                         target={l.external ? "_blank" : undefined}
                         rel={l.external ? "noopener noreferrer" : undefined}
-                        className="text-sm font-light text-muted-foreground/80 transition-colors duration-300 hover:text-foreground"
+                        className="text-ui font-light text-muted-foreground/80 transition-colors duration-300 hover:text-foreground"
                       >
                         {l.label}
                       </Link>
@@ -143,10 +143,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-start justify-between gap-3 border-t border-border/15 pb-10 sm:flex-row sm:items-center md:pb-0">
-          <p className="max-w-xl font-serif text-[12px] leading-relaxed text-muted-foreground/55 italic">
+          {/* Full muted colour, not faded: this is crisis information and must stay readable in light mode */}
+          <p className="max-w-xl font-serif text-[12px] leading-relaxed text-muted-foreground italic">
             Xolace is not a crisis service. {DANGER_LINE} To talk to someone
             now:{" "}
-            <CrisisLineInline linkClassName="transition-colors duration-300 hover:text-muted-foreground" />
+            <CrisisLineInline linkClassName="transition-colors duration-300 hover:text-foreground" />
             .
           </p>
           <p className="shrink-0 text-sm tracking-[0.04em] text-muted-foreground/55 sm:text-[11px]">
