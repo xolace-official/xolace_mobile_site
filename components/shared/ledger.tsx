@@ -11,7 +11,8 @@ export function Eyebrow({ children, className }: TextProps) {
   return (
     <p
       className={cn(
-        "text-xs tracking-[0.14em] text-muted-foreground/70 uppercase",
+        // Full muted colour, not faded: at 12px a faded label falls under 4.5:1 contrast
+        "text-xs tracking-[0.14em] text-muted-foreground uppercase",
         className
       )}
     >
@@ -48,16 +49,21 @@ export function SectionHeading({ children, className, id }: TextProps) {
   )
 }
 
-export function CardHeading({ children, className }: TextProps) {
+// `as="p"` gives text the card-title size without making it a heading (e.g. a quoted moment)
+export function CardHeading({
+  children,
+  className,
+  as: Tag = "h3",
+}: TextProps & { as?: "h3" | "p" }) {
   return (
-    <h3
+    <Tag
       className={cn(
         "text-xl leading-snug font-medium tracking-[-0.01em] text-foreground md:text-[1.625rem] md:leading-[1.15]",
         className
       )}
     >
       {children}
-    </h3>
+    </Tag>
   )
 }
 
@@ -152,6 +158,8 @@ type SectionProps = {
   className?: string
   // Lines the header up with something narrower than the container, e.g. a centred content row
   headerClassName?: string
+  // Decorative layers behind the content (glows, flourishes), drawn under the container; mark them aria-hidden
+  backdrop?: ReactNode
   children: ReactNode
 }
 
@@ -166,6 +174,7 @@ export function Section({
   width = "wide",
   className,
   headerClassName,
+  backdrop,
   children,
 }: SectionProps) {
   const titleId = title && id ? `${id}-title` : undefined
@@ -175,6 +184,7 @@ export function Section({
       aria-labelledby={titleId}
       className={cn("section-spacing relative", className)}
     >
+      {backdrop}
       <div className={cn(sectionWidths[width], "relative z-10")}>
         {title ? (
           <>
