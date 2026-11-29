@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { FaqAnswer } from "@/components/faq/faq-answer"
+import { PlusMinus } from "@/components/shared/plus-minus"
 import {
   Accordion,
   AccordionContent,
@@ -41,20 +42,26 @@ export function LandingFaq() {
             <AccordionItem
               key={item.id}
               value={item.id}
-              className="border-border"
+              // The answer's height eases open on the site's curve (300ms) instead of the default 200ms ease-out
+              className="border-border **:data-[slot=accordion-content]:duration-300 **:data-[slot=accordion-content]:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:**:data-[slot=accordion-content]:animate-none"
             >
               <AccordionTrigger
                 className={cn(
                   textStyles.cardHeading,
-                  "items-center gap-8 py-6 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5"
+                  // The primitive's chevrons give way to the PlusMinus mark
+                  "items-center gap-8 py-6 hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden"
                 )}
               >
                 {item.question}
+                <PlusMinus className="ms-auto" />
               </AccordionTrigger>
               <AccordionContent className="pb-0">
                 <FaqAnswer
                   item={item}
-                  className={cn(textStyles.body, "max-w-2xl pr-8 pb-6")}
+                  className={cn(
+                    textStyles.body,
+                    "max-w-2xl animate-in pr-8 pb-6 duration-300 fade-in-0 motion-reduce:animate-none"
+                  )}
                 />
               </AccordionContent>
             </AccordionItem>

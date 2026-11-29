@@ -345,13 +345,12 @@ Pages render the `global` region on the server and stay static. In the browser, 
 
 ### Supabase
 
-The only live backend integrations are:
+The only live backend integration is:
 - **`waitlist` table** — `WaitlistForm` → `components/landing/waitlist-form.tsx`
-- **`supporters` table** — `SupportForm` → `components/landing/support-form.tsx`
 
-New forms must follow `getSupabaseBrowserClient()` from `utils/supabase/client.ts`. Same error/success animation pattern as `WaitlistForm`.
+New forms must follow `getSupabaseBrowserClient()` from `utils/supabase/client.ts`. Same error/success animation pattern as `WaitlistForm`. Never show a success message for something that wasn't saved.
 
-The `supporters` table requires a migration before `SupportForm` will work:
+There is no supporter sign-up: the old `SupportForm` only logged to the console while telling people "You're in", and was removed. If one is built, it writes to a `supporters` table, which needs this migration first:
 ```sql
 create table supporters (
   id uuid default gen_random_uuid() primary key,
