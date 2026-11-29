@@ -158,6 +158,8 @@ type SectionProps = {
   backdrop?: ReactNode
   // The content runs the full screen width (e.g. a marquee) while the header keeps the page's width
   fullBleed?: boolean
+  // For a section that places its own SectionHeader (e.g. beside its content): the id of that header's title
+  labelledBy?: string
   children: ReactNode
 }
 
@@ -174,6 +176,7 @@ export function Section({
   headerClassName,
   backdrop,
   fullBleed = false,
+  labelledBy,
   children,
 }: SectionProps) {
   const titleId = title && id ? `${id}-title` : undefined
@@ -192,7 +195,7 @@ export function Section({
   return (
     <section
       id={id}
-      aria-labelledby={titleId}
+      aria-labelledby={titleId ?? labelledBy}
       className={cn("section-spacing relative", className)}
     >
       {backdrop}
