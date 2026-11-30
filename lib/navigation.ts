@@ -1,16 +1,28 @@
 import {
+  BadgeCheck,
+  BookHeart,
   BookOpen,
+  Briefcase,
   Download,
   FileText,
+  Flame,
+  Gem,
+  Handshake,
   Heart,
+  HeartHandshake,
+  Info,
+  Library,
   LifeBuoy,
   MessageCircleQuestion,
   Newspaper,
+  ScanFace,
   ScrollText,
   ShieldCheck,
   Sparkles,
-  Tag,
   Users,
+  UsersRound,
+  Wind,
+  Megaphone,
   type LucideIcon,
 } from "lucide-react"
 import { WHITEPAPER_URL } from "@/lib/links"
@@ -22,6 +34,8 @@ export type NavLink = {
   icon?: LucideIcon
   // Opens in a new tab: other sites, and files like the whitepaper PDF
   external?: boolean
+  // The page isn't built yet: listed with a "Soon" label and goes nowhere. Delete the flag when the page ships.
+  soon?: boolean
 }
 
 // An entry with `children` renders as a dropdown with an arrow; anything else is a plain link
@@ -38,46 +52,69 @@ export function isNavGroup(entry: NavEntry): entry is NavGroup {
 }
 
 export const PRIMARY_NAV: NavEntry[] = [
-  { href: "/about", label: "About", icon: Users },
-  { href: "/manifesto", label: "Manifesto", icon: ScrollText },
-  { href: "/pricing", label: "Pricing", icon: Tag },
-  { href: "/safety", label: "Safety", icon: ShieldCheck },
   {
-    label: "Resources",
-    icon: BookOpen,
+    label: "Product",
+    icon: Sparkles,
+    children: [
+      { href: "/mirror", label: "The Mirror", icon: ScanFace, soon: true },
+      { href: "/kindling", label: "Kindling", icon: Flame, soon: true },
+      { href: "/xolacers", label: "Xolacers", icon: Users, soon: true },
+      { href: "/lantern", label: "Lantern", icon: BookOpen, soon: true },
+      { href: "/vent", label: "Vent", icon: Wind, soon: true },
+      { href: "/pricing", label: "Xolace Plus", icon: Gem },
+    ],
+  },
+  {
+    label: "Community",
+    icon: HeartHandshake,
     children: [
       {
-        href: "/faq",
-        label: "FAQ",
-        icon: MessageCircleQuestion,
+        href: "https://ambassador.xolaceinc.com",
+        label: "Ambassadors",
+        icon: BadgeCheck,
+        external: true,
       },
+      { href: "/support-us", label: "Support Xolace", icon: Heart },
+      {
+        href: "/partners",
+        label: "Partner with us",
+        icon: Handshake,
+        soon: true,
+      },
+      { href: "/careers", label: "Careers", icon: Briefcase, soon: true },
+    ],
+  },
+  {
+    label: "About",
+    icon: Info,
+    children: [
+      { href: "/about", label: "Our story", icon: BookHeart },
+      { href: "/manifesto", label: "Our approach", icon: ScrollText },
+      { href: "/safety", label: "Safety & privacy", icon: ShieldCheck },
+      { href: "/team", label: "Team", icon: UsersRound, soon: true },
+    ],
+  },
+  {
+    label: "Resources",
+    icon: Library,
+    children: [
+      // read.xolaceinc.com isn't serving pages yet
+      {
+        href: "https://read.xolaceinc.com",
+        label: "Journal",
+        icon: Newspaper,
+        external: true,
+        soon: true,
+      },
+      { href: "/faq", label: "FAQ", icon: MessageCircleQuestion },
+      { href: "/support", label: "Help & support", icon: LifeBuoy },
       {
         href: WHITEPAPER_URL,
         label: "Whitepaper",
         icon: FileText,
         external: true,
       },
-      {
-        href: "/press",
-        label: "Press",
-        icon: Newspaper,
-      },
-      {
-        href: "/support",
-        label: "Help & support",
-        icon: LifeBuoy,
-      },
-      {
-        href: "/support-us",
-        label: "Support Xolace",
-        icon: Heart,
-      },
-      {
-        href: "https://ambassador.xolaceinc.com",
-        label: "Ambassadors",
-        icon: Sparkles,
-        external: true,
-      },
+      { href: "/press", label: "Press", icon: Megaphone },
     ],
   },
 ]
@@ -87,7 +124,9 @@ export function isActivePath(pathname: string, href: string) {
 }
 
 export function isGroupActive(pathname: string, group: NavGroup) {
-  return group.children.some((child) => isActivePath(pathname, child.href))
+  return group.children.some(
+    (child) => !child.soon && isActivePath(pathname, child.href)
+  )
 }
 
 // The last row of the phone menu (the bar itself has no download button). On iPhone/iPad and Android the row

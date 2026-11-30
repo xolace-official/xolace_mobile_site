@@ -5,6 +5,7 @@ import { useState } from "react"
 import { LayoutGroup, motion } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SoonTag } from "@/components/shared/soon-tag"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -162,6 +163,20 @@ function DropdownLink({ link, active }: { link: NavLink; active: boolean }) {
     "group/item flex items-center gap-3 rounded-xl px-3 py-2.5 text-ui font-medium hover:bg-foreground/[0.07] focus:bg-foreground/[0.07] in-data-[slot=navigation-menu-content]:rounded-xl data-active:bg-transparent data-active:hover:bg-foreground/[0.07] data-active:focus:bg-foreground/[0.07]",
     active ? "text-primary" : "text-foreground"
   )
+
+  // No page yet: plain text, out of the tab order, so it can't be clicked or focused
+  if (link.soon) {
+    return (
+      <span
+        aria-disabled
+        className="flex cursor-default items-center gap-3 rounded-xl px-3 py-2.5 text-ui font-medium text-muted-foreground"
+      >
+        {Icon && <Icon aria-hidden className="size-4 shrink-0" />}
+        {label}
+        <SoonTag className="ms-auto" />
+      </span>
+    )
+  }
 
   return (
     <NavigationMenuLink asChild active={active} className={className}>

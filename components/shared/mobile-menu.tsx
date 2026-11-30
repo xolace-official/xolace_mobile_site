@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SoonTag } from "@/components/shared/soon-tag"
 import { CrisisLineList } from "@/components/shared/crisis-lines"
 import { DANGER_LINE } from "@/lib/crisis-resources"
 import { useStoreUrl } from "@/hooks/use-store-url"
@@ -294,6 +295,18 @@ function MenuLink({
 // Text only and shifted in off the guide line, so sub-options read as children of their row, not as more main rows
 function SubRow(props: ItemProps) {
   const { link, active } = props
+  // No page yet: plain text with a "Soon" label, so a tap does nothing and the menu stays open
+  if (link.soon) {
+    return (
+      <span
+        aria-disabled
+        className="flex min-h-11 items-center gap-2 ps-6 pe-4 text-ui text-muted-foreground"
+      >
+        {link.label}
+        <SoonTag />
+      </span>
+    )
+  }
   return (
     <MenuLink
       {...props}
