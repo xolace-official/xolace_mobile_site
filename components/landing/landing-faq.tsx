@@ -36,7 +36,7 @@ export function LandingFaq() {
         </div>
       }
     >
-      <div className="max-w-3xl">
+      <>
         <Accordion type="single" collapsible className="border-t border-border">
           {items.map((item) => (
             <AccordionItem
@@ -72,7 +72,7 @@ export function LandingFaq() {
           See all questions
           <ArrowRight aria-hidden className="size-4" />
         </Link>
-      </div>
+      </>
     </Section>
   )
 }

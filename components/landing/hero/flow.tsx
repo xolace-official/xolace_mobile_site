@@ -74,7 +74,7 @@ export function Flow() {
     <Section
       id={FLOW_ID}
       title="Understood, then supported."
-      description="The Fire names what's underneath. Kindling gives you support made for it."
+      description="Say what's on your mind. The Fire names what's underneath it, and Kindling builds the support that fits."
       className="scroll-mt-16 overflow-hidden"
       // Starts on the animation's left edge: its 28rem (max-w-md) column on tablets, the 67rem row on desktop
       // (22rem + the 6rem gap + 39rem)

@@ -105,8 +105,8 @@ function CrisisCheck() {
         <div className="flex flex-col gap-4">
           <CardHeading>Checked before anything is written back.</CardHeading>
           <Body className="max-w-2xl">
-            Every word is checked for risk first. If it looks like a crisis, you
-            see real help instead of a reflection, and Kindling steps aside.
+            Every message is checked for risk first. In a crisis, you see real
+            help instead of a reflection.
           </Body>
           <Link href="/safety" className={cn(ledgerButton.link, "self-start")}>
             How safety works
@@ -126,7 +126,7 @@ export function TrustSection() {
       width="default"
       className="overflow-hidden"
       title="Safe to be honest."
-      description="Private by default, checked for safety before anything is written back, and never sold."
+      description="Private by default, checked for safety, and never sold."
     >
       {/* Same pair as the hero: the main action, then a neutral secondary */}
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

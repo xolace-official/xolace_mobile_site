@@ -7,12 +7,12 @@ export function PlusMinus({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "relative grid size-8 shrink-0 place-items-center rounded-full border border-border transition-colors duration-300 group-hover/accordion-trigger:border-foreground/30 group-aria-expanded/accordion-trigger:bg-foreground/[0.06] motion-reduce:transition-none",
+        "relative grid size-6 shrink-0 place-items-center text-muted-foreground transition-colors duration-300 group-hover/accordion-trigger:text-foreground group-aria-expanded/accordion-trigger:text-foreground motion-reduce:transition-none",
         className
       )}
     >
-      <span className="absolute h-px w-3 rounded-full bg-foreground" />
-      <span className="absolute h-3 w-px rounded-full bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded/accordion-trigger:rotate-90 motion-reduce:transition-none" />
+      <span className="absolute h-0.5 w-5 rounded-full bg-current" />
+      <span className="absolute h-5 w-0.5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded/accordion-trigger:rotate-90 motion-reduce:transition-none" />
     </span>
   )
 }

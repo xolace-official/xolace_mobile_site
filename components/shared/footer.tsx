@@ -52,7 +52,6 @@ const links: Record<"explore" | "legal" | "contact", NavLink[]> = {
     { label: "About", href: "/about" },
     { label: "Manifesto", href: "/manifesto" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Safety", href: "/safety" },
     { label: "FAQ", href: "/faq" },
     { label: "Support Xolace", href: "/support-us" },
     {
@@ -65,6 +64,7 @@ const links: Record<"explore" | "legal" | "contact", NavLink[]> = {
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
+    { label: "Safety", href: "/safety" },
     { label: "Support", href: "/support" },
   ],
   contact: [

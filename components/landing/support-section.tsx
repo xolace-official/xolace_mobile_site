@@ -20,8 +20,12 @@ const ease = [0.16, 1, 0.3, 1] as const
 export function SupportSection() {
   return (
     <Section id="support" labelledBy="support-title">
-      <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-xo-surface-lowest px-6 py-12 md:px-12 md:py-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+      {/* The panel starts at md: on phones the content sits on the page background, so it gets the full width */}
+      <div className="relative md:overflow-hidden md:rounded-2xl md:border md:border-border/50 md:bg-xo-surface-lowest md:px-12 md:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden md:block"
+        >
           <div className="absolute -top-32 -left-24 size-96 rounded-full bg-primary/[0.08] blur-[120px]" />
           <div className="absolute -right-20 -bottom-32 size-80 rounded-full bg-accent/[0.05] blur-[120px]" />
         </div>

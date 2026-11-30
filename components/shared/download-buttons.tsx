@@ -5,16 +5,22 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links"
 type DownloadButtonsProps = {
   className?: string
   align?: "start" | "center"
+  // "sm" is for the phone's bottom bar, where the badges must not eat the screen
+  size?: "default" | "sm"
 }
 
+// unoptimized: the badges are small PNGs, and the optimiser's AVIF step has hung on them, leaving blank badges
 export function DownloadButtons({
   className,
   align = "center",
+  size = "default",
 }: DownloadButtonsProps) {
+  const badge = size === "sm" ? "h-10" : "h-11"
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-4",
+        "flex flex-wrap items-center",
+        size === "sm" ? "gap-3" : "gap-4",
         align === "center" ? "justify-center" : "justify-start",
         className
       )}
@@ -31,14 +37,16 @@ export function DownloadButtons({
           alt="Download on the App Store"
           width={160}
           height={53}
-          className="h-11 w-auto dark:hidden"
+          unoptimized
+          className={cn(badge, "w-auto dark:hidden")}
         />
         <Image
           src="/images/app-store-mobile-dark.png"
           alt="Download on the App Store"
           width={160}
           height={53}
-          className="hidden h-11 w-auto dark:block"
+          unoptimized
+          className={cn(badge, "hidden w-auto dark:block")}
         />
       </a>
 
@@ -54,14 +62,16 @@ export function DownloadButtons({
           alt="Get it on Google Play"
           width={160}
           height={53}
-          className="h-11 w-auto dark:hidden"
+          unoptimized
+          className={cn(badge, "w-auto dark:hidden")}
         />
         <Image
           src="/images/play-store-dark.png"
           alt="Get it on Google Play"
           width={160}
           height={53}
-          className="hidden h-11 w-auto dark:block"
+          unoptimized
+          className={cn(badge, "hidden w-auto dark:block")}
         />
       </a>
     </div>
