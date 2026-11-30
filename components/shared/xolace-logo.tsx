@@ -24,15 +24,20 @@ export function XolaceLogo({
   priority = false,
 }: XolaceLogoProps) {
   const px = sizes[size]
+  const width = Math.round(px * LOGO_ASPECT_RATIO)
   return (
     <Image
       src="/logo/main-logo.png"
       alt="Xolace"
       height={px}
-      width={Math.round(px * LOGO_ASPECT_RATIO)}
-      style={{ height: px, width: "auto" }}
+      width={width}
+      // Box matches the attributes exactly (object-contain keeps the artwork's ratio inside it).
+      // `width: auto` rendered a fractional width, which Next flags as "width or height modified".
+      style={{ height: px, width }}
       className={cn("object-contain", className)}
-      priority={priority}
+      // Next 16 replaces `priority` with `preload`; eager loading too, since the navbar logo is often the page's LCP image
+      preload={priority}
+      loading={priority ? "eager" : undefined}
     />
   )
 }

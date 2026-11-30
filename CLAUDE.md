@@ -118,17 +118,118 @@ The website's job: move someone from "I feel seen by this" → "I trust them" �
 
 Every design decision should feel like it belongs in the same room as the app: **dark, warm, still**. Not bouncy, not corporate wellness.
 
-- **Primary** — deep rose/pink (`--primary`)
+- **Primary** — deep rose/pink (`--primary`). Anything carrying small text uses **`--primary-strong`** (`oklch(0.55 0.25 345)`): pink button fills with white text (`bg-primary-strong`; `ledgerButton.primary` and the shadcn `Button` default already do), and pink text in light mode (a global rule in `globals.css` maps `text-primary` to it when not `.dark`). The bright pink fails 4.5:1 in both uses (3.45:1 under white, 3.3:1 as light-mode text); keep it for glows, icons, tints, gradient display text and pink text in dark mode, where it passes
 - **Accent** — warm teal-green (`--accent`)
 - **Dark background** — deep indigo (`oklch(0.145 0.04 281)` in dark, hue 285)
 - **Surface hierarchy** — `--xo-surface-lowest` → `--xo-surface-low` → `--xo-surface-bright` → `--xo-outline-variant`
-- **Serif (`font-serif`, Lora)** — for emotional content: mirrors, reflections, quotes, manifesto
-- **Sans (`font-sans`, Space Grotesk)** — for UI: buttons, labels, navigation
+- **One typeface: DM Sans** (`font-sans`, loaded in `app/layout.tsx`). `font-serif` is mapped to DM Sans in `globals.css`, so it changes nothing; don't add it to new code. **Geist Mono** (`font-mono`) is for small labels only. Do not add another font without asking.
 - **Minimal motion** — fades and breath animations only. Nothing bouncy except the download/celebration moment.
-- **Global utility classes** (defined in `globals.css`): `.texture`, `.cta-gradient`, `.animate-gentle-pulse`, `.screen-content-gradient`
+- **Global utility classes** (defined in `globals.css`): `.cta-gradient`, `.animate-breathe` and `.animate-nudge-down` (calm scroll-down cues, off under reduced motion; plain CSS, since new `@theme` animations didn't reach the dev server), `.liquid-glass` (the navbar's glass surface; in `@layer components`, so utilities override it), `.animate-gentle-pulse`, `.screen-content-gradient`, `.section-label`. `.texture` exists but is switched off in `layout.tsx`.
 - **Document pages (manifesto, pricing, safety) use the ledger style** from `components/shared/ledger.tsx`: `Eyebrow`, `DisplayHeading` (h1), `SectionHeading` (h2), `CardHeading` (h3), `Lead`, `Body`, `Hairline`, `LedgerSection` (label left, content right, hairline above) and `ledgerButton` classes, plus `HeroGlow` for the soft rose/teal light behind each page hero. "Warm Stripe": `font-medium` headings (never semibold/bold), tight tracking, left-aligned, hairline dividers between sections, `rounded-2xl` cards on `bg-xo-surface-lowest`, pill buttons and toggles, no drop shadows. Rose tints (`bg-primary/[0.03–0.04]`) mark the warm moments: the Never band, example quotes, the Plus column, the closing panel. `accent` only marks crisis help. Use these components instead of typing sizes, so the scale stays the same across pages. All three pages use `section-container-wide` and `main.pt-16 md:pt-20`.
 
 ---
+
+## Design Standards — consistency is the whole job
+
+The site is being redesigned section by section (branch `feat-site-redesign`) to award level. What makes a site look world-class, and not AI-made, is that every page uses the same few sizes, weights, gaps and widths. Nothing here is new: it writes down what `components/shared/ledger.tsx` and `globals.css` already do, and makes them the rule for **every** page, the landing page included.
+
+### Redesign workflow
+
+1. Work on one part at a time, in the order the user sets (navbar first, then the hero, and so on).
+2. When the user hasn't given a direction, show 2–3 options as a published artifact first: live desktop and phone frames, the mobile menu or open state shown, the site's real tokens, logo and copy. The user picks; then build.
+3. When the user gives a reference site, follow its structure and behaviour closely, filled with Xolace's own content and tokens. Don't add features the reference has that Xolace has no content for.
+4. Build with the existing components and patterns below. Check the result at 375px and 1280px, in light and dark, then run `bun run typecheck`, `bun run lint` and `bun run test`.
+5. Anything outside the part being redesigned: flag it and ask.
+
+### Type scale — use the components, never type sizes by hand
+
+| Role | Component (`ledger.tsx`) | Mobile → desktop | Weight / tracking |
+|------|--------------------------|------------------|-------------------|
+| Page title (one `h1` per page) | `DisplayHeading` | 40px → 56px (md) → 64px (lg) | medium, −0.025em → −0.03em |
+| Home hero title (home page only) | `DisplayHeading` + `lg:text-[4.5rem]`, its `Lead` + `lg:text-2xl` | 40px → 56px (md) → 72px (lg); subtitle 24px on lg | medium, −0.03em |
+| Section title (`h2`) | `SectionHeading` | 36px → 48px (md) → 56px (lg) | medium, −0.02em → −0.025em |
+| Card / item title (`h3`) | `CardHeading` | 20px → 26px | medium, −0.01em |
+| Subtitle under a title | `Lead` | 18px → 22px, muted | regular |
+| Running text | `Body` | 16px → 17px, muted, `leading-relaxed` | regular |
+| Label above a title | `Eyebrow` | 12px, uppercase, 0.14em | regular, muted |
+| UI text: nav links, dropdown labels, buttons (`ledgerButton`), footer links, menu links | `text-ui` token | 15px / 24px line | medium for nav and buttons |
+| Small UI text: the line under a menu item | `text-ui-sm` token | 13px / 20px line, muted | regular |
+| Fine print, captions | — | 12px `text-xs`, muted | regular |
+
+- **Sizes are set once, for the whole site, never for one component.** A size belongs to a role (page title, subtitle, UI text…), not to a component. To make the nav text bigger, change the `text-ui` token in `globals.css`, and every nav link, button and footer link changes with it. Never give one element its own size (`text-[0.9375rem]`) when it plays a role that's in this table.
+- UI tokens live in the `@theme inline` block of `globals.css` (`--text-ui`, `--text-ui-sm`). A new token must also be registered in `extendTailwindMerge` in `lib/utils.ts`, or `cn()` mistakes it for a colour and drops it.
+- Sections not yet redesigned still use `text-sm` for UI text; move them to `text-ui` when their turn comes.
+- Light-mode `--muted-foreground` is `oklch(0.47 0.03 282)` (it used to equal `--foreground`). Text faded further on top of it (`text-muted-foreground/20` to `/50`, about 130 uses) is now lighter in light mode than when it was written: check each one's contrast when its section is redesigned, and prefer plain `text-muted-foreground` for anything people need to read.
+- Headings are `font-medium`. Never `font-semibold` or `font-bold` on a heading.
+- Headings get `text-balance`. Running text stays under ~65 characters: `max-w-2xl` for `Lead` and `Body`, `max-w-3xl` for `DisplayHeading`.
+- If a size you need isn't in the table, ask before adding one. Don't invent `text-[2.2rem]`.
+- The home hero is the one place titles go bigger than the table's page title (72px on desktop, chosen by the user), so it always stays above the section titles (36 / 48 / 56px). On phones it can't grow past 40px and keep its three-line limit. Agreed exception: the landing hero headline also drops to 36px below 360px (`max-[359px]:text-[2.25rem]` on its `DisplayHeading`) so it never wraps past three lines on old iPhone SE-size screens. Don't copy it elsewhere without asking.
+
+### Vertical rhythm — the same gaps everywhere
+
+| Between | Gap |
+|---------|-----|
+| `Eyebrow` → heading | `mt-6` |
+| Heading → `Lead` | `mt-8` |
+| `Lead` → buttons | `mt-10` |
+| Section header → section content | `sectionContentGap` (`mt-10 md:mt-12`) |
+| Paragraph → paragraph | `mt-4` (or `gap-4` in a flex column) |
+| Cards in a grid | `gap-4 md:gap-6` |
+| Inside a card | `p-6 md:p-8`, children `gap-4` |
+
+Use `gap` on flex/grid parents in preference to margins on children. Spacing values come from Tailwind's 4px scale; stick to 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 12, 16, 20, 24. Section padding comes only from the section utilities (see Layout Spacing System).
+
+### Motion, speed and the basics every page keeps
+
+- **Entrances:** a section header rises into place through `Reveal` (`components/shared/reveal.tsx`), which `Section` already applies. Don't hand-write `whileInView` fades in new sections.
+- **The page's largest paint never fades in.** A page's `h1` and its subtitle render at once; only things below them (buttons, sections) animate in. A JS fade on the home headline held it back to 5.1s on a mid-range phone; rendering it at once made it 1.4s.
+- **Work only while seen:** looping animations pause off-screen (`useInView`); the home pipeline starts its first pass when it's reached.
+- **Scroll-linked effects** use `useScroll` + `useTransform` with a function for opacity (`(p) => …`), not a range: motion hands range-mapped opacity to the browser's scroll timeline, which measures the whole page instead of the target.
+- **Every page sets `alternates: { canonical: "/path" }`** in its metadata. Structured data is built in `lib/` and tested (`homeJsonLd` in `lib/structured-data.ts`, injected with `<` escaped like the FAQ page does); never add a rating to it. Social profile URLs live in `lib/socials.ts`.
+- **`SkipLink`** (in the layout) is the first Tab stop on every page and focuses `<main>`.
+- **`BackToTop`** (`components/shared/back-to-top.tsx`, in the layout) is on every page: it appears after 400px of scroll, bottom right (`bottom-20` on phones, above the download bar), one 44px circle in `ThemeSwitch`'s pill style, with a 1.5px `--accent` (teal) ring drawn over its border whose `pathLength` follows `scrollYProgress` (no outer track). Tapping it scrolls to the top and focuses `<main>`.
+- To measure, build (`bun run build`) and run `next start` on a spare port; dev-server numbers are not representative.
+
+### Sections: one wrapper for every page
+
+When an element can't be a type component (an accordion trigger, a paragraph a shared renderer already owns), use `textStyles.cardHeading` / `textStyles.body` from `ledger.tsx`: the same strings the components use, never retyped sizes.
+
+
+Every section is built with `Section` from `ledger.tsx`: `<Section id title description eyebrow align width>…content…</Section>`. It sets the section padding (`section-spacing`), the content width (`width`: `"wide"` by default, `"default"` or `"narrow"`), renders the `SectionHeader` and puts `sectionContentGap` before the content, and wires `aria-labelledby` to the title (`<id>-title`). Use `className` for section-level extras (`scroll-mt-16`, `overflow-hidden`, a background) and `headerClassName` to line the header up with narrower content. Don't hand-build a `<section>` with its own padding, container and header. If a section needs something the wrapper can't do, add a prop to the wrapper so every page gets it (that's how `backdrop`, for a section's decorative layers, `CardHeading`'s `as="p"`, for card-size text that isn't a heading, `SectionHeading`'s `as="h3"`, for sub-headings at the section-title size, `fullBleed`, for content that runs edge to edge under a page-width header, and `labelledBy`, for a section that places its own `SectionHeader` beside its content, came about). The home page's `#flow` and `#felt` are the reference uses.
+
+Section titles are short (a few words, like "You've felt this." or "Understood, then supported."); the longer thought goes in `description`, which `SectionHeader` caps at `max-w-xl` so it runs about two lines on desktop. A full-sentence title becomes a wall of type.
+
+Every section header is `SectionHeader` from `ledger.tsx` (optional `eyebrow`, the `title` as the h2, optional `description`, `align="start"` by default or `"center"`), and the section's content after it takes `sectionContentGap`. The fonts, sizes and gaps live in those two, so changing them there changes every page. Don't hand-build an eyebrow + `SectionHeading` + `Lead` stack in a section, and don't type a header-to-content margin. Leave the eyebrow out unless it says something the title doesn't. Sections not yet redesigned move to `SectionHeader` when their turn comes; the home page's animation section (`#flow`) is the first to use it.
+
+### Shape, colour and interaction
+
+- Radii: buttons, pills, toggles `rounded-full`; cards and panels `rounded-2xl`; small hover backgrounds (nav links, icon buttons) `rounded-md` or `rounded-full` to match their siblings.
+- Buttons: `ledgerButton.primary` / `.secondary` / `.ghost` / `.link`. Next to a primary, use `.secondary` (neutral fill), not `.ghost`, so the two don't read as the same colour twice. To make one smaller, override padding with `cn(ledgerButton.primary, "px-4 py-2")`; don't write a new button style.
+- Borders and dividers: `border-border` (or `/60` on glass surfaces) and `Hairline`. No drop shadows on cards.
+- Every interactive element has a hover state, a visible `focus-visible` state, and a touch target of at least 44px on phones (`min-h-11` / `size-11`).
+- Active page: `text-primary` plus `aria-current="page"`. Never colour alone without the attribute.
+
+### Navbar (`components/shared/navbar.tsx`)
+
+Fixed, full-width and `h-16` (64px). The glass is a separate layer behind the contents: a `motion.div` with `.liquid-glass` (thin gradient fill, a sheen in `::before`, a bright top lip, a soft shadow; no bottom line) plus `backdrop-blur-2xl backdrop-saturate-200 backdrop-brightness-105`. Its opacity follows the scroll (`useScroll` + `useTransform`, 0 → 1 over the first `GLASS_FADE_PX`), so at the top the bar is clear and the hero shows through, and the glass appears as you scroll. It's a motion value, so scrolling never re-renders the header. Write backdrop filters as these utilities: a `backdrop-filter` inside `globals.css` is dropped by the CSS build. Contents sit in `section-container-wide` so the logo lines up with page content. Logo left (`XolaceLogo size="sm"`, 40px; scaled to 32px on phones), links centred inside a recessed track (`.liquid-glass-track h-10 rounded-full px-0.5`, 36px items; the theme switch matches it at 40px on desktop), and `ThemeSwitch` on the right on every screen size. There is no "Get the app" in the bar. Phones get a 56px bar (`h-14 md:h-16`; the sheet sits at `top-14`). The dropdown panel is solid `bg-background`.
+
+- **Every item in the bar uses one class, `navItemClass()` in `desktop-nav.tsx`**, links and dropdown triggers alike: `text-ui` medium, 36px tall in a 40px track. Items have no background of their own: one `SlidingPill` (`layoutId="nav-pill"`, `bg-background ring-1 ring-border shadow-sm`) glides to the hovered or focused item, stays on an open dropdown (the menu's `value` is controlled for this), and rests on the current page. The current page's text is `text-primary`, the lit item's `text-foreground`, the rest muted. Dropdown items and every phone menu row are `text-ui` too: the nav has one text size.
+- Theme: `ThemeSwitch` (`components/shared/theme-switch.tsx`) on desktop and phone alike: sun and moon side by side in a `.liquid-glass-track`, icons only, 36px on phones and 40px on desktop, the current theme on a raised pill (`layoutId="theme-pill"`) that slides across on click or tap, `aria-pressed` on each button, the new theme fading in through a view transition. Each option keeps a 44px touch area through an invisible `::after`. It shows no current option until mounted, so server and client HTML match.
+- Phone bar: logo, theme switch and the menu button (a 44px `size-11 -m-1` button drawing a 36px circle, so it lines up with the switch and stays easy to tap). The right-hand group is `shrink-0` below `md` (both sides are `flex-1` only on desktop, to centre the links). Mobile and desktop are sized separately: don't force phone sizes onto desktop or the reverse.
+- With `asChild`, put classes on `NavigationMenuLink`, never on the child `Link`: Radix Slot joins class strings without `cn()`, so the primitive's `text-xs` and `hover:bg-muted` would win (this made plain links render at 12px).
+
+- **Every nav item lives in `PRIMARY_NAV` in `lib/navigation.ts`. Never add links inside the components.**
+  - A plain link: `{ href: "/blog", label: "Blog", icon: Newspaper }` (the icon shows in the phone menu).
+  - A dropdown with an arrow: `{ label: "Resources", children: [...] }`. Each child takes `href`, `label`, a lucide `icon`, and `external: true` for other sites or files (opens in a new tab, shows ↗).
+  - Order in the array is the order on screen, on desktop and phone alike.
+  - A page that isn't built yet keeps its entry with `soon: true`: listed with a "Soon" tag (`SoonTag`), plain text, not focusable, and a tap does nothing. Delete the flag when the page ships. The bar is Product · Community · About · Resources (option B, chosen 2026-11-30); Manifesto, Safety and Pricing live in the dropdowns as Our approach, Safety & privacy and Xolace Plus.
+- Desktop: `components/shared/desktop-nav.tsx`, built on the shadcn `NavigationMenu` (`components/ui/navigation-menu.tsx`, Radix: opens on hover or click, arrow keys, Escape). A dropdown is a panel centred under the links, two columns of icon + label (no descriptions, so there's no second text size); keep each dropdown to an even number of items so the rows fill. Style overrides live in `desktop-nav.tsx`; the primitive stays as generated (apart from the `cn` import fix).
+- Below `md` everything moves into `components/shared/mobile-menu.tsx`: a full-screen sheet under the 56px bar. Mobile is the priority: most visitors are on phones. While it's open the bar drops its glass and takes the same `bg-background`, so bar and sheet read as one surface. Every `PRIMARY_NAV` entry is a row in one rounded card (icon tile, label, chevron; phone-settings style); a dropdown is a row that expands in place (shadcn `Accordion`, `type="single" collapsible`: one dropdown open at a time, and the one holding the current page starts open). Its links hang off a guide line that drops from the parent's icon (`ul.ms-8`; the line and branches are `::after`/`::before` on each `li`), text only, shifted in, in `text-muted-foreground`; the current page's branch and text turn pink. Any number of dropdowns looks the same. The card's last row is "Get the app" (`GET_APP_LINK` in `lib/navigation.ts`, pink icon tile), the nav's only download entry. On an iPhone/iPad it links straight to the App Store and on Android to Google Play, in the same tab so the phone opens the store app (`useStoreUrl` in `hooks/use-store-url.ts` over `detectMobilePlatform`/`storeUrlFor` in `lib/store.ts`, unit-tested; iPads that report as a Mac are caught by their touchscreen). Any other device, and the server render, gets `/#download`: it closes the menu first and pushes the hash on the next tick, because unlocking the scroll would otherwise cancel a same-page jump. Below the card: a "Need to talk to someone now?" panel with the region's crisis lines (`CrisisLineList` + `DANGER_LINE`, faint `accent` border and tint, numbers in the text colour, since `accent` is too light for text in light mode). No store buttons in the drawer. Opening unrolls the sheet top-down with `clip-path` (no reflow) and drops the rows in one after another; closing reverses it. Reduced motion shows and hides it instantly. While open: `useScrollLock` (`hooks/use-scroll-lock.ts`) fixes the body in place (stops iOS touch scroll and Lenis; restores the position on close, unless a link went to another page), `useInertOutside` (`hooks/use-inert-outside.ts`) makes the rest of the page inert, focus moves to the first link once the sheet has opened, and the sheet itself scrolls (`data-lenis-prevent`, `overscroll-contain`). It closes on Escape (focus back to the button), on navigation, on tapping a link, and when the screen widens past `md`. Closed, it is `visibility: hidden` and `inert`. The menu icon turns into the X. Every top-level entry, dropdowns included, has a lucide `icon` in `PRIMARY_NAV` for these rows; the desktop bar shows them as text only.
+- Because the bar is 64px, pages start with `main.pt-16 md:pt-20` and sticky elements use `top-24` or lower (`top-28` is the existing value).
+
+### Footer (`components/shared/footer.tsx`)
+
+On every page, in the navbar's container (`section-container-wide`) so the logo lines up with the navbar and page content. Brand column (logo, tagline as `Body`, round 44px social buttons, Product Hunt badge) beside a `nav aria-label="Footer"` of three columns (`Eyebrow` labels; links in `text-ui`, regular, full muted colour, 44px rows on phones, ↗ on links to other sites). Under a hairline: the crisis line (`CrisisLineInline`, `DANGER_LINE`) and the copyright as 12px fine print at full muted colour. Social URLs come from `lib/socials.ts`.
 
 ## Architecture
 
@@ -166,13 +267,13 @@ ThemeProvider (next-themes — defaultTheme="system", keyboard shortcut "D" togg
 components/
   landing/        # One file per landing page section + page/HomePage.tsx
   manifesto/      # v2/ is active; top-level v1 components are kept but unused
-  shared/         # Navbar, Footer, SmoothScroll, MobileDownloadBar
+  shared/         # Navbar + MobileMenu, Footer, SmoothScroll, MobileDownloadBar, ledger.tsx (type scale)
   ui/             # shadcn primitives + custom UI (Iphone, Marquee, Spotlight…)
   socials/        # Brand SVG icons (TikTok, Instagram, LinkedIn, WhatsApp) — no lucide equivalent
 providers/        # MotionProvider (and future PostHogProvider)
-lib/              # utils.ts (cn helper). kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
-                  # links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
-hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus
+lib/              # utils.ts (cn helper). site.ts's SITE_DESCRIPTION is also the home hero's subline (rendered from it). structured-data.ts builds the home schema.org graph; socials.ts holds the social profile URLs. store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). Any "Get the app" outside the phone menu uses `GetAppLink` (`components/shared/get-app-link.tsx`): the visitor's store on iPhone/iPad and Android, `/#download` elsewhere. kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
+                  # navigation.ts (navbar + mobile menu links), links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
+hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus; use-scroll-lock.ts and use-inert-outside.ts — for overlays like the phone menu
 utils/supabase/   # Browser client factory — getSupabaseBrowserClient()
 ```
 
@@ -186,16 +287,23 @@ Reference: `waitlist-form.tsx` + `waitlist-cta.tsx`. Every new form (supporters,
 
 ### Landing Page Section Order
 
+The home page has one job (reference/website-idea-roadmap.md): take someone who has never heard of Xolace to downloading it, along one arc: **"I feel seen" → "this is what it does" → "I trust them" → "these are real people" → "I'm downloading this."** Each section has one job on that arc, and no two sections do the same job. Agreed with the user on 2026-11-29; sections marked *to do* are perfected one at a time, on the `Section` wrapper.
+
 ```
 HomePage.tsx            — <main> is overflow-clip, never overflow-hidden (hidden breaks the pinned phone)
-  ├── Hero              — hero/: H1, subline, and the Beams pipeline (typed words → the Fire → Kindling → shelf of five)
-  ├── ProblemSection    — raw vignettes ("Monday 11pm, chest tight")
-  ├── HowItWorks        — how-it-works/: four steps, pinned phone on lg, stories player below; id="paths"
-  ├── TrustSection      — privacy promises, only what docs/xolace.md §9/§11 say is true today
-  ├── TestimonialsSection — real store reviews; no rating figure (too few ratings, never average the two stores)
-  ├── LandingFaq
-  └── LaunchSection     — video + download badges (id="download")
+  ├── Hero              — hero/hero.tsx · feel seen, the promise · done. The hero fills the first screen (`min-h-svh`, content centred in the visible area below the navbar) with the message alone: the Product Hunt pill during the launch window, the `DisplayHeading` at the hero size (40/56/72px) with "a name yet." in `text-muted-foreground`, the `Lead`, then two equal-width buttons: `GetAppLink` (`ledgerButton.primary`) and "How it works" (`ledgerButton.secondary`, `animate-breathe` with an `animate-nudge-down` arrow), which smooth-scrolls to `#flow`. No store badges in the hero; they live in the download section.
+  ├── ProblemSection    — #felt, "You've felt this." · feel seen, recognition · done. Keeps its own composition (colour shapes, the real late-night screen, Monday/Friday tags), its title colours ("felt this." in the rose-to-teal gradient, at the shared title size) and backdrop (via `Section`'s `backdrop`); type and spacing come from the shared system: `Section` header with "It's rarely one big thing. It's one hard week on another, one unspoken thing under the next." (compounding, docs §2), each moment an `Eyebrow` time plus `CardHeading as="p"`, and the closing line "Xolace helps you catch it while it's still small." as a centred `Lead`. The screenshot (`public/app-images/late-night-input.jpeg`) is a real late-night entry ("…like something sitting on my chest… I just wish I could name it"), echoing Monday's moment
+  ├── Flow              — hero/flow.tsx, #flow, "Understood, then supported." · what it does, the idea (the animation) · done. a left-aligned `SectionHeader` ("Understood, then supported.": the hero says why Xolace exists, this section says what happens, so the two never repeat each other) on the animation row's left edge, then the Beams pipeline (typed words → the Fire → Kindling → shelf of five). The headline never wraps past three lines. On desktop the pipeline row is centred (`lg:grid-cols-[22rem_minmax(0,39rem)] lg:justify-center lg:gap-24`: the typed line's column sets its box's width, the 96px gap gives its beam into the Fire a visible length, and that beam starts flush against the box via `flushStart`; every other beam keeps the 6px `GAP`). Each statement in `scenarios.ts` must stay under about 75 characters so its typing ends before the first beam. The animation itself is unchanged; don't alter it when restyling the hero
+  ├── HowItWorks        — how-it-works/, #paths, "Inside the app": "A few minutes, most days." · what you actually do, four real app screens · done. Keeps its design (desktop: steps scroll past one pinned phone, each title lit while active; phones: a tap-through stories player). One `Section` header for both layouts (the old one rendered twice and repeated the hero); step titles are `SectionHeading as="h3"`, counters `Eyebrow`, step text `Lead`, nothing faded. The crisis-check note moved to TrustSection
+  ├── TrustSection      — #trust, "Safe to be honest." · trust · done. `Section` header ("Private by default, checked for safety before anything is written back, and never sold."), the hero's button pair (privacy promise as `ledgerButton.primary`, whitepaper as `.secondary`), the four illustrated promise cards (`CardHeading`, `Body`), then the crisis check as a full-width `accent` panel ("Checked before anything is written back.", link to /safety): it runs before every reflection, so it belongs with the promises. Only what docs/xolace.md §9/§11 say is true today
+  ├── TestimonialsSection — #reviews, "What they found." · real people · done. `Section` with `fullBleed` (header at page width, the two marquee rows edge to edge), description "Real reviews, word for word, from the App Store and Google Play." Six reviews, three per store, quoted exactly; each card on `Body`, labelled by store for screen readers, avatar colours from tokens only. Individual reviews keep their stars; no overall rating figure (too few ratings, never average the two stores)
+  ├── StartupProgramsSection — slim strip under the reviews · done. "Member of these startup programs" (an `Eyebrow`; never "Backed by", they're programs, not investors), the Claude, ElevenLabs and Google for Startups logos, the glowing horizon; `aria-label` because it has no title
+  ├── LandingFaq        — #faq, "Questions, answered." · last doubts · done. `Section width="default"` (the list fills it, like #trust) with "The ones people ask before they download.", six questions (`homeFaqItems()` / `HOME_FAQ_IDS` in lib/faq-data.ts, tested, the same data as /faq and its JSON-LD) in the shadcn `Accordion` with the `PlusMinus` mark (a bare plus, no circle), questions at `textStyles.cardHeading`, answers at `textStyles.body`, then "See all questions" to /faq
+  ├── LaunchSection     — #download, "Carry it with you." · download, the payoff · done. Keeps the full-screen video with the content anchored at the bottom (`Section` with `flex min-h-screen flex-col justify-end`, centred header, "Xolace is free to download. The mirror is free, and always will be."). The official store badges live here (and the phone's bottom bar). The video mounts only as the section nears (5.7 MB), is `aria-hidden`, and shows a still frame under reduced motion. Keep `id="download"`: the hero's "Get the app" fallback and `MobileDownloadBar` use it
+  └── SupportSection    — #support, "Believe in what we're building?" · belief, last · done. A `rounded-2xl` panel from `md` up (on phones no panel, background or padding: the content sits on the page): its own `SectionHeader` (eyebrow "Support Xolace", "You don't need Plus to stand behind it. Share it, cheer it on, or help us take the next step.") beside the three ways to help (`SUPPORT_WAYS` in lib/support-ways.ts, shared with /support-us, on `textStyles`), the button to /support-us; `Section labelledBy` names it
 ```
+
+Downloads appear in two places only: the hero's "Get the app" and LaunchSection (plus `MobileDownloadBar` on phones). The two "how it works" sections are deliberately different: Flow shows the idea, HowItWorks ("Inside the app") shows the real app; never title both "How it works".
 
 The hero's typed lines and reflections (`hero/scenarios.ts`) are illustrative; consecutive scenarios must light different sets of four. Kindling names, icons and colours come from `lib/kindlings.ts`. Public copy says Kindling "builds" a set, never "picks"/"chooses" (CONTEXT.md). Reduced motion freezes the hero on its fully lit frame; read the media query with `useSyncExternalStore` (server snapshot `false`), not `useReducedMotion`, or hydration mismatches.
 
@@ -203,7 +311,7 @@ Retired from the home page: `PathsSection`, the old `how-it-works.tsx`, `Reflect
 
 `LandingFaq` uses the shadcn `Accordion` (`components/ui/accordion.tsx`). `/faq` deliberately does not: Radix renders no children for a closed item, so its answers would be missing from the server HTML. Keep `/faq` on native `<details>`.
 
-`MobileDownloadBar` is rendered outside `<main>` inside `SmoothScroll` — it's not part of the scroll flow.
+`MobileDownloadBar` is rendered outside `<main>` inside `SmoothScroll` — it's not part of the scroll flow. It uses `DownloadButtons size="sm"` (40px badges, `py-2`) so it stays slim. The badges are `unoptimized`: the optimiser's AVIF step hung on them and left them blank.
 
 ### Manifesto Section Order
 
@@ -243,13 +351,12 @@ Pages render the `global` region on the server and stay static. In the browser, 
 
 ### Supabase
 
-The only live backend integrations are:
+The only live backend integration is:
 - **`waitlist` table** — `WaitlistForm` → `components/landing/waitlist-form.tsx`
-- **`supporters` table** — `SupportForm` → `components/landing/support-form.tsx`
 
-New forms must follow `getSupabaseBrowserClient()` from `utils/supabase/client.ts`. Same error/success animation pattern as `WaitlistForm`.
+New forms must follow `getSupabaseBrowserClient()` from `utils/supabase/client.ts`. Same error/success animation pattern as `WaitlistForm`. Never show a success message for something that wasn't saved.
 
-The `supporters` table requires a migration before `SupportForm` will work:
+There is no supporter sign-up: the old `SupportForm` only logged to the console while telling people "You're in", and was removed. If one is built, it writes to a `supporters` table, which needs this migration first:
 ```sql
 create table supporters (
   id uuid default gen_random_uuid() primary key,
@@ -267,8 +374,8 @@ All section spacing is driven by CSS tokens in `app/globals.css`. **Never hardco
 
 | Token | Default | Desktop (`≥768px`) | Meaning |
 |-------|---------|---------------------|---------|
-| `--section-py` | `5rem` (80px) | `8rem` (128px) | Section top/bottom padding |
-| `--section-px` | `2rem` (32px) | same | Section left/right padding — **always equal** |
+| `--section-py` | `4rem` (64px) | `6rem` (96px) | Section top/bottom padding |
+| `--section-px` | `1rem` (16px) | same | Section left/right padding — **always equal** |
 | `--content-w` | `64rem` (1024px) | — | Standard content max-width |
 | `--content-w-wide` | `80rem` (1280px) | — | Wide two-column layouts |
 | `--content-w-narrow` | `48rem` (768px) | — | Focused sections (download, etc.) |
@@ -366,6 +473,7 @@ Bad: `{/* Decorative glow */}` above an obviously decorative div
 | `website-idea-roadmap.md` | Non-technical — the emotional arc the site must create, page-by-page intent |
 
 When in doubt about what Xolace is, does, or promises → `docs/xolace.md` (and `docs/xolace-technical.md` for numbers and data handling). It replaces `xolace-vision-strategy.md`.
+`docs/xolace-idea-book.md` (November 2026) is product research: 129 ideas, none decided or shipped. Use it to see where the product is heading, never as a source for what site copy says Xolace does today.
 When in doubt about what belongs on the site → `website-idea-roadmap.md`.
 When in doubt about implementation → `2026-05-17-website-strategy.md`.
 

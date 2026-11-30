@@ -9,6 +9,12 @@
     --font-sans: var(--font-sans);
     --font-serif: var(--font-sans);
 
+    /* UI type scale — every nav link, button and footer link uses these, so one change here resizes them all */
+    --text-ui: 0.9375rem;
+    --text-ui--line-height: 1.5rem;
+    --text-ui-sm: 0.8125rem;
+    --text-ui-sm--line-height: 1.25rem;
+
     /* Marquee animations */
     --animate-marquee: marquee var(--duration) infinite linear;
     --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
@@ -47,6 +53,7 @@
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
+    --color-primary-strong: var(--primary-strong);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
@@ -76,10 +83,14 @@
     --popover-foreground: oklch(0.1649 0.0352 281.8285);
     --primary: oklch(0.6726 0.2904 341.4084);
     --primary-foreground: oklch(1 0 0);
+    /* Deeper pink for anything carrying small text: button fills (white on it, 5.3:1) and, in light mode, pink text
+       (5.1:1 on the background, 4.7:1 on muted panels). The bright --primary stays for glows, icons, tints and pink text in dark mode. */
+    --primary-strong: oklch(0.55 0.25 345);
     --secondary: oklch(0.9595 0.02 286.0164);
     --secondary-foreground: oklch(0.1649 0.0352 281.8285);
     --muted: oklch(0.9595 0.02 286.0164);
-    --muted-foreground: oklch(0.1649 0.0352 281.8285);
+    /* A true secondary grey (was the same as --foreground, which flattened every subtitle into its heading); 6:1 on --background */
+    --muted-foreground: oklch(0.47 0.03 282);
     --accent: oklch(0.8903 0.1739 171.269);
     --accent-foreground: oklch(0.1649 0.0352 281.8285);
     --destructive: oklch(0.6535 0.2348 34.037);
@@ -117,6 +128,9 @@
     --popover-foreground: oklch(0.9513 0.0074 260.7315);
     --primary: oklch(0.6726 0.2904 341.4084);
     --primary-foreground: oklch(1 0 0);
+    /* Deeper pink for anything carrying small text: button fills (white on it, 5.3:1) and, in light mode, pink text
+       (5.1:1 on the background, 4.7:1 on muted panels). The bright --primary stays for glows, icons, tints and pink text in dark mode. */
+    --primary-strong: oklch(0.55 0.25 345);
     --secondary: oklch(0.2542 0.0611 281.1423);
     --secondary-foreground: oklch(0.9513 0.0074 260.7315);
     --muted: oklch(0.2123 0.0522 280.9917);
@@ -161,7 +175,13 @@
     }
 }
 
-/* Xolace — Animations */
+/* Pink text in light mode reads at 3.3:1 in the bright brand pink, under the 4.5:1 minimum; the deeper shade fixes
+   every text-primary at once. Unlayered, so it wins over the utility; dark mode is untouched. */
+:root:not(.dark) .text-primary {
+    color: var(--primary-strong);
+}
+
+/* Xolace — Animations (calm, slow) */
 @keyframes gentle-pulse {
     0%,
     100% {
@@ -190,6 +210,42 @@
 
 .animate-gentle-pulse {
     animation: gentle-pulse 4s ease-in-out infinite;
+}
+
+/* "Scroll down" cues: the arrow drifts down and back; the button breathes a soft rose halo. Calm, slow, no bounce. */
+@keyframes nudge-down {
+    0%,
+    100% {
+        transform: translateY(-1px);
+    }
+    50% {
+        transform: translateY(3px);
+    }
+}
+
+@keyframes breathe-ring {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 oklch(from var(--primary) l c h / 0);
+    }
+    50% {
+        box-shadow: 0 0 0 6px oklch(from var(--primary) l c h / 0.16);
+    }
+}
+
+.animate-nudge-down {
+    animation: nudge-down 2.4s ease-in-out infinite;
+}
+
+.animate-breathe {
+    animation: breathe-ring 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-nudge-down,
+    .animate-breathe {
+        animation: none;
+    }
 }
 
 /*
@@ -273,16 +329,81 @@
    ───────────────────────────────────────────────────────────────── */
 
 :root {
-    --section-py:        5rem;   /* 80px  — vertical section padding, mobile  */
+    --section-py:        4rem;   /* 64px  — vertical section padding, mobile  */
     --section-px:        1rem;   /* 32px  — horizontal padding, guaranteed min */
     --content-w:        64rem;   /* 1024px — standard content width            */
     --content-w-wide:   80rem;   /* 1280px — wide two-column layouts           */
     --content-w-narrow: 48rem;   /* 768px  — focused single-column (download)  */
 }
 
-/* Desktop: more vertical breathing room */
+/* Desktop: more vertical breathing room (96px) */
 @media (min-width: 768px) {
-    :root { --section-py: 8rem; }
+    :root { --section-py: 6rem; }
+}
+
+@layer components {
+    /* Liquid glass, after Apple's: a thin see-through fill, a sheen where the light catches the top (::before),
+       a bright top lip and a soft lift (no bottom line: the shadow alone separates it from the page). Pair it with `backdrop-blur-2xl backdrop-saturate-200 backdrop-brightness-105`:
+       a backdrop-filter written here is dropped by the CSS build. In the components layer so utilities override it.
+       The element needs its own stacking context (fixed + z-index) so the sheen sits under its children. */
+    .liquid-glass {
+        background: linear-gradient(
+            180deg,
+            oklch(from var(--background) l c h / 0.42),
+            oklch(from var(--background) l c h / 0.26)
+        );
+        box-shadow:
+            inset 0 1px 0 0 oklch(from var(--primary-foreground) l c h / 0.75),
+            0 12px 40px -18px oklch(from var(--foreground) l c h / 0.28);
+    }
+
+    .liquid-glass::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: inherit;
+        background:
+            radial-gradient(90% 180% at 12% -40%, oklch(from var(--primary-foreground) l c h / 0.45), transparent 55%),
+            radial-gradient(70% 160% at 88% -60%, oklch(from var(--primary) l c h / 0.08), transparent 60%),
+            linear-gradient(180deg, oklch(from var(--primary-foreground) l c h / 0.3), transparent 60%);
+    }
+
+    .dark .liquid-glass {
+        background: linear-gradient(
+            180deg,
+            oklch(from var(--background) l c h / 0.5),
+            oklch(from var(--background) l c h / 0.32)
+        );
+        box-shadow:
+            inset 0 1px 0 0 oklch(from var(--foreground) l c h / 0.16),
+            0 12px 40px -18px oklch(from var(--background) l c h / 0.9);
+    }
+
+    .dark .liquid-glass::before {
+        background:
+            radial-gradient(90% 180% at 12% -40%, oklch(from var(--foreground) l c h / 0.12), transparent 55%),
+            radial-gradient(70% 160% at 88% -60%, oklch(from var(--primary) l c h / 0.12), transparent 60%),
+            linear-gradient(180deg, oklch(from var(--foreground) l c h / 0.05), transparent 60%);
+    }
+
+    /* The groove the nav links sit in: recessed, so the raised pill inside it reads clearly */
+    .liquid-glass-track {
+        background: oklch(from var(--xo-surface-lowest) l c h / 0.75);
+        border: 1px solid oklch(from var(--foreground) l c h / 0.12);
+        box-shadow:
+            inset 0 1px 3px 0 oklch(from var(--foreground) l c h / 0.08),
+            0 1px 0 0 oklch(from var(--primary-foreground) l c h / 0.7);
+    }
+
+    .dark .liquid-glass-track {
+        background: oklch(from var(--xo-surface-lowest) l c h / 0.7);
+        border-color: oklch(from var(--foreground) l c h / 0.14);
+        box-shadow:
+            inset 0 1px 3px 0 oklch(from var(--xo-surface-lowest) l c h / 0.9),
+            0 1px 0 0 oklch(from var(--foreground) l c h / 0.06);
+    }
 }
 
 @layer utilities {
@@ -374,7 +495,7 @@
     }
 }
 
-/* View Transition API — theme toggle animation */
+/* View Transition API: the default cross-fade is off; ThemeSwitch runs its own fade on ::view-transition-new(root) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;

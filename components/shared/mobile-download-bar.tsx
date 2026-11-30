@@ -30,8 +30,8 @@ export function MobileDownloadBar() {
   if (!visible || atDownload) return null
 
   return (
-    <div className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-center border-t border-border/40 bg-background/80 px-6 py-3 backdrop-blur-xl md:hidden">
-      <DownloadButtons align="center" />
+    <div className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-center border-t border-border/40 bg-background/80 px-4 py-2 backdrop-blur-xl md:hidden">
+      <DownloadButtons align="center" size="sm" />
     </div>
   )
 }

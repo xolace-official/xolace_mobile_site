@@ -1,11 +1,11 @@
 "use client"
 
-import { m as motion } from "motion/react"
 import { Star } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Marquee } from "@/components/ui/marquee"
 import { AppleIcon } from "@/components/socials/apple-icon"
 import { GooglePlayIcon } from "@/components/socials/google-play-icon"
+import { Body, Section } from "@/components/shared/ledger"
 
 type Review = {
   name: string
@@ -14,37 +14,20 @@ type Review = {
   rating: number
 }
 
+// Real store reviews, quoted word for word. The six that speak to what Xolace does, three from each store; the rest
+// (app speed, half-sentences) stay on the stores. No overall rating: too few ratings, and the stores are never averaged.
 const reviews: Review[] = [
   {
-    name: "AngryGod404",
+    name: "Christopher",
     quote:
-      "I recently downloaded this app, and I was immediately hooked. The user interface is very nice and easy to navigate.",
-    platform: "App Store",
+      "Xolace gave me a space to express myself freely and reflect on my emotions without pressure. I like how calm, simple, and peaceful the experience feels.",
+    platform: "Google Play",
     rating: 5,
   },
   {
     name: "Rosiee",
     quote:
       "Just a few days on Xolace and I've realized that I don't really need a lot of words to express myself.",
-    platform: "App Store",
-    rating: 5,
-  },
-  {
-    name: "Aromah",
-    quote:
-      "Actually the app is a masterpiece. Haven't seen an app work so fast like this wow.",
-    platform: "App Store",
-    rating: 5,
-  },
-  {
-    name: "Quame",
-    quote: "This app really understands me…wow",
-    platform: "App Store",
-    rating: 5,
-  },
-  {
-    name: "scriptkid",
-    quote: "This app is doing so well, helping me a lot.",
     platform: "App Store",
     rating: 5,
   },
@@ -56,10 +39,9 @@ const reviews: Review[] = [
     rating: 5,
   },
   {
-    name: "Christopher",
-    quote:
-      "Xolace gave me a space to express myself freely and reflect on my emotions without pressure. I like how calm, simple, and peaceful the experience feels.",
-    platform: "Google Play",
+    name: "Quame",
+    quote: "This app really understands me…wow",
+    platform: "App Store",
     rating: 5,
   },
   {
@@ -70,30 +52,21 @@ const reviews: Review[] = [
     rating: 5,
   },
   {
-    name: "Terry",
+    name: "AngryGod404",
     quote:
-      "Xolace is friend. It's you shows you what other are going through and you are not alone that's after listening to your situation. Reliable. Private.",
-    platform: "Google Play",
-    rating: 4,
-  },
-  {
-    name: "Ernest",
-    quote:
-      "Emotional Clarity emotions instead of just feeling 'off.' Mindfulness Exercises.",
-    platform: "Google Play",
+      "I recently downloaded this app, and I was immediately hooked. The user interface is very nice and easy to navigate.",
+    platform: "App Store",
     rating: 5,
   },
 ]
 
+// Site tokens only (globals.css), never raw palette colours
 const avatarColors = [
-  "bg-primary/[0.12] text-primary/70 border-primary/20",
-  "bg-accent/[0.12] text-accent/70 border-accent/20",
-  "bg-chart-2/[0.12] text-chart-2/70 border-chart-2/20",
-  "bg-chart-3/[0.10] text-chart-3/70 border-chart-3/15",
-  "bg-rose-300/[0.15] text-rose-400/70 border-rose-300/20",
-  "bg-violet-400/[0.10] text-violet-400/70 border-violet-400/15",
-  "bg-sky-400/[0.10] text-sky-400/70 border-sky-400/15",
-  "bg-teal-400/[0.10] text-teal-400/70 border-teal-400/15",
+  "bg-primary/[0.12] text-primary border-primary/20",
+  "bg-accent/[0.12] text-accent border-accent/20",
+  "bg-chart-2/[0.12] text-chart-2 border-chart-2/20",
+  "bg-chart-3/[0.12] text-chart-3 border-chart-3/20",
+  "bg-chart-5/[0.12] text-chart-5 border-chart-5/20",
 ]
 
 function StarRating({ rating }: { rating: number }) {
@@ -137,17 +110,18 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
   const avatarColor = avatarColors[index % avatarColors.length]
 
   return (
-    <figure className="relative flex w-72 flex-col justify-between gap-5 rounded-2xl border border-border/20 bg-card p-8 shadow-sm md:w-80">
+    <figure className="relative flex w-72 flex-col justify-between gap-6 rounded-2xl border border-border/40 bg-card p-6 md:w-80 md:p-8">
       <blockquote>
-        <p className="font-serif text-[0.9rem] leading-[1.85] text-foreground/75 italic">
+        <Body className="text-foreground italic">
           &ldquo;{review.quote}&rdquo;
-        </p>
+        </Body>
       </blockquote>
-      <figcaption className="space-y-2.5">
+      <figcaption className="flex flex-col gap-3">
         <StarRating rating={review.rating} />
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <div
+              aria-hidden
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-medium",
                 avatarColor
@@ -155,90 +129,74 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
             >
               {initials}
             </div>
-            <span className="text-sm font-light text-foreground/55">
-              {review.name}
-            </span>
+            {/* Foreground, not muted: on the card muted measured 4.44:1, under the 4.5:1 small-text minimum */}
+            <span className="text-ui-sm text-foreground">{review.name}</span>
           </div>
           {review.platform === "App Store" ? (
-            <AppleIcon className="size-4 shrink-0 text-muted-foreground/25" />
+            <AppleIcon className="size-4 shrink-0 text-muted-foreground" />
           ) : (
-            <GooglePlayIcon className="size-4 shrink-0 text-muted-foreground/25" />
+            <GooglePlayIcon className="size-4 shrink-0 text-muted-foreground" />
           )}
+          <span className="sr-only">Review on {review.platform}</span>
         </div>
       </figcaption>
     </figure>
   )
 }
 
+// "What they found.": real people, after trust. The two rows scroll edge to edge (Section's fullBleed) while the
+// header keeps the page width.
 export function TestimonialsSection() {
   const firstRow = reviews.slice(0, Math.ceil(reviews.length / 2))
   const secondRow = reviews.slice(Math.ceil(reviews.length / 2))
 
   return (
-    <section className="section-spacing-y relative overflow-hidden bg-xo-surface-lowest">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 select-none"
-      >
-        <div className="animate-gentle-pulse absolute -top-32 right-1/4 h-[600px] w-[600px] rounded-full bg-primary/[0.06] blur-[150px]" />
-        <div className="animate-gentle-pulse absolute bottom-0 left-1/4 h-[500px] w-[500px] rounded-full bg-accent/[0.04] blur-[130px] [animation-delay:3s]" />
-      </div>
-
-      <div className="relative z-10 space-y-14">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="section-container space-y-4"
+    <Section
+      id="reviews"
+      width="default"
+      fullBleed
+      className="overflow-hidden bg-xo-surface-lowest"
+      title="What they found."
+      description="Real reviews, word for word, from the App Store and Google Play."
+      backdrop={
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 select-none"
         >
-          <p className="font-mono text-[11px] tracking-[0.24em] text-muted-foreground/30 uppercase">
-            Real voices
-          </p>
-          {/* No store rating here: too few ratings to quote, and the two stores must not be averaged */}
-          <h2 className="font-serif text-5xl leading-[1.1] font-semibold text-foreground md:text-6xl lg:text-[4.25rem]">
-            What they found.
-          </h2>
-        </motion.div>
-
-        <div className="relative">
-          <Marquee pauseOnHover className="[--duration:55s] [--gap:1rem]">
-            {firstRow.map((review, i) => (
-              <ReviewCard key={review.name} review={review} index={i} />
-            ))}
-          </Marquee>
-          <Marquee
-            reverse
-            pauseOnHover
-            className="mt-4 [--duration:48s] [--gap:1rem]"
-          >
-            {secondRow.map((review, i) => (
-              <ReviewCard
-                key={review.name}
-                review={review}
-                index={i + firstRow.length}
-              />
-            ))}
-          </Marquee>
-
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-linear-to-r from-xo-surface-lowest" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-linear-to-l from-xo-surface-lowest" />
+          <div className="animate-gentle-pulse absolute -top-32 right-1/4 h-[600px] w-[600px] rounded-full bg-primary/[0.06] blur-[150px]" />
+          <div className="animate-gentle-pulse absolute bottom-0 left-1/4 h-[500px] w-[500px] rounded-full bg-accent/[0.04] blur-[130px] [animation-delay:3s]" />
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="section-container flex items-center gap-5"
+      }
+    >
+      <div className="relative">
+        {/* repeat 4: three cards a row must still overrun a 1920px screen */}
+        <Marquee
+          pauseOnHover
+          repeat={4}
+          className="[--duration:55s] [--gap:1rem]"
         >
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border/15" />
-          <p className="text-center font-serif text-sm whitespace-nowrap text-muted-foreground/30 italic">
-            Every word here is real.
-          </p>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-border/15" />
-        </motion.div>
+          {firstRow.map((review, i) => (
+            <ReviewCard key={review.name} review={review} index={i} />
+          ))}
+        </Marquee>
+        <Marquee
+          reverse
+          pauseOnHover
+          repeat={4}
+          className="mt-4 [--duration:48s] [--gap:1rem]"
+        >
+          {secondRow.map((review, i) => (
+            <ReviewCard
+              key={review.name}
+              review={review}
+              index={i + firstRow.length}
+            />
+          ))}
+        </Marquee>
+
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-linear-to-r from-xo-surface-lowest" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-linear-to-l from-xo-surface-lowest" />
       </div>
-    </section>
+    </Section>
   )
 }

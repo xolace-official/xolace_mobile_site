@@ -4,6 +4,10 @@ import type { ReactNode } from "react"
 import { m as motion } from "motion/react"
 import { Moon, Smartphone } from "lucide-react"
 import { Iphone } from "@/components/ui/iphone"
+import { CardHeading, Eyebrow, Lead, Section } from "@/components/shared/ledger"
+import { Reveal } from "@/components/shared/reveal"
+
+const ease = [0.16, 1, 0.3, 1] as const
 
 type Moment = {
   Icon: typeof Moon
@@ -25,14 +29,8 @@ const moments: Moment[] = [
     blob: "rounded-[60%_40%_30%_70%/60%_30%_70%_40%]",
     text: (
       <>
-        Chest tight.
-        <br />
-        Don&apos;t know why.
-        <br />
-        Not &lsquo;therapy bad&rsquo; -{" "}
-        <span className="font-extralight text-primary/70 italic">
-          just heavy.
-        </span>
+        Chest tight. Don&apos;t know why. Not &lsquo;therapy bad&rsquo;,{" "}
+        <span className="text-muted-foreground italic">just heavy.</span>
       </>
     ),
   },
@@ -45,12 +43,8 @@ const moments: Moment[] = [
     blob: "rounded-[30%_70%_60%_40%/40%_60%_30%_70%]",
     text: (
       <>
-        Scrolling.
-        <br />
-        Not depressed -{" "}
-        <span className="font-extralight text-accent/70 italic">
-          just hollow.
-        </span>
+        Two hours of scrolling. Not depressed,{" "}
+        <span className="text-muted-foreground italic">just hollow.</span>
       </>
     ),
   },
@@ -108,121 +102,115 @@ function MomentComposition() {
   )
 }
 
+// "You've felt this.": recognition, right after the hero. The composition keeps its own look; the type, wording and
+// spacing come from the shared Section system so it matches every other section. Copy follows docs/xolace.md §2:
+// what weighs on people stacks, and Xolace helps catch it while it's still small (the mission).
 export function ProblemSection() {
   return (
-    <section className="section-spacing relative overflow-hidden bg-xo-surface-lowest">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 select-none"
-      >
-        <div className="animate-gentle-pulse absolute -top-40 -left-20 h-[650px] w-[650px] rounded-full bg-primary/[0.06] blur-[150px]" />
-        <div className="animate-gentle-pulse absolute -right-10 -bottom-20 h-[550px] w-[550px] rounded-full bg-accent/[0.05] blur-[130px] [animation-delay:2.5s]" />
+    <Section
+      id="felt"
+      width="default"
+      className="overflow-hidden bg-xo-surface-lowest"
+      title={
+        <>
+          You&apos;ve{" "}
+          {/* The section's own colours, kept from the original design: the rose-to-teal gradient on "felt this." */}
+          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            felt this.
+          </span>
+        </>
+      }
+      description="It's rarely one big thing. It's one hard week on another, one unspoken thing under the next."
+      backdrop={<ProblemBackdrop />}
+    >
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <MomentComposition />
 
-        {/* Signature flourish — smooth meandering curve, bottom-left to top-right */}
-        <svg
-          viewBox="0 0 300 300"
-          fill="none"
-          preserveAspectRatio="xMidYMid meet"
-          className="absolute top-1/2 left-1/2 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
-        >
-          <path
-            d="M20 280 C74 282 109 247 107 193 C105 139 139 105 193 107 C247 109 282 74 280 20"
-            stroke="url(#problem-signature-gradient)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <defs>
-            <linearGradient
-              id="problem-signature-gradient"
-              x1="0"
-              y1="300"
-              x2="300"
-              y2="0"
+        <div className="flex flex-col gap-10">
+          {moments.map((m, i) => (
+            <motion.div
+              key={m.time}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: i * 0.1, ease }}
             >
-              <stop offset="0%" stopColor="var(--primary)" />
-              <stop offset="100%" stopColor="var(--accent)" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="section-container relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mb-16 max-w-2xl"
-        >
-          <h2 className="font-serif text-5xl leading-[1.1] font-semibold text-foreground md:text-6xl lg:text-[4.25rem]">
-            You&apos;ve{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              felt this.
-            </span>
-          </h2>
-        </motion.div>
-
-        <div className="mb-16 grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-12">
-          <MomentComposition />
-
-          <div className="space-y-14">
-            {moments.map((m, i) => (
-              <motion.div
-                key={m.time}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.5,
-                  delay: i * 0.14,
-                  ease: "easeOut",
-                }}
-              >
-                <p className="mb-4 font-mono text-xs tracking-[0.2em] text-muted-foreground/30 uppercase">
-                  {m.time}
-                </p>
-                <p className="font-serif text-3xl leading-[1.4] font-light text-foreground md:text-[2.25rem]">
-                  {m.text}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+              <Eyebrow>{m.time}</Eyebrow>
+              <CardHeading as="p" className="mt-4">
+                {m.text}
+              </CardHeading>
+            </motion.div>
+          ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 flex items-center gap-4"
-        >
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="h-px flex-1 origin-left bg-gradient-to-r from-transparent to-border/20"
-          />
-          <div className="size-1.5 shrink-0 rounded-full bg-primary/40" />
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="h-px flex-1 origin-right bg-gradient-to-l from-transparent to-border/20"
-          />
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="text-center font-serif text-xl font-light text-muted-foreground/50 italic md:text-2xl"
-        >
-          That space. That&apos;s where Xolace lives.
-        </motion.p>
       </div>
-    </section>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 1.1, ease }}
+        className="mt-16 flex items-center gap-4"
+      >
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.0, ease }}
+          className="h-px flex-1 origin-left bg-gradient-to-r from-transparent to-border"
+        />
+        <div className="size-1.5 shrink-0 rounded-full bg-primary/40" />
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.0, ease }}
+          className="h-px flex-1 origin-right bg-gradient-to-l from-transparent to-border"
+        />
+      </motion.div>
+
+      <Reveal className="mt-10">
+        <Lead className="mx-auto max-w-xl text-center italic">
+          Xolace helps you catch it while it&apos;s still small.
+        </Lead>
+      </Reveal>
+    </Section>
+  )
+}
+
+// The section's own atmosphere, unchanged: two slow glows and the signature curve
+function ProblemBackdrop() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 select-none"
+    >
+      <div className="animate-gentle-pulse absolute -top-40 -left-20 h-[650px] w-[650px] rounded-full bg-primary/[0.06] blur-[150px]" />
+      <div className="animate-gentle-pulse absolute -right-10 -bottom-20 h-[550px] w-[550px] rounded-full bg-accent/[0.05] blur-[130px] [animation-delay:2.5s]" />
+      <svg
+        viewBox="0 0 300 300"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+        className="absolute top-1/2 left-1/2 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
+      >
+        <path
+          d="M20 280 C74 282 109 247 107 193 C105 139 139 105 193 107 C247 109 282 74 280 20"
+          stroke="url(#problem-signature-gradient)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <defs>
+          <linearGradient
+            id="problem-signature-gradient"
+            x1="0"
+            y1="300"
+            x2="300"
+            y2="0"
+          >
+            <stop offset="0%" stopColor="var(--primary)" />
+            <stop offset="100%" stopColor="var(--accent)" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
   )
 }

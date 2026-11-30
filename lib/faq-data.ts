@@ -268,3 +268,22 @@ export function faqJsonLd(categories: FaqCategory[] = faqCategories) {
       })),
   }
 }
+
+// The six the home page shows, in this order: what people ask before they download. The rest live on /faq.
+export const HOME_FAQ_IDS = [
+  "therapy",
+  "who",
+  "free",
+  "account",
+  "share",
+  "crisis",
+] as const
+
+export function homeFaqItems(categories: FaqCategory[] = faqCategories) {
+  const byId = new Map(categories.flatMap((c) => c.items).map((i) => [i.id, i]))
+  return HOME_FAQ_IDS.map((id) => {
+    const item = byId.get(id)
+    if (!item) throw new Error(`Home FAQ item "${id}" is missing from faq-data`)
+    return item
+  })
+}

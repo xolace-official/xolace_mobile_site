@@ -4,11 +4,11 @@
 // press and hold to pause.
 import { useEffect, useRef, useState } from "react"
 import { m as motion, AnimatePresence, useInView } from "motion/react"
-import { ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePrefersReducedMotion } from "@/hooks/use-media-query"
-import { HowItWorksHeading, PlusLine } from "./how-it-works-heading"
-import { SAFETY_NOTE, STEPS } from "./steps"
+import { Eyebrow, Lead, SectionHeading } from "@/components/shared/ledger"
+import { PlusLine } from "./plus-line"
+import { STEPS } from "./steps"
 import { StepPhone } from "./step-phone"
 
 const DURATION = 6000
@@ -44,9 +44,7 @@ export function HowItWorksStories() {
 
   return (
     <div ref={ref} className="lg:hidden">
-      <HowItWorksHeading />
-
-      <div className="mt-12 flex gap-1.5">
+      <div className="flex gap-1.5">
         {STEPS.map((s, i) => (
           <button
             key={s.key}
@@ -78,13 +76,13 @@ export function HowItWorksStories() {
       <div className="mt-4" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={step.key} {...fade}>
-            <p className="text-sm text-primary tabular-nums">
+            <Eyebrow className="text-primary tabular-nums">
               {active + 1} of {STEPS.length}
-            </p>
+            </Eyebrow>
             {/* Two lines reserved so the phone below never jumps */}
-            <h3 className="mt-2 min-h-[1.9em] text-[clamp(2.5rem,11vw,4.5rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-foreground">
+            <SectionHeading as="h3" className="mt-3 min-h-[2.2em]">
               {step.title}
-            </h3>
+            </SectionHeading>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -124,18 +122,7 @@ export function HowItWorksStories() {
       <div className="mt-8 min-h-56">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={step.key} {...fade}>
-            <p className="text-lg leading-relaxed text-muted-foreground/75">
-              {step.body}
-            </p>
-            {step.key === "named" && (
-              <p className="mt-6 flex gap-3 text-sm leading-relaxed text-muted-foreground/60">
-                <ShieldCheck
-                  className="mt-0.5 size-4 shrink-0 text-accent"
-                  strokeWidth={1.5}
-                />
-                {SAFETY_NOTE.body}
-              </p>
-            )}
+            <Lead>{step.body}</Lead>
             {step.key === "support" && <PlusLine className="mt-6 text-sm" />}
           </motion.div>
         </AnimatePresence>

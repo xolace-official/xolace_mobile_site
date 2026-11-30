@@ -12,6 +12,8 @@ export type Edge = {
   to: RefObject<HTMLElement | null>
   // Runs across the layout's axis instead of along it (side branches)
   cross?: boolean
+  // Starts right at the source's edge instead of GAP away from it (the typed line's beam touches its box)
+  flushStart?: boolean
 }
 
 const GAP = 6
@@ -21,7 +23,8 @@ function pathBetween(
   box: DOMRect,
   a: DOMRect,
   b: DOMRect,
-  axis: "x" | "y"
+  axis: "x" | "y",
+  startGap = GAP
 ): string {
   const ax = a.left - box.left
   const ay = a.top - box.top
@@ -29,7 +32,7 @@ function pathBetween(
   const by = b.top - box.top
   if (axis === "x") {
     const forward = bx >= ax
-    const sx = forward ? ax + a.width + GAP : ax - GAP
+    const sx = forward ? ax + a.width + startGap : ax - startGap
     const ex = forward ? bx - GAP : bx + b.width + GAP
     const sy = ay + a.height / 2
     const ey = by + b.height / 2
@@ -38,7 +41,7 @@ function pathBetween(
   }
   const sx = ax + a.width / 2
   const ex = bx + b.width / 2
-  const sy = ay + a.height + GAP
+  const sy = ay + a.height + startGap
   const ey = by - GAP
   const k = (ey - sy) * 0.55
   return `M ${sx},${sy} C ${sx},${sy + k} ${ex},${ey - k} ${ex},${ey}`
@@ -65,7 +68,8 @@ export function useBeamPaths(
           box,
           e.from.current.getBoundingClientRect(),
           e.to.current.getBoundingClientRect(),
-          e.cross ? (axis === "x" ? "y" : "x") : axis
+          e.cross ? (axis === "x" ? "y" : "x") : axis,
+          e.flushStart ? 0 : GAP
         )
       }
       setPaths(next)

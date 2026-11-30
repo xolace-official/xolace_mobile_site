@@ -1,12 +1,12 @@
 "use client"
 
-// lg and up: steps scroll past one pinned phone. Display-sized titles light up as they become active.
+// lg and up: steps scroll past one pinned phone; each title lights up as it becomes active.
 import { useEffect, useRef, useState } from "react"
 import { useInView } from "motion/react"
-import { ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { HowItWorksHeading, PlusLine } from "./how-it-works-heading"
-import { SAFETY_NOTE, STEPS, type Step } from "./steps"
+import { Eyebrow, Lead, SectionHeading } from "@/components/shared/ledger"
+import { PlusLine } from "./plus-line"
+import { STEPS, type Step } from "./steps"
 import { StepPhone } from "./step-phone"
 
 function PinnedStep({
@@ -28,49 +28,33 @@ function PinnedStep({
 
   return (
     <div ref={ref} className="flex min-h-[80vh] flex-col justify-center">
-      <p
+      <Eyebrow
         className={cn(
-          "mb-4 text-sm tabular-nums transition-colors duration-700",
-          active ? "text-primary" : "text-muted-foreground/30"
+          "tabular-nums transition-colors duration-700",
+          active && "text-primary"
         )}
       >
         {index + 1} of {STEPS.length}
-      </p>
-      <h3
+      </Eyebrow>
+      {/* The section-title size, lit while active: the design's emphasis without a one-off size */}
+      <SectionHeading
+        as="h3"
         className={cn(
-          "origin-left text-[clamp(3.5rem,6.5vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.035em] text-foreground transition-all duration-700",
-          active ? "opacity-100" : "scale-[0.94] opacity-15"
+          "mt-6 origin-left transition-all duration-700",
+          active ? "opacity-100" : "scale-[0.96] opacity-20"
         )}
       >
         {step.title}
-      </h3>
+      </SectionHeading>
       <div
         className={cn(
-          "mt-8 max-w-lg space-y-5 transition-opacity duration-700",
+          "mt-8 flex max-w-xl flex-col gap-4 transition-opacity duration-700",
           active ? "opacity-100" : "opacity-0"
         )}
       >
-        <p className="text-xl leading-relaxed text-muted-foreground/75">
-          {step.body}
-        </p>
+        <Lead>{step.body}</Lead>
         {step.key === "support" && <PlusLine className="text-base" />}
       </div>
-    </div>
-  )
-}
-
-// Sits between saying and being named, because that's where the safety check runs
-function SafetyInterlude() {
-  return (
-    <div className="flex max-w-2xl gap-5 py-10">
-      <ShieldCheck
-        className="mt-2 size-6 shrink-0 text-accent"
-        strokeWidth={1.5}
-      />
-      <p className="text-2xl leading-snug text-muted-foreground/50">
-        <span className="text-foreground">{SAFETY_NOTE.title},</span>{" "}
-        {SAFETY_NOTE.body.charAt(0).toLowerCase() + SAFETY_NOTE.body.slice(1)}
-      </p>
     </div>
   )
 }
@@ -80,7 +64,6 @@ export function HowItWorksPinned() {
 
   return (
     <div className="hidden lg:block">
-      <HowItWorksHeading className="max-w-3xl" />
       <div className="grid grid-cols-[1fr_17rem] gap-16">
         <div>
           {STEPS.map((step, i) => (
@@ -91,7 +74,6 @@ export function HowItWorksPinned() {
                 active={active === i}
                 onActive={setActive}
               />
-              {step.key === "say" && <SafetyInterlude />}
             </div>
           ))}
         </div>
