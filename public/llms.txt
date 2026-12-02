@@ -33,8 +33,9 @@ skincare: a few minutes, most days, whether or not anything is wrong.
 
 **How It Works**
 
-*Mirror* — A person types or speaks what is going on, or starts from
-a guided prompt, a body scan or a word cloud. Xolace's AI, called the
+*Mirror* — A person types or speaks what is going on, talks it
+through with haven (Xolace's AI companion, by voice or text), or
+starts from a guided prompt, a body scan or a word cloud. Xolace's AI, called the
 Fire, writes back a short reflection of what it hears underneath. If
 it is off, the person can say "Not quite" or "Say more" and it tries
 again, up to twice. The Mirror reflects; it does not advise or
