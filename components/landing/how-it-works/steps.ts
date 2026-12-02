@@ -11,30 +11,30 @@ export const STEPS: Step[] = [
   {
     key: "say",
     title: "Start anywhere.",
-    body: "Type it, say it out loud, tap the words that feel close, or begin with a guided prompt or a body scan. It doesn't have to make sense yet.",
-    screen: "/app-images/say-it.jpeg",
-    alt: "The Xolace input asking what's sitting with you right now, with a long late-night entry and a Let it out button",
+    body: "Type it, or say it out loud and talk it through with haven, the AI in Xolace. It doesn't have to make sense yet. When you finish, it becomes your Mirror.",
+    screen: "/app-images/start-anywhere.jpeg",
+    alt: "Talk it through with haven: speak or type, with a choice of companion and voice, and a Start talking button",
   },
   {
     key: "named",
     title: "See it named.",
     body: "The Fire reads what you wrote, along with what it remembers from before, and sends back a Mirror: a few lines naming what's underneath. Not right? Tap Not quite or Say more and it looks again.",
-    screen: "/app-images/the-mirror.jpeg",
-    alt: "The Mirror naming what's underneath that entry, with the options That's it, Say more and Not quite",
+    screen: "/app-images/see-it-named.jpeg",
+    alt: "The Mirror answering \"I have been feeling soo off lately\" by naming what's underneath, with the options That's it, Say more and Not quite",
   },
   {
     key: "choose",
     title: "Decide what to do with it.",
     body: "Stay with it through a short exercise, read anonymous reflections from people who felt the same, or close the app. Sometimes naming it is enough.",
-    screen: "/app-images/where-to-next.jpeg",
+    screen: "/app-images/decide.jpeg",
     alt: "Where to from here? with three choices: Sit with this, You're not alone, and I just needed to say it",
   },
   {
     key: "support",
     title: "Get support for today.",
     body: "When a session shows you could use more, Kindling builds three or four supports for your day, from a breathing exercise to a trained volunteer to talk to, and tells you why each one is there.",
-    screen: "/app-images/kindling.jpeg",
-    alt: "Your kindling: a path of four supports for the day, one already tended, with a line on why breathing for a minute might help",
+    screen: "/app-images/get-support.jpeg",
+    alt: "Your kindling: a path of four supports for the day, something to read, to hear and to do away from here, with a line on why the first one might help",
   },
 ]
 

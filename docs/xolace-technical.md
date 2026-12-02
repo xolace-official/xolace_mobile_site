@@ -51,6 +51,7 @@ Every model call is single-purpose. All live in the backend's `ai/` area.
 ### Per reflection
 
 1. **Initiate** — entry types: open prompt, guided entry, body scan, word cloud, voice. Can start from a past entry ("reflect on this"). Rate-limited (§5).
+   - **Talk with haven** — a live conversation with the AI companion over ElevenLabs Agents, spoken or typed, up to 15 min (5 on a "Say more" reopening). Kept as a text transcript, no audio, and it becomes the mirror. Paid in talk credits (1 credit = 1 s, refilled monthly: 300 free, 1,800 Plus; 2 min needed to start).
 2. **Submit** — input up to 5,000 characters. Mirror generation is scheduled.
 3. **Build context** — the person's profile, recent Understandings, intake signals (first session only).
 4. **In parallel:** OpenAI moderation · Haiku classifier · episodic memory search (skipped on a first session).

@@ -240,7 +240,7 @@ Every new feature answers two questions:
 
 **1. First open.** A short intro, then sign-in. New users go through **intake**: a founder letter, then an 11-question questionnaire in three parts, including a step on what might be compounding for them. Intake ends with the Xolace Plus offer (annual plan, 7-day free trial). Intake answers shape only the first mirror a person sees.
 
-**2. Reflect.** The home screen *is* the mirror. People start a reflection by typing freely, choosing a guided prompt, doing a body scan, picking from a word cloud, or speaking. They can also reflect again on a past entry.
+**2. Reflect.** The home screen *is* the mirror. People start a reflection by typing freely, choosing a guided prompt, doing a body scan, picking from a word cloud, or speaking. They can also **talk it through with haven**, Xolace's AI companion: a live conversation, spoken or typed, that becomes their mirror when they finish. And they can reflect again on a past entry.
 
 **3. The Fire responds.** Xolace writes a short **mirror**: what it hears underneath what the person said. If it's off, they can say *"Not quite"* or *"Say more"*, up to two refinements (three mirrors at most). Then they confirm it landed, or close.
 
@@ -266,6 +266,7 @@ Every new feature answers two questions:
 |---|---|---|
 | **The Fire** | Mirror with up to two refinements | `Shipped` |
 | | Five ways to start (free text, guided, body scan, word cloud, voice) | `Shipped` |
+| | Talk it through with haven: a live conversation by voice or text, up to 15 minutes, kept as text (no recording), ending in a mirror | `Shipped` |
 | | Mirror read aloud | `Shipped` |
 | | Tone settings for the mirror | `Shipped` |
 | | Memory across sessions | `Shipped` |
@@ -341,7 +342,7 @@ One AI call picks four items **from the sandbox catalogue only** and writes a on
 
 ### Other places AI is used
 
-Drafting Trusted Bridge messages · writing follow-up check-in cards · personalising notification wording · session-based quotes · Vent's spoken response · moderating Xolacer chats. Each one is a small, single-purpose call.
+haven's side of a talk · drafting Trusted Bridge messages · writing follow-up check-in cards · personalising notification wording · session-based quotes · Vent's spoken response · moderating Xolacer chats. Each one is a small, single-purpose call.
 
 ### The rule that keeps it coherent
 
@@ -476,6 +477,7 @@ Understanding what you feel shouldn't depend on whether you can pay. Kindling, t
 | **Trusted Bridge** | — | Message drafts |
 | **Peer reflections** | Matched by theme | Matched more closely to what you felt |
 | **Vent** | A few minutes a day | More minutes |
+| **Talk with haven** | 5 talk minutes a month | 30 talk minutes a month |
 | **Timeline** | Last 30 days | Full history |
 | **Quotes** | The daily quote | Quotes from your own sessions, kept |
 | **Insights** | Previews | Full insights (`Building`) |
@@ -580,6 +582,7 @@ Product names are what the team and users say. Code names are what engineers wil
 |---|---|---|
 | **Reflection / session** | One time someone shares and gets a mirror | `sessions` |
 | **Mirror** | The short reflection Xolace writes back | Articulator output |
+| **haven** | The AI companion you talk things through with, by voice or text; the talk becomes a mirror. Always written lowercase | `talk` |
 | **Refinement** | "Not quite" / "Say more": rewriting the mirror (two at most) | `sessionTurns` |
 | **Landed** | The person confirms a mirror is right | `confirmMirror` (confirmed) |
 | **Safety level** | *none, gentle, elevated, crisis* | Safeguard level |
