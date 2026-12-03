@@ -61,7 +61,11 @@ export function FounderLetter() {
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.6, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{
+                    duration: 0.6,
+                    delay: index * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="font-serif text-base leading-[1.9] text-muted-foreground/70 md:text-lg"
                 >
                   {paragraph}
@@ -70,7 +74,9 @@ export function FounderLetter() {
             </div>
 
             <div className="mt-12 border-t border-border/25 pt-5">
-              <p className="text-sm text-muted-foreground/50">{attribution(ceo)}</p>
+              <p className="text-sm text-muted-foreground/50">
+                {attribution(ceo)}
+              </p>
             </div>
           </div>
         </div>

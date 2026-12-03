@@ -15,13 +15,13 @@ export function AboutHero() {
       </div>
 
       <div className="section-container relative z-10 text-center">
-          <motion.p
+        <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-sm font-medium tracking-[0.18em] text-primary uppercase md:text-base"
-          >
-            About Xolace
+          className="text-sm font-medium tracking-[0.18em] text-primary uppercase md:text-base"
+        >
+          About Xolace
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
@@ -37,8 +37,8 @@ export function AboutHero() {
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-xl"
         >
-          Xolace exists for the space between feeling something and knowing
-          what to do with it.
+          Xolace exists for the space between feeling something and knowing what
+          to do with it.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -61,7 +61,9 @@ export function AboutHero() {
           transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mt-20 flex max-w-3xl origin-center items-center gap-5 border-t border-border/30 pt-5 text-left md:mt-28"
         >
-          <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground/40 uppercase">01 / Origin</span>
+          <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground/40 uppercase">
+            01 / Origin
+          </span>
           <div className="h-px flex-1 bg-border/20" />
           <ArrowDown className="size-4 text-primary/60" />
         </motion.div>
