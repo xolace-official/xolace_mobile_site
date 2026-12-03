@@ -74,7 +74,7 @@ export function Flow() {
     <Section
       id={FLOW_ID}
       title="Understood, then supported."
-      description="Say what's on your mind. The Fire names what's underneath it, and Kindling builds the support that fits."
+      description="Say it however it comes out. Xolace tells you what's underneath, then sets up a few small things for your day that fit how you feel."
       className="scroll-mt-16 overflow-hidden"
       // Starts on the animation's left edge: its 28rem (max-w-md) column on tablets, the 67rem row on desktop
       // (22rem + the 6rem gap + 39rem)

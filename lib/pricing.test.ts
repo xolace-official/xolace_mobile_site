@@ -11,7 +11,7 @@ describe("getPlusPrice", () => {
   test("returns the USD price for global", () => {
     expect(getPlusPrice("global").currency).toBe("USD")
     expect(getPlusPrice("global").monthlyAmount).toBe(9.99)
-    expect(getPlusPrice("global").annualAmount).toBe(59.99)
+    expect(getPlusPrice("global").annualAmount).toBe(49.99)
   })
 
   test("falls back to global when a region has no entry", () => {
@@ -20,18 +20,18 @@ describe("getPlusPrice", () => {
 })
 
 describe("annualSavingPercent", () => {
-  test("rounds down so the saving is never overstated (49.96% reads 49%)", () => {
-    expect(annualSavingPercent()).toBe(49)
+  test("rounds down so the saving is never overstated (58.3% reads 58%)", () => {
+    expect(annualSavingPercent()).toBe(58)
   })
 })
 
 describe("billingSummary", () => {
   test("yearly strikes through twelve monthly payments and leads with the trial", () => {
     expect(billingSummary(plusPrices.global, "annual")).toEqual({
-      amount: "$59.99",
+      amount: "$49.99",
       per: "a year",
       struckThrough: "$119.88",
-      note: "About $5 a month. Starts with a 7-day free trial.",
+      note: "About $4 a month. Starts with a 7-day free trial.",
     })
   })
 
@@ -39,7 +39,7 @@ describe("billingSummary", () => {
     expect(billingSummary(plusPrices.global, "monthly")).toEqual({
       amount: "$9.99",
       per: "a month",
-      note: "Paying yearly saves 49% and comes with a 7-day free trial.",
+      note: "Paying yearly saves 58% and comes with a 7-day free trial.",
     })
   })
 })
@@ -59,6 +59,6 @@ describe("a price change is a one-line edit", () => {
 
 describe("pricingDescription", () => {
   test("is built from the global price, so the metadata follows a price change", () => {
-    expect(pricingDescription()).toContain("$9.99 a month or $59.99 a year")
+    expect(pricingDescription()).toContain("$9.99 a month or $49.99 a year")
   })
 })

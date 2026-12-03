@@ -12,7 +12,7 @@ export function HowItWorks() {
       width="default"
       className="bg-muted"
       title="A few minutes, most days."
-      description="What happens when you open it: four steps from a messy first sentence to support for your day."
+      description="From a messy first sentence to knowing what you feel, and what might help."
     >
       <HowItWorksPinned />
       <HowItWorksStories />

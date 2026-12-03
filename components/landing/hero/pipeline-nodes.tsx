@@ -110,7 +110,7 @@ export function FireNode({
           />
         </div>
       </div>
-      <p className="mt-3 text-xs font-medium text-foreground">The Fire</p>
+      <p className="mt-3 text-xs font-medium text-foreground">Your Mirror</p>
       <motion.p
         key={pass}
         initial={{ opacity: 0 }}

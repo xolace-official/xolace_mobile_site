@@ -43,7 +43,7 @@ export function LaunchSection() {
       // Column flex pushes the content to the bottom of the full-screen video
       className="flex min-h-screen flex-col justify-end overflow-hidden"
       title="Carry it with you."
-      description="Xolace is free to download. The mirror is free, and always will be."
+      description="Free to download. Putting what you feel into words is free, and always will be."
       backdrop={
         <>
           {showVideo && (

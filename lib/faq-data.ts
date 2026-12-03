@@ -95,7 +95,7 @@ export function buildFaqCategories(
           id: "mirror",
           question: "What is a Mirror?",
           answer: [
-            'You say what\'s going on, and the Fire writes back a short reflection of what it hears underneath. If it\'s off, say "Not quite" or "Say more" and it tries again, up to twice.',
+            'You say what\'s going on, and Xolace writes back a short reflection of what it hears underneath. If it\'s off, say "Not quite" or "Say more" and it tries again, up to twice.',
           ],
         },
         {
@@ -140,14 +140,14 @@ export function buildFaqCategories(
           answer: [
             "Yes, reflecting and getting your Mirror is free, always, within fair-use limits. ",
             { text: "Xolace Plus", href: "/pricing" },
-            " adds Kindling, more room and your full history.",
+            " adds a few small things set up for your day after a hard session, a closer look at what's building over time, and your full history.",
           ],
         },
         {
           id: "plus-cost",
           question: "What does Plus cost?",
           answer: [
-            `Xolace Plus is ${monthly} a month or ${annual} a year, and taxes may apply where you live. See `,
+            `Xolace Plus is ${monthly} a month or ${annual} a year in the US; the stores set each country's price, so yours may be a little higher or lower, and taxes may apply. See `,
             { text: "pricing", href: "/pricing" },
             ".",
           ],
@@ -176,7 +176,7 @@ export function buildFaqCategories(
           id: "share",
           question: "What happens to what I share?",
           answer: [
-            "Your reflections are private by default, and nothing containing your words is shown to anyone else unless you choose to share it. Xolace keeps your history so the Fire can remember you, and you can set it to auto-delete after six months or a year.",
+            "Your reflections are private by default, and nothing containing your words is shown to anyone else unless you choose to share it. Xolace keeps your history so it can remember you, and you can set it to auto-delete after six months or a year.",
           ],
         },
         {

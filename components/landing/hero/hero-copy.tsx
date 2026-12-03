@@ -69,7 +69,7 @@ export function HeroCopy({ flowId }: { flowId: string }) {
               "animate-breathe w-full font-medium sm:w-auto sm:px-8"
             )}
           >
-            How it works
+            See how it helps
             <ArrowDown aria-hidden className="animate-nudge-down size-4" />
           </a>
         </div>

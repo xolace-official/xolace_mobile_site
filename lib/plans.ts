@@ -15,7 +15,7 @@ export const planRows: PlanRow[] = [
     id: "mirror",
     name: "Your mirror",
     about:
-      "Say what's going on, and the Fire writes back what it hears underneath it.",
+      "Say what's going on, and Xolace writes back what it hears underneath it.",
     free: "Reflect whenever you need to, within fair-use limits. If a mirror is off, ask again up to twice.",
     plus: "More room to reflect, plus extra mirror tones and voice.",
   },
