@@ -57,6 +57,28 @@ export function FireCircle() {
           />
         ))}
       </div>
+      {/* The key: without it the outer lights read as decoration, not as people */}
+      <figcaption className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5">
+          <Flame
+            aria-hidden
+            className="size-3.5 text-primary"
+            strokeWidth={1.5}
+          />
+          The Fire, the AI
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span
+            aria-hidden
+            className="size-3 rounded-full border border-border bg-background"
+          />
+          Kindlings, things to do
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden className="size-2.5 rounded-full bg-accent" />
+          People who feel it too
+        </span>
+      </figcaption>
     </figure>
   )
 }
