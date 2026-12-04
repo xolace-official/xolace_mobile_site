@@ -36,7 +36,7 @@ export function SupportUsPage() {
       {/* The shelter scene, drawn for the dark palette, so the hero is `.dark` in both themes. It runs up under the
           navbar and its bottom edge fades into the page. Desktop: the scene fills the hero behind the words, shaded on the
           left. Phones: the scene is a band above the words. */}
-      <section className="dark section-spacing relative -mt-16 overflow-hidden bg-background mask-b-from-[calc(100%-3rem)] text-foreground md:-mt-20 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center">
+      <section className="dark section-spacing relative -mt-16 overflow-hidden bg-background mask-b-from-[calc(100%-5rem)] text-foreground md:-mt-20 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:mask-b-from-[calc(100%-8rem)]">
         <div
           aria-hidden
           className="pointer-events-none relative -mx-4 -mt-16 aspect-[4/3] mask-b-from-60% md:-mt-24 md:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[15%] lg:m-0 lg:aspect-auto lg:mask-none"

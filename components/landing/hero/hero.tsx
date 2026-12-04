@@ -26,26 +26,29 @@ export function Hero() {
   const heroY = useTransform(scrollYProgress, [0, 1], [0, -40])
 
   return (
-    <section
-      ref={heroRef}
-      className="dark section-spacing relative flex min-h-svh flex-col items-center overflow-hidden bg-background mask-b-from-[calc(100%-4rem)] text-foreground"
-    >
-      {/* On wide screens it runs 4% past the bottom (cropping bare ground), dropping the characters below the buttons */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 bottom-0 md:-bottom-[4%]"
+    // The hero fades out onto #felt's surface colour (the section under it), so there's no seam where they meet
+    <div className="bg-xo-surface-lowest">
+      <section
+        ref={heroRef}
+        className="dark section-spacing relative flex min-h-svh flex-col items-center overflow-hidden bg-background mask-b-from-[calc(100%-5rem)] text-foreground lg:mask-b-from-[calc(100%-8rem)]"
       >
-        <SceneImage scene={SCENES.campfire} className="object-bottom" />
-        {/* A soft shade behind the words, so they read over the treeline */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_45%_at_50%_30%,var(--background),transparent)] opacity-80" />
-      </div>
-      {/* As you scroll past, the message eases back (fades, rises) so the eye moves on; off under reduced motion */}
-      <motion.div
-        style={still ? undefined : { opacity: heroOpacity, y: heroY }}
-        className="section-container-wide relative z-10 mt-6 w-full"
-      >
-        <HeroCopy flowId={FLOW_ID} />
-      </motion.div>
-    </section>
+        {/* On wide screens it runs 4% past the bottom (cropping bare ground), dropping the characters below the buttons */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-0 md:-bottom-[4%]"
+        >
+          <SceneImage scene={SCENES.campfire} className="object-bottom" />
+          {/* A soft shade behind the words, so they read over the treeline */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_45%_at_50%_30%,var(--background),transparent)] opacity-80" />
+        </div>
+        {/* As you scroll past, the message eases back (fades, rises) so the eye moves on; off under reduced motion */}
+        <motion.div
+          style={still ? undefined : { opacity: heroOpacity, y: heroY }}
+          className="section-container-wide relative z-10 mt-6 w-full"
+        >
+          <HeroCopy flowId={FLOW_ID} />
+        </motion.div>
+      </section>
+    </div>
   )
 }
