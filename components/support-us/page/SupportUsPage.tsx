@@ -7,7 +7,28 @@ import { SUPPORT_WAYS } from "@/lib/support-ways"
 import { ShareXolaceButton } from "@/components/support-us/share-xolace-button"
 import { SupportContactDialog } from "@/components/support-us/support-contact-dialog"
 import { SCENES, SceneImage } from "@/components/shared/scene-image"
-import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import {
+  DisplayHeading,
+  Eyebrow,
+  Lead,
+  ledgerButton,
+} from "@/components/shared/ledger"
+
+const WAYS_ID = "ways-to-help"
+
+// A smooth scroll to the ways to help; the plain #hash link still works before hydration or without JavaScript
+function toWays(e: React.MouseEvent<HTMLAnchorElement>) {
+  const target = document.getElementById(WAYS_ID)
+  if (!target) return
+  e.preventDefault()
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  target.scrollIntoView({
+    behavior: reduce ? "auto" : "smooth",
+    block: "start",
+  })
+  history.replaceState(null, "", `#${WAYS_ID}`)
+}
 
 export function SupportUsPage() {
   return (
@@ -21,69 +42,41 @@ export function SupportUsPage() {
           className="pointer-events-none relative -mx-4 -mt-16 aspect-[4/3] mask-b-from-60% md:-mt-24 md:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[15%] lg:m-0 lg:aspect-auto lg:mask-none"
         >
           <SceneImage scene={SCENES.shelter} className="object-[65%_50%]" />
-          <div className="absolute inset-0 hidden bg-linear-to-r from-background from-5% via-background/70 via-30% to-transparent to-60% lg:block" />
+          <div className="absolute inset-0 hidden bg-linear-to-r from-background from-5% via-background/80 via-35% to-transparent to-65% lg:block" />
         </div>
 
         <div className="section-container relative z-10 lg:mt-20">
           <div className="max-w-xl">
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="section-label"
-            >
-              For the ones who see it
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 max-w-2xl font-serif text-5xl leading-[1.06] font-semibold text-balance md:text-6xl lg:text-7xl"
-            >
+            <Eyebrow>For the ones who see it</Eyebrow>
+            {/* The title and its line are the page's largest text, so they render at once; only the button fades in */}
+            <DisplayHeading className="mt-6">
               Keep the fire going.
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.2,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground"
-            >
+            </DisplayHeading>
+            <Lead className="mt-8 max-w-md">
               You do not have to subscribe to Xolace Plus to believe in what we
               are building. Some people help by being here, sharing the idea, or
               helping us take the next step.
-            </motion.p>
+            </Lead>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.7,
-                delay: 0.35,
+                duration: 0.8,
+                delay: 0.3,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-8 flex flex-wrap items-center gap-5"
+              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3"
             >
-              <Button
-                size="lg"
-                className="rounded-full px-6"
-                onClick={() =>
-                  document
-                    .getElementById("ways-to-help")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+              <a
+                href={`#${WAYS_ID}`}
+                onClick={toWays}
+                className={cn(ledgerButton.primary, "min-h-11 font-medium")}
               >
-                Find your way in <ArrowRight className="size-4" />
-              </Button>
-              <span className="text-sm text-muted-foreground/50">
+                Find your way in <ArrowRight aria-hidden className="size-4" />
+              </a>
+              <p className="text-xs text-muted-foreground">
                 No Plus plan required.
-              </span>
+              </p>
             </motion.div>
           </div>
         </div>
@@ -123,7 +116,7 @@ export function SupportUsPage() {
       </section>
 
       <section
-        id="ways-to-help"
+        id={WAYS_ID}
         className="section-spacing relative scroll-mt-20 bg-xo-surface-lowest"
       >
         <div className="section-container">

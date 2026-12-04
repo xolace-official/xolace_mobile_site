@@ -21,6 +21,7 @@ Operate as a senior software engineer on a product that people use at emotionall
 - **Make components typed and dynamic.** Props are typed. Data lives in arrays or objects outside JSX. No hardcoded repetition inside markup.
 - **Colors come from `app/globals.css` only.** No hardcoded hex, rgb, or oklch values in component files. Use CSS custom properties (`var(--primary)`, `var(--accent)`) or their Tailwind equivalents (`text-primary`, `bg-accent`, `bg-xo-surface-lowest`). The design token system is the source of truth.
 - **Ask before improving.** If you see something worth refactoring, improving, or cleaning up that is outside the task scope — flag it and ask for permission. Do not act unilaterally.
+- **Finish what you touch.** Inside the part you changed, fix what's broken or off in the same pass (an error it shows, type or spacing off the Design Standards, text that fades in as the page's largest paint, low-contrast text) instead of only flagging it. Asking first is for things outside that part.
 - **Ask before installing packages.** If a task requires a package not already in `package.json`, pause and ask before installing it. Never install silently.
 
 ---
