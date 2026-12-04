@@ -99,7 +99,7 @@ export function CaughtEarly() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-end px-6 pt-2 md:px-8 lg:border-l lg:border-border lg:px-12 lg:pt-12">
+        <div className="flex flex-col items-center justify-center px-6 pb-6 md:px-8 md:pb-8 lg:border-l lg:border-border lg:px-12 lg:py-12">
           <motion.div
             key={answered ? "answered" : beat.key}
             initial={{ opacity: 0 }}
@@ -126,7 +126,7 @@ export function CaughtEarly() {
                       requestAnimationFrame(() => againRef.current?.focus())
                     }}
                     aria-label="Answer “Still sitting with it”"
-                    className="animate-breathe absolute inset-x-[2%] top-[67.5%] h-[13.8%] rounded-2xl ring-2 ring-foreground/50 transition-shadow hover:ring-foreground focus-visible:ring-primary focus-visible:outline-none"
+                    className="animate-breathe absolute inset-x-[2%] top-[60.3%] h-[10%] rounded-2xl ring-2 ring-foreground/50 transition-shadow hover:ring-foreground focus-visible:ring-primary focus-visible:outline-none"
                   />
                 )}
               </ScreenFrame>

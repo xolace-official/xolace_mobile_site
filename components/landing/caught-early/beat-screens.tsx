@@ -1,11 +1,12 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
+import { Iphone } from "@/components/ui/iphone"
 import { cn } from "@/lib/utils"
 import { NOTIFICATION_SCREEN } from "./beats"
 
 const DIR = "/app-images/caught-early"
-// Frame widths: 248px on phones, 328px on desktop
-const SIZES = "(min-width: 1024px) 328px, 248px"
+// The screen inside the frame: 90% of the frame's 248px on phones and 288px on desktop
+const SIZES = "(min-width: 1024px) 260px, 224px"
 
 // A real app screen in both themes. The page's theme shows one; the other is display:none, so the browser never
 // fetches it (lazy images outside the layout aren't loaded).
@@ -44,7 +45,8 @@ function ThemedImage({
   )
 }
 
-// The top of a phone screen: rounded top corners, no device chrome, fading out at the bottom into the panel
+// A full app screen (1206 × 2622 captures, scaled to 720 wide) inside the site's iPhone frame. Children are laid
+// over the screen, positioned in percent of it. The frame's SVG sits above the screen, so it must not take taps.
 export function ScreenFrame({
   name,
   alt,
@@ -55,9 +57,17 @@ export function ScreenFrame({
   children?: ReactNode
 }) {
   return (
-    <div className="relative w-62 shrink-0 overflow-hidden rounded-t-3xl border border-b-0 border-border mask-b-from-80% lg:w-82">
-      <ThemedImage name={name} alt={alt} width={720} height={1186} />
-      {children}
+    <div className="w-62 shrink-0 lg:w-72">
+      <Iphone className="[&>svg]:pointer-events-none">
+        <ThemedImage
+          name={name}
+          alt={alt}
+          width={720}
+          height={1565}
+          className="h-full object-cover object-top"
+        />
+        {children}
+      </Iphone>
     </div>
   )
 }
@@ -66,7 +76,7 @@ export function ScreenFrame({
 // banner's own at every width.
 export function NotificationBanner({ alt }: { alt: string }) {
   return (
-    <div className="absolute inset-x-[3%] top-[7%] overflow-hidden rounded-[5%/25%]">
+    <div className="absolute inset-x-[2.5%] top-[6.7%] overflow-hidden rounded-[5%/25%]">
       <ThemedImage
         name={NOTIFICATION_SCREEN}
         alt={alt}
