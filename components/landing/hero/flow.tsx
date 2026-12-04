@@ -76,9 +76,10 @@ export function Flow() {
       title="Understood, then supported."
       description="Say it however it comes out. Xolace tells you what's underneath, then sets up a few small things for your day that fit how you feel."
       className="scroll-mt-16 overflow-hidden"
-      // Starts on the animation's left edge: its 28rem (max-w-md) column on tablets, the 67rem row on desktop
-      // (22rem + the 6rem gap + 39rem)
-      headerClassName="mx-auto w-full md:max-w-md lg:max-w-[67rem]"
+      // The home sections' 67rem container is this pipeline row (22rem + the 6rem gap + 39rem). On tablets the header
+      // starts on the animation's 28rem (max-w-md) column instead
+      width="landing"
+      headerClassName="mx-auto w-full md:max-w-md lg:max-w-none"
     >
       <div
         ref={containerRef}

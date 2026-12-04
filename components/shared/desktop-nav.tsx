@@ -40,7 +40,7 @@ function SlidingPill() {
       aria-hidden
       initial={false}
       transition={{ type: "spring", bounce: 0.18, duration: 0.5 }}
-      className="absolute inset-0 -z-10 rounded-full bg-background shadow-sm ring-1 shadow-foreground/10 ring-border"
+      className="absolute inset-0 -z-10 rounded-full bg-secondary shadow-sm ring-1 shadow-foreground/10 ring-border"
     />
   )
 }

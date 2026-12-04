@@ -153,7 +153,7 @@ export function TestimonialsSection() {
   return (
     <Section
       id="reviews"
-      width="default"
+      width="landing"
       fullBleed
       className="overflow-hidden bg-xo-surface-lowest"
       title="What they found."

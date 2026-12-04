@@ -123,7 +123,7 @@ export function TrustSection() {
   return (
     <Section
       id="trust"
-      width="default"
+      width="landing"
       className="overflow-hidden"
       title="Safe to be honest."
       description="Private by default, checked for safety, and never sold."

@@ -141,6 +141,8 @@ const sectionWidths = {
   default: "section-container",
   wide: "section-container-wide",
   narrow: "section-container-narrow",
+  // The home page from #felt to #faq: 67rem of content, the width of the #flow pipeline row
+  landing: "section-container-landing",
 } as const
 
 type SectionProps = {

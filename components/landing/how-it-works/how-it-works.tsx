@@ -9,7 +9,7 @@ export function HowItWorks() {
   return (
     <Section
       id="paths"
-      width="default"
+      width="landing"
       className="bg-muted"
       title="A few minutes, most days."
       description="From a messy first sentence to knowing what you feel, and what might help."

@@ -36,6 +36,8 @@ export function CaughtEarly() {
   return (
     <Section
       id="early"
+      // The home sections' shared container, so the panel lines up with the sections around it
+      width="landing"
       title={
         <>
           {CAUGHT_EARLY.title}{" "}
