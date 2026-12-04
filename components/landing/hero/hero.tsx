@@ -1,11 +1,12 @@
 "use client"
 
-// The hero: the message alone, filling the first screen, centred on every screen size. The animation is its own
-// section (flow.tsx), reached through "How it works".
+// The hero: the message over a painted night scene (the campfire), filling the first screen. The scene is drawn for
+// the dark palette, so the hero is `.dark` in both themes, and its bottom edge fades into whatever page follows.
+// The animation is its own section (flow.tsx), reached through "See how it helps".
 import { useRef } from "react"
 import { m as motion, useScroll, useTransform } from "motion/react"
 import { usePrefersReducedMotion } from "@/hooks/use-media-query"
-import { HeroGlow } from "@/components/shared/ledger"
+import { SCENES, SceneImage } from "@/components/shared/scene-image"
 import { FLOW_ID } from "./flow"
 import { HeroCopy } from "./hero-copy"
 
@@ -27,15 +28,21 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
-      className="section-spacing relative flex min-h-svh flex-col items-center justify-center overflow-hidden"
+      className="dark section-spacing relative flex min-h-svh flex-col items-center overflow-hidden bg-background mask-b-from-[calc(100%-4rem)] text-foreground"
     >
-      {/* The same single, still glow as the other pages' heroes: no moving light beams */}
-      <HeroGlow />
-      {/* mt-16 offsets the fixed 64px navbar, so the content sits centred in the visible screen */}
+      {/* On wide screens it runs 4% past the bottom (cropping bare ground), dropping the characters below the buttons */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 bottom-0 md:-bottom-[4%]"
+      >
+        <SceneImage scene={SCENES.campfire} className="object-bottom" />
+        {/* A soft shade behind the words, so they read over the treeline */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_45%_at_50%_30%,var(--background),transparent)] opacity-80" />
+      </div>
       {/* As you scroll past, the message eases back (fades, rises) so the eye moves on; off under reduced motion */}
       <motion.div
         style={still ? undefined : { opacity: heroOpacity, y: heroY }}
-        className="section-container-wide relative z-10 mt-16 w-full"
+        className="section-container-wide relative z-10 mt-6 w-full"
       >
         <HeroCopy flowId={FLOW_ID} />
       </motion.div>
