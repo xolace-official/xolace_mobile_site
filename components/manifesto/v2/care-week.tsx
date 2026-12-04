@@ -87,7 +87,13 @@ export function CareWeek() {
 function WeekRow({ row, index }: { row: Row; index: number }) {
   const { label, icon: Icon, tone, marks } = row
   return (
-    <div className="grid gap-3 md:grid-cols-[11rem_repeat(7,minmax(0,1fr))] md:items-center md:gap-4">
+    // Phones stack each label over its days, so a hairline keeps the three rows apart; desktop reads as a table
+    <div
+      className={cn(
+        "grid gap-3 md:grid-cols-[11rem_repeat(7,minmax(0,1fr))] md:items-center md:gap-4",
+        index > 0 && "border-t border-border pt-6 md:border-0 md:pt-0"
+      )}
+    >
       <span className="flex items-center gap-2 text-ui font-medium text-foreground">
         <Icon aria-hidden className={cn("size-5", tone)} strokeWidth={1.5} />
         {label}
