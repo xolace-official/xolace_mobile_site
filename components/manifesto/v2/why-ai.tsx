@@ -24,13 +24,6 @@ const ONLY_PEOPLE: { icon: LucideIcon; label: string; text: string }[] = [
   },
 ]
 
-// Illustrative, not real sessions: the caption under them says so
-const EXAMPLES = [
-  "Some days I feel like I'm performing being okay and no one can tell.",
-  "The exhaustion isn't physical. It's from pretending.",
-  "I've described it to three different people and none of them got it. I'm not even sure I got it.",
-]
-
 export function WhyAI() {
   return (
     <Section
@@ -73,30 +66,6 @@ export function WhyAI() {
             </li>
           ))}
         </ul>
-        <figure className="mt-16 md:mt-24">
-          <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
-            {EXAMPLES.map((quote, i) => (
-              <li
-                key={quote}
-                // Each bubble drifts on its own beat, like voices across a fire
-                className="animate-drift"
-                style={{ animationDelay: `${i * 1.3}s` }}
-              >
-                <Reveal delay={i * 0.1} className="h-full">
-                  <blockquote className="h-full rounded-2xl rounded-bl-md border border-primary/15 bg-primary/[0.04] p-6 md:p-8">
-                    <CardHeading as="p" className="italic">
-                      &ldquo;{quote}&rdquo;
-                    </CardHeading>
-                  </blockquote>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-          <figcaption className="mt-4 text-xs text-muted-foreground">
-            Examples of what people share
-          </figcaption>
-        </figure>
-
         <Reveal className="mt-12 md:mt-16">
           <Lead className="mx-auto max-w-2xl text-center text-foreground">
             The Fire helps you find the words. Someone else helps you feel less
