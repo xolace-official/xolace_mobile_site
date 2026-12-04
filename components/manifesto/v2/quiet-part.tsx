@@ -17,7 +17,7 @@ export function QuietPart() {
       id="skincare"
       width="landing"
       title="Skincare for your mind."
-      description="Nobody waits for their skin to get bad before they look after it. Your mind deserves the same small, daily care."
+      description="We want caring for your mind to be as ordinary as caring for your skin: a few minutes, most days."
     >
       <CareWeek />
 
