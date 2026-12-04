@@ -98,7 +98,6 @@ describe("manifesto", () => {
       "fewer people",
       "80/20",
       "campfire",
-      "Examples of what people share",
       "AI prepares people for each other",
       "Safety is architecture, not a promise",
       "skincare",
