@@ -1,7 +1,7 @@
 import { AboutHero } from "@/components/about/about-hero"
 import { FounderLetter } from "@/components/about/founder-letter"
 import { TeamSection } from "@/components/about/team-section"
-import { PressContact } from "@/components/about/press-contact"
+import { ContactSection } from "@/components/about/contact-section"
 
 export function AboutPage() {
   return (
@@ -9,7 +9,7 @@ export function AboutPage() {
       <AboutHero />
       <FounderLetter />
       <TeamSection />
-      <PressContact />
+      <ContactSection />
     </main>
   )
 }

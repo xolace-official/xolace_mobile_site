@@ -1,73 +1,58 @@
-"use client"
+import Link from "next/link"
+import { ArrowDown } from "lucide-react"
+import { cn } from "@/lib/utils"
+import {
+  DisplayHeading,
+  HeroGlow,
+  Lead,
+  Section,
+  ledgerButton,
+} from "@/components/shared/ledger"
+import { LETTER_ID } from "./founder-letter"
 
-import { ArrowRight, ArrowDown } from "lucide-react"
-import { m as motion } from "motion/react"
-import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-
+// The page's h1 and its line render at once (they're the largest paint), so nothing here animates in
 export function AboutHero() {
-  const router = useRouter()
-
   return (
-    <section className="section-spacing relative overflow-hidden bg-background">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="animate-gentle-pulse absolute top-16 left-1/2 size-[32rem] -translate-x-1/2 rounded-full bg-primary/[0.05] blur-[150px]" />
-      </div>
-
-      <div className="section-container relative z-10 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-sm font-medium tracking-[0.18em] text-primary uppercase md:text-base"
-        >
-          About Xolace
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-6 max-w-4xl font-serif text-5xl leading-[1.04] font-semibold text-balance md:text-7xl lg:text-[6.5rem]"
-        >
+    <Section
+      width="landing"
+      className="overflow-hidden"
+      // Faded at the bottom: HeroGlow on its own ends in a hard line where the section clips it
+      backdrop={
+        <div aria-hidden className="absolute inset-0 mask-b-from-40%">
+          <HeroGlow />
+        </div>
+      }
+    >
+      {/* Centred, like every hero on the site */}
+      <div className="flex flex-col items-center text-center">
+        <DisplayHeading className="max-w-3xl">
           We built the room we couldn&apos;t find.
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-xl"
-        >
+        </DisplayHeading>
+        <Lead className="mt-8 max-w-2xl">
           Xolace exists for the space between feeling something and knowing what
           to do with it.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
-        >
-          <Button
-            size="lg"
-            className="rounded-full px-6"
-            onClick={() => router.push("/manifesto")}
+        </Lead>
+        {/* Two equal columns from sm, so both buttons take the wider one's width (as on the home hero) */}
+        <div className="mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+          <a
+            href={`#${LETTER_ID}`}
+            className={cn(
+              ledgerButton.primary,
+              // The transparent border matches the secondary's 1px border, so both are the same height
+              "border border-transparent font-medium sm:px-8"
+            )}
           >
-            Read why we are building this <ArrowRight className="size-4" />
-          </Button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-20 flex max-w-3xl origin-center items-center gap-5 border-t border-border/30 pt-5 text-left md:mt-28"
-        >
-          <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground/40 uppercase">
-            01 / Origin
-          </span>
-          <div className="h-px flex-1 bg-border/20" />
-          <ArrowDown className="size-4 text-primary/60" />
-        </motion.div>
+            Read the letter
+            <ArrowDown aria-hidden className="size-4" />
+          </a>
+          <Link
+            href="/manifesto"
+            className={cn(ledgerButton.secondary, "font-medium sm:px-8")}
+          >
+            Our approach
+          </Link>
+        </div>
       </div>
-    </section>
+    </Section>
   )
 }

@@ -332,6 +332,18 @@ ManifestoPageV2.tsx — the brief from #28; argues why, mechanics live on How it
   └── Invitation      — "Come home." + "The mirror is free, and always will be." No sign-up or time claim
 ```
 
+### About Section Order
+
+```
+AboutPage.tsx — every section is `Section width="landing"`, no eyebrows (redesigned 2026-12-04)
+  ├── AboutHero      — centred h1 + Lead, two equal-width buttons ("Read the letter" → #letter, "Our approach" → /manifesto), HeroGlow faded at the bottom
+  ├── FounderLetter  — #letter, "Why we built it.": one rose-tinted card, Nathaniel's headshot and name left, the letter (`FOUNDER_LETTER` in lib/about.ts) right
+  ├── TeamSection    — #team, "The people behind it.": 2×2 cards, round headshot, name, role under it, bio (lib/team.ts)
+  └── ContactSection — #contact, "Get in touch.": two whole-card `mailto:` links (`ABOUT_CONTACTS` in lib/about.ts) with a pink send circle, then Press kit and whitepaper buttons
+```
+
+Founder photos: `headshot` in lib/team.ts points at 400×400 face-centred crops in `public/founders/headshots/` (the full photos put the face at the top of a square frame). Anything clickable must look clickable at rest, not only on hover: phones have no hover.
+
 `Experience` was cut (it duplicated How it works). The v1 files at the top of `components/manifesto/` are unused, except `invitation.tsx`.
 
 ### Share previews
