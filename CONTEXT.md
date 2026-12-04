@@ -9,8 +9,12 @@ The short reflection Xolace writes back, naming what is underneath what someone 
 _Avoid_: Echo
 
 **The Fire**
-The reflecting AI: it listens, understands, remembers, and writes the Mirror. The only layer name used publicly.
-_Avoid_: X brain, the AI brain
+The campfire metaphor for the reflecting AI. Used only on the manifesto, as a metaphor; visitor copy everywhere else says "Xolace" (the app never names it). Decided 2026-12-03.
+_Avoid_: X brain, the AI brain, "the Fire" as a product name
+
+**Ember**
+The default name of the AI companion you talk things through with (Talk), by voice or text. People can rename it in the app. The site calls it Ember.
+_Avoid_: haven (an old example name)
 
 **Kindling**
 The step that builds a person's supports for the day from the sandbox. A support item it can route to is also called a Kindling (plural: Kindlings).
@@ -29,7 +33,7 @@ Trained volunteer peer listeners, and the chat with them.
 Voice release where nothing is kept.
 
 **Xolace Plus**
-The single paid plan: monthly $9.99, annual $59.99, 7-day free trial on the annual plan. Taxes may apply by country.
+The single paid plan. US price: monthly $9.99, annual $49.99, 7-day free trial on the annual plan. The stores derive other countries' prices from the US one, so they vary; the site says so wherever it shows a price. Taxes may apply.
 
 **Hearth**
 The daily-return layer. Internal only, not used on the public site.

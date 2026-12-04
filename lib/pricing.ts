@@ -9,13 +9,14 @@ export type PlusPrice = {
   trialDays: number
 }
 
-// Ghana stays on USD until the founders confirm the annual GHS price (monthly is GHS 140).
+// The US price. The stores derive every other country's price from it, so some pay more and some less;
+// the pricing page and FAQ say so. Ghana stays on USD until the founders confirm the annual GHS price (monthly is GHS 140).
 export const plusPrices: Record<"global", PlusPrice> &
   Partial<Record<Region, PlusPrice>> = {
   global: {
     currency: "USD",
     monthlyAmount: 9.99,
-    annualAmount: 59.99,
+    annualAmount: 49.99,
     trialDays: 7,
   },
 }
@@ -33,7 +34,7 @@ export function getPlusPrice(region: Region): PlusPrice {
   return plusPrices[region] ?? plusPrices.global
 }
 
-// Rounded down so the page never claims more saving than there is ($59.99 vs $119.88 is 49.96%).
+// Rounded down so the page never claims more saving than there is ($49.99 vs $119.88 is 58.3%).
 export function annualSavingPercent(price: PlusPrice = plusPrices.global) {
   return Math.floor((1 - price.annualAmount / (price.monthlyAmount * 12)) * 100)
 }
@@ -68,5 +69,5 @@ export function billingSummary(
 }
 
 export function pricingDescription(price: PlusPrice = plusPrices.global) {
-  return `Reflecting with Xolace is free, always. Xolace Plus adds Kindling, more room and your full history for ${formatPrice(price, price.monthlyAmount)} a month or ${formatPrice(price, price.annualAmount)} a year.`
+  return `Reflecting with Xolace is free, always. Xolace Plus adds a few small things set up for your day after a hard session, a closer look at what's building over time, and your full history, for ${formatPrice(price, price.monthlyAmount)} a month or ${formatPrice(price, price.annualAmount)} a year.`
 }

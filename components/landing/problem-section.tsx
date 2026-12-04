@@ -170,7 +170,7 @@ export function ProblemSection() {
 
       <Reveal className="mt-10">
         <Lead className="mx-auto max-w-xl text-center italic">
-          Xolace helps you catch it while it&apos;s still small.
+          Catch it on Monday, before you carry it into Friday.
         </Lead>
       </Reveal>
     </Section>

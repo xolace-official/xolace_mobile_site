@@ -1,10 +1,7 @@
 import type { SVGProps } from "react"
 
 const Instagram = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    {...props}
-    viewBox="0 0 264.583 264.583"
-  >
+  <svg {...props} viewBox="0 0 264.583 264.583">
     <defs>
       {/* Stop lists the radial gradients below inherit via href: a pink-to-violet base, warm glows bottom-left and bottom, violet top-left */}
       <linearGradient id="instagram_icon-d">

@@ -42,9 +42,10 @@ export function PricingClose() {
             </p>
             <DownloadButtons align="start" />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Prices in {price.currency}. Taxes may apply depending on where you
-              live. You buy and cancel Plus in the app, through the App Store or
-              Google Play.
+              Prices shown are the US price, in {price.currency}. The App Store
+              and Google Play set the price for each country, so yours may be a
+              little higher or lower, and taxes may apply. You buy and cancel
+              Plus in the app, through the App Store or Google Play.
             </p>
           </div>
         </div>

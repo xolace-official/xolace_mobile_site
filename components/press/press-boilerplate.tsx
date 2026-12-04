@@ -9,7 +9,7 @@ const descriptions = [
     key: "short",
     label: "Short description",
     sublabel: "~60 words",
-    text: "Xolace is skincare for your mind. It helps people reflect on what they're feeling in the moment, understand what's underneath it and catch what's building up, before it has a name. Its AI, the Fire, writes a short reflection called a Mirror, and Kindling routes people to support the team built, from guided exercises to trained peer listeners. Free to download on iOS and Android.",
+    text: "Xolace is skincare for your mind. It helps people reflect on what they're feeling in the moment, understand what's underneath it and catch what's building up, before it has a name. Its AI writes a short reflection called a Mirror, and Kindling routes people to support the team built, from guided exercises to trained peer listeners. Free to download on iOS and Android.",
   },
   {
     key: "long",
@@ -17,7 +17,7 @@ const descriptions = [
     sublabel: "~120 words",
     text: `Xolace is skincare for your mind. It helps people reflect on what they're feeling in the moment, so they get clarity on it, understand what's underneath it and catch what's compounding while it's still small, so that real support can work.
 
-A person types or speaks what's going on, and the Fire, Xolace's AI, writes back a short reflection called a Mirror. When they could use support, Kindling routes them to tools the team built: Sit with this, Vessa audio, the Lantern library, Xolacers (trained volunteer peer listeners) and Trusted Bridge, which helps draft a message to someone in their life. Vent is a place to say it out loud. Xolace doesn't diagnose or treat, and it isn't a crisis service.
+A person types or speaks what's going on, or talks it through with Ember, Xolace's AI companion, and Xolace writes back a short reflection called a Mirror. When they could use support, Kindling routes them to tools the team built: Sit with this, Vessa audio, the Lantern library, Xolacers (trained volunteer peer listeners) and Trusted Bridge, which helps draft a message to someone in their life. Vent is a place to say it out loud. Xolace doesn't diagnose or treat, and it isn't a crisis service.
 
 The mirror is free, and always will be; Xolace Plus adds Kindling and more. Available on iOS and Android. For press inquiries: press@xolaceinc.com`,
   },

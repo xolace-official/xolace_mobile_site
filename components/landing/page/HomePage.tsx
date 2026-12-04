@@ -11,6 +11,11 @@ const HowItWorks = dynamic(() =>
     default: m.HowItWorks,
   }))
 )
+const CaughtEarly = dynamic(() =>
+  import("@/components/landing/caught-early/caught-early").then((m) => ({
+    default: m.CaughtEarly,
+  }))
+)
 const TrustSection = dynamic(() =>
   import("@/components/landing/trust-section").then((m) => ({
     default: m.TrustSection,
@@ -54,11 +59,12 @@ export function HomePage() {
             __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c"),
           }}
         />
-        {/* The arc: feel seen (Hero, ProblemSection) → what it does (Flow, HowItWorks) → trust → real people → download */}
+        {/* The arc: feel seen (Hero, ProblemSection) → what it does (Flow, HowItWorks, CaughtEarly) → trust → real people → download */}
         <Hero />
         <ProblemSection />
         <Flow />
         <HowItWorks />
+        <CaughtEarly />
         <TrustSection />
         <TestimonialsSection />
         <StartupProgramsSection />

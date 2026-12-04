@@ -1,6 +1,6 @@
 // The hero's subline, rendered from here, and the default search and share description, so the two never drift apart.
 export const SITE_DESCRIPTION =
-  "What weighs on us rarely gets named, so it never gets dealt with. Xolace helps you name it and gives you support."
+  "Put a heavy day into words, see what keeps coming back, and know you're not the only one carrying it."
 
 export const SITE_URL = "https://www.xolaceinc.com"
 

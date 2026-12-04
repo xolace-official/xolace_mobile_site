@@ -56,7 +56,7 @@ const promises: Promise[] = [
   },
   {
     title: "No ads, no data sold",
-    description: "Ever. The trust is the product.",
+    description: "Ever. What you share stays yours.",
     image: "/trust-section/04_no_ads_no_data_sold.svg",
     Icon: Ban,
   },
@@ -103,10 +103,10 @@ function CrisisCheck() {
           strokeWidth={1.5}
         />
         <div className="flex flex-col gap-4">
-          <CardHeading>Checked before anything is written back.</CardHeading>
+          <CardHeading>Checked before Xolace writes back.</CardHeading>
           <Body className="max-w-2xl">
-            Every message is checked for risk first. In a crisis, you see real
-            help instead of a reflection.
+            If what you share sounds like more than a hard day, Xolace shows you
+            people to call right away, in place of a reflection.
           </Body>
           <Link href="/safety" className={cn(ledgerButton.link, "self-start")}>
             How safety works

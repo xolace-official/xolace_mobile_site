@@ -1,136 +1,84 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { m as motion } from "motion/react"
-import { KINDLINGS } from "@/lib/kindlings"
 import { SUPPORT_WAYS } from "@/lib/support-ways"
 import { ShareXolaceButton } from "@/components/support-us/share-xolace-button"
 import { SupportContactDialog } from "@/components/support-us/support-contact-dialog"
-import { Button } from "@/components/ui/button"
+import { SCENES, SceneImage } from "@/components/shared/scene-image"
+import { cn } from "@/lib/utils"
+import {
+  DisplayHeading,
+  Eyebrow,
+  Lead,
+  ledgerButton,
+} from "@/components/shared/ledger"
+
+const WAYS_ID = "ways-to-help"
+
+// A smooth scroll to the ways to help; the plain #hash link still works before hydration or without JavaScript
+function toWays(e: React.MouseEvent<HTMLAnchorElement>) {
+  const target = document.getElementById(WAYS_ID)
+  if (!target) return
+  e.preventDefault()
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  target.scrollIntoView({
+    behavior: reduce ? "auto" : "smooth",
+    block: "start",
+  })
+  history.replaceState(null, "", `#${WAYS_ID}`)
+}
 
 export function SupportUsPage() {
   return (
     <main className="overflow-clip pt-16 md:pt-20">
-      <section className="section-spacing relative">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute top-1/3 left-1/2 size-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.08] blur-[150px]" />
-          <div className="absolute right-0 bottom-0 size-[24rem] rounded-full bg-accent/[0.05] blur-[140px]" />
+      {/* The shelter scene, drawn for the dark palette, so the hero is `.dark` in both themes. It runs up under the
+          navbar and its bottom edge fades into the page. Desktop: the scene fills the hero behind the words, shaded on the
+          left. Phones: the scene is a band above the words. */}
+      <section className="dark section-spacing relative -mt-16 overflow-hidden bg-background mask-b-from-[calc(100%-5rem)] text-foreground md:-mt-20 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:mask-b-from-[calc(100%-8rem)]">
+        <div
+          aria-hidden
+          className="pointer-events-none relative -mx-4 -mt-16 aspect-[4/3] mask-b-from-60% md:-mt-24 md:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[15%] lg:m-0 lg:aspect-auto lg:mask-none"
+        >
+          <SceneImage scene={SCENES.shelter} className="object-[65%_50%]" />
+          <div className="absolute inset-0 hidden bg-linear-to-r from-background from-5% via-background/80 via-35% to-transparent to-65% lg:block" />
         </div>
 
-        <div className="section-container relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-10">
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="section-label"
-            >
-              For the ones who see it
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 max-w-2xl font-serif text-5xl leading-[1.06] font-semibold text-balance md:text-6xl lg:text-7xl"
-            >
+        <div className="section-container relative z-10 lg:mt-20">
+          <div className="max-w-xl">
+            <Eyebrow>For the ones who see it</Eyebrow>
+            {/* The title and its line are the page's largest text, so they render at once; only the button fades in */}
+            <DisplayHeading className="mt-6">
               Keep the fire going.
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.2,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground"
-            >
+            </DisplayHeading>
+            <Lead className="mt-8 max-w-md">
               You do not have to subscribe to Xolace Plus to believe in what we
               are building. Some people help by being here, sharing the idea, or
               helping us take the next step.
-            </motion.p>
+            </Lead>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.7,
-                delay: 0.35,
+                duration: 0.8,
+                delay: 0.3,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-8 flex flex-wrap items-center gap-5"
+              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3"
             >
-              <Button
-                size="lg"
-                className="rounded-full px-6"
-                onClick={() =>
-                  document
-                    .getElementById("ways-to-help")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+              <a
+                href={`#${WAYS_ID}`}
+                onClick={toWays}
+                className={cn(ledgerButton.primary, "min-h-11 font-medium")}
               >
-                Find your way in <ArrowRight className="size-4" />
-              </Button>
-              <span className="text-sm text-muted-foreground/50">
+                Find your way in <ArrowRight aria-hidden className="size-4" />
+              </a>
+              <p className="text-xs text-muted-foreground">
                 No Plus plan required.
-              </span>
+              </p>
             </motion.div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto flex aspect-square w-full max-w-[26rem] items-center justify-center"
-          >
-            <div
-              aria-hidden
-              className="absolute size-[72%] rounded-full border border-primary/20 bg-primary/[0.035] shadow-[0_0_100px_var(--primary)]/10"
-            />
-            <div
-              aria-hidden
-              className="absolute size-[48%] rounded-full border border-accent/25 bg-accent/[0.05] shadow-[0_0_80px_var(--accent)]/10"
-            />
-            <div className="relative z-10 flex size-36 flex-col items-center justify-center rounded-full border border-primary/30 bg-xo-surface-low shadow-2xl shadow-primary/10 md:size-44">
-              <Sparkles
-                className="mb-2 size-5 text-primary"
-                strokeWidth={1.5}
-              />
-              <span className="font-serif text-xl">Still becoming</span>
-            </div>
-            {KINDLINGS.map((kindling, index) => {
-              const Icon = kindling.icon
-              const positions = [
-                "top-[8%] left-[20%]",
-                "top-[18%] right-[10%]",
-                "right-[1%] bottom-[26%]",
-                "bottom-[8%] left-[20%]",
-                "top-[45%] left-[0%]",
-              ]
-              return (
-                <motion.div
-                  key={kindling.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.55 + index * 0.08, duration: 0.5 }}
-                  className={`absolute ${positions[index]} flex max-w-[42%] items-center gap-2 rounded-full border border-border/40 bg-xo-surface-low px-2.5 py-2 shadow-lg md:max-w-none md:px-4 md:py-2.5`}
-                >
-                  <Icon
-                    className="size-3.5 md:size-4"
-                    style={{ color: kindling.color }}
-                    strokeWidth={1.5}
-                  />
-                  <span className="truncate text-[10px] text-muted-foreground md:text-xs">
-                    {kindling.name}
-                  </span>
-                </motion.div>
-              )
-            })}
-          </motion.div>
         </div>
       </section>
 
@@ -168,7 +116,7 @@ export function SupportUsPage() {
       </section>
 
       <section
-        id="ways-to-help"
+        id={WAYS_ID}
         className="section-spacing relative scroll-mt-20 bg-xo-surface-lowest"
       >
         <div className="section-container">

@@ -57,7 +57,7 @@ describe("faqCategories", () => {
 describe("prices", () => {
   test("the Plus price answer uses lib/pricing.ts", () => {
     expect(allText).toContain("$9.99 a month")
-    expect(allText).toContain("$59.99 a year")
+    expect(allText).toContain("$49.99 a year")
     expect(allText).toContain("7-day free trial")
   })
 
