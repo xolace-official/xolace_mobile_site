@@ -325,7 +325,7 @@ ManifestoPageV2.tsx — the brief from #28, redesigned 2026-12-05 (options picke
   ├── OpeningV2       — centred h1 + Lead + equal buttons (Get the app / Read on → #night), then a 2:04 lock screen (lock-screen.tsx, always .dark, notifications arrive one by one) beside the night scene
   ├── SpaceBetween    — two door cards with small pictures (door-pictures.tsx: a post with drifting hearts, a waitlist with you at the back), then the rose "Or name it early." panel with Spectrum (a dot settling in the middle); ends on "before it has a name"
   ├── ItStacks        — StackCurve: the weight rising week on week, drawn on scroll, "Caught here" / "Named here"; then "We work the other end." and the guardrail as a ✓ / ✗ card
-  ├── WhyAI           — SplitBar (80/20 fills in), FireCircle (the Fire, the five Kindlings from lib/kindlings.ts, people as lights) beside NightSteps (write → reflect → Kindling → a person, lit in turn), three "only people" cards (the example quotes were cut at the user's request, 2026-12-04)
+  ├── WhyAI           — SplitBar (80/20 fills in), FireCircle (the Fire, the five Kindlings from lib/kindlings.ts, people as lights, with a key under it so the lights read as people) beside NightSteps (write → reflect → Kindling → a person, lit in turn), three "only people" cards (the example quotes were cut at the user's request, 2026-12-04)
   ├── Beliefs         — header beside an accordion, one open at a time; the safety belief links to /safety
   ├── Never           — six lines crossed out in pink as they scroll in, each with its reason
   ├── QuietPart       — CareWeek (a week of check-ins, one day left open), the two habits, "Let me go to Xolace." at the section-title size (SectionHeading as="p")
