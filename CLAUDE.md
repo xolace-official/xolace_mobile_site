@@ -328,7 +328,7 @@ ManifestoPageV2.tsx — the brief from #28, redesigned 2026-12-05 (options picke
   ├── WhyAI           — SplitBar (80/20 fills in), FireCircle (the Fire, the five Kindlings from lib/kindlings.ts, people as lights, with a key under it so the lights read as people) beside NightSteps (write → reflect → Kindling → a person, lit in turn), three "only people" cards (the example quotes were cut at the user's request, 2026-12-04)
   ├── Beliefs         — header beside an accordion, one open at a time; the safety belief links to /safety
   ├── Never           — six lines crossed out in pink as they scroll in, each with its reason
-  ├── QuietPart       — CareWeek (a week of check-ins, one day left open), the two habits, "Let me go to Xolace." at the section-title size (SectionHeading as="p")
+  ├── QuietPart       — CareWeek (three rows over one week: skin cared for daily, the mind usually only once it's bad, with Xolace most days; on phones a hairline divides the rows), the two habits, "Let me go to Xolace." at the section-title size (SectionHeading as="p")
   └── Invitation      — a rose panel around the fire image: "Come home." + "The mirror is free, and always will be." and the hero's button pair
 ```
 
