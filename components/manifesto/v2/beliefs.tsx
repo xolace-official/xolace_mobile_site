@@ -1,60 +1,84 @@
-"use client"
-
-import { Sunrise, Droplets, Users, Feather, ShieldCheck } from "lucide-react"
-import { ScrollReveal } from "@/components/manifesto/v2/shared/scroll-reveal"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { BELIEFS } from "@/lib/manifesto"
+import { PlusMinus } from "@/components/shared/plus-minus"
+import { Reveal } from "@/components/shared/reveal"
 import {
-  FeatureCard,
-  type Feature,
-} from "@/components/manifesto/v2/shared/feature-card"
-import { Eyebrow, Hairline, SectionHeading } from "@/components/shared/ledger"
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import {
+  Section,
+  SectionHeader,
+  ledgerButton,
+  textStyles,
+} from "@/components/shared/ledger"
 
-const beliefs: Feature[] = [
-  {
-    title: "Healing happens in honest moments.",
-    body: "Not in grand breakthroughs, but in the small act of telling the truth to yourself. The moment you spend naming what you feel matters more than you think.",
-    Icon: Sunrise,
-  },
-  {
-    title: "Skincare for your mind.",
-    body: "You don't wait for your skin to get bad before you look after it. Your mind deserves the same small, daily care, whether or not anything is wrong.",
-    Icon: Droplets,
-  },
-  {
-    title: "AI should make human connection more reachable, not replace it.",
-    body: "AI prepares people for each other. What stops us reaching someone is often friction: no words for it, fear of judgment, not knowing who to go to. AI can clear that, so you walk into a conversation already knowing what you want to say.",
-    Icon: Users,
-  },
-  {
-    title: "People deserve a place to be human without performing.",
-    body: "You are not a brand. You are not an audience. You are not a data point. You are a person carrying something, and you walked in here because you needed somewhere to set it down. That's enough.",
-    Icon: Feather,
-  },
-  {
-    title: "Safe spaces need structure, not just intention.",
-    body: "Anyone can say “this is a safe space.” We build it in: every message is screened before the AI responds, and the AI routes you to support from a sandbox we built. It never invents support. Safety is architecture, not a promise.",
-    link: { text: "How Xolace keeps you safe", href: "/safety" },
-    Icon: ShieldCheck,
-  },
-]
+const TITLE_ID = "beliefs-title"
 
+// Five beliefs, one open at a time, the first open to start with. Header beside the list from lg up.
 export function Beliefs() {
   return (
-    <section className="section-spacing-tight">
-      <div className="section-container-wide">
-        <Hairline className="mb-10 md:mb-14" />
-        <ScrollReveal>
-          <Eyebrow>Beliefs</Eyebrow>
-          <SectionHeading className="mt-5">What We Believe.</SectionHeading>
-        </ScrollReveal>
-
-        <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-          {beliefs.map((belief, i) => (
-            <ScrollReveal key={belief.title} delay={i * 0.08}>
-              <FeatureCard feature={belief} index={i} />
-            </ScrollReveal>
+    <Section id="beliefs" width="landing" labelledBy={TITLE_ID}>
+      <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+        <Reveal>
+          <SectionHeader
+            id={TITLE_ID}
+            title="What we believe."
+            description="Five things we hold to, whatever we build next."
+          />
+        </Reveal>
+        <Accordion
+          type="single"
+          collapsible
+          defaultValue={BELIEFS[0].title}
+          className="border-t border-border"
+        >
+          {BELIEFS.map(({ icon: Icon, title, text, link }) => (
+            <AccordionItem
+              key={title}
+              value={title}
+              className="border-border **:data-[slot=accordion-content]:duration-300 **:data-[slot=accordion-content]:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:**:data-[slot=accordion-content]:animate-none"
+            >
+              <AccordionTrigger
+                className={cn(
+                  textStyles.cardHeading,
+                  "group items-center gap-4 py-5 hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden md:gap-5 md:py-6"
+                )}
+              >
+                <span
+                  aria-hidden
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors duration-300 group-aria-expanded/accordion-trigger:bg-primary/10 group-aria-expanded/accordion-trigger:text-primary"
+                >
+                  <Icon className="size-5" strokeWidth={1.5} />
+                </span>
+                <span className="flex-1">{title}</span>
+                <PlusMinus />
+              </AccordionTrigger>
+              <AccordionContent className="pb-0">
+                <div className="flex animate-in flex-col items-start gap-4 pb-6 pl-15 duration-300 fade-in-0 motion-reduce:animate-none md:pl-16">
+                  <p className={cn(textStyles.body, "max-w-xl")}>{text}</p>
+                  {link && (
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        ledgerButton.link,
+                        "min-h-11 no-underline! hover:text-primary/75!"
+                      )}
+                    >
+                      {link.text}
+                      <ArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  )}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </div>
-    </section>
+    </Section>
   )
 }

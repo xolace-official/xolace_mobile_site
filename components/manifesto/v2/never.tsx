@@ -1,72 +1,50 @@
 "use client"
 
-import {
-  MessageCircleOff,
-  Rss,
-  Megaphone,
-  Stethoscope,
-  ShieldOff,
-  Hourglass,
-} from "lucide-react"
-import { ScrollReveal } from "@/components/manifesto/v2/shared/scroll-reveal"
-import {
-  FeatureCard,
-  type Feature,
-} from "@/components/manifesto/v2/shared/feature-card"
-import { Eyebrow, SectionHeading } from "@/components/shared/ledger"
+import { m as motion } from "motion/react"
+import { NEVER } from "@/lib/manifesto"
+import { cn } from "@/lib/utils"
+import { Body, Section, textStyles } from "@/components/shared/ledger"
 
-const neverStatements: Feature[] = [
-  {
-    title: "Never a chatbot therapist.",
-    body: "We don't diagnose. The mirror reflects; it doesn't prescribe. When you need support, it comes from what we built, not from an algorithm making it up.",
-    Icon: MessageCircleOff,
-  },
-  {
-    title: "Never a social feed.",
-    body: "No followers, no likes, no content to perform for. What you write is yours. Nothing containing your words reaches anyone else unless you choose to share it.",
-    Icon: Rss,
-  },
-  {
-    title: "Never showing you ads.",
-    body: "Not now. Not ever. Showing an ad to someone who just typed something honest would break everything this is supposed to be.",
-    Icon: Megaphone,
-  },
-  {
-    title: "Never replacing a therapist.",
-    body: "When you need more than Xolace, our job is to get you there sooner, not to hold on to you. We know what we are. We know what we’re not.",
-    Icon: Stethoscope,
-  },
-  {
-    title: "Never selling your data.",
-    body: "Your emotional life is not a product. Your late-night honesty is not a data point for someone else’s ad targeting model. We’d rather shut down than cross that line.",
-    Icon: ShieldOff,
-  },
-  {
-    title: "Never keeping you for the sake of it.",
-    body: "Come back because it helps. Time in the app isn’t a win for us, and heavy late-night use is something we watch, not something we celebrate.",
-    Icon: Hourglass,
-  },
-]
-
+// Each line is crossed out in pink as it scrolls into view. The strike is decoration: the heading already says "never".
 export function Never() {
   return (
-    <section className="section-spacing-tight bg-primary/[0.03]">
-      <div className="section-container-wide">
-        <ScrollReveal>
-          <Eyebrow>Lines we hold</Eyebrow>
-          <SectionHeading className="mt-5">
-            What Xolace Will Never Be.
-          </SectionHeading>
-        </ScrollReveal>
-
-        <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-          {neverStatements.map((statement, i) => (
-            <ScrollReveal key={statement.title} delay={(i % 3) * 0.08}>
-              <FeatureCard feature={statement} index={i} label="Never" />
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section
+      id="never"
+      width="landing"
+      className="bg-primary/[0.03]"
+      title="What Xolace will never be."
+      description="Lines we hold, written down so you can hold us to them."
+    >
+      <ul className="border-t border-border">
+        {NEVER.map(({ title, text }, i) => (
+          <li
+            key={title}
+            className="grid gap-2 border-b border-border py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-center md:gap-12 md:py-7"
+          >
+            <p
+              className={cn(
+                textStyles.cardHeading,
+                "relative justify-self-start text-muted-foreground"
+              )}
+            >
+              {title}
+              <motion.span
+                aria-hidden
+                className="absolute top-[55%] left-0 h-0.5 w-full origin-left rounded-full bg-primary"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, margin: "-60px 0px" }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.2 + i * 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              />
+            </p>
+            <Body>{text}</Body>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }

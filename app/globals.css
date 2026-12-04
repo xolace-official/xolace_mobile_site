@@ -241,9 +241,59 @@
     animation: breathe-ring 3.2s ease-in-out infinite;
 }
 
+/* Manifesto: stars and lights that twinkle, a fire that glows, voices that drift. Visible elements, unlike
+   gentle-pulse (glow orbs only: faint, and hidden on phones), so they stay on every screen size. */
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Animates `scale` on its own, so Tailwind's `translate` utilities (a separate property in v4) still centre it */
+@keyframes ember {
+    0%,
+    100% {
+        opacity: 0.85;
+        scale: 1;
+    }
+    50% {
+        opacity: 1;
+        scale: 1.06;
+    }
+}
+
+@keyframes drift {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.animate-twinkle {
+    animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-ember {
+    animation: ember 3.2s ease-in-out infinite;
+}
+
+.animate-drift {
+    animation: drift 7s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .animate-nudge-down,
-    .animate-breathe {
+    .animate-breathe,
+    .animate-twinkle,
+    .animate-ember,
+    .animate-drift {
         animation: none;
     }
 }

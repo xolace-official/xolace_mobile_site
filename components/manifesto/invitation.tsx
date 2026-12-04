@@ -1,44 +1,63 @@
-"use client"
-
 import Image from "next/image"
-import { ScrollReveal } from "@/components/manifesto/v2/shared/scroll-reveal"
-import { DownloadButtons } from "@/components/shared/download-buttons"
-import { Lead } from "@/components/shared/ledger"
+import Link from "next/link"
+import { cn } from "@/lib/utils"
+import { GetAppLink } from "@/components/shared/get-app-link"
+import { Reveal } from "@/components/shared/reveal"
+import {
+  Lead,
+  Section,
+  SectionHeader,
+  ledgerButton,
+} from "@/components/shared/ledger"
 
+const TITLE_ID = "come-home-title"
+
+// The manifesto's last word: a rose panel around the fire, centred, with the hero's button pair
 export function Invitation() {
   return (
-    <section className="section-spacing" id="download">
-      <div className="section-container-wide">
-        <ScrollReveal>
-          <div className="relative flex flex-col gap-10 overflow-hidden rounded-3xl border border-primary/15 bg-primary/[0.04] p-8 md:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-16">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-24 -left-20 size-[28rem] rounded-full bg-primary/[0.12] blur-[110px]"
+    <Section id="come-home" width="landing" labelledBy={TITLE_ID}>
+      <Reveal>
+        <div className="relative flex flex-col items-center overflow-hidden rounded-3xl border border-primary/20 bg-primary/[0.04] px-5 py-12 text-center md:px-16 md:py-20">
+          <div
+            aria-hidden
+            className="animate-gentle-pulse pointer-events-none absolute -top-40 left-1/2 size-[32rem] -translate-x-1/2 rounded-full bg-primary/[0.14] blur-[120px]"
+          />
+          <div className="relative size-22 overflow-hidden rounded-3xl border border-primary/30 md:size-30">
+            <Image
+              src="/hero/the-fire.jpeg"
+              alt=""
+              fill
+              sizes="(min-width: 768px) 120px, 88px"
+              className="object-cover"
             />
-            <div className="relative z-10 max-w-lg">
-              <h2 className="text-5xl leading-[1.03] font-medium tracking-[-0.03em] text-foreground md:text-[4rem]">
-                Come home.
-              </h2>
-              <Lead className="mt-5">
-                The fire is lit. The mirror is free, and always will be.
-              </Lead>
-              <div className="mt-10">
-                <DownloadButtons align="start" />
-              </div>
-            </div>
-
-            <div className="relative z-10 size-40 shrink-0 overflow-hidden rounded-2xl border border-primary/30 md:size-48">
-              <Image
-                src="/hero/the-fire.jpeg"
-                alt=""
-                fill
-                sizes="192px"
-                className="object-cover"
-              />
-            </div>
           </div>
-        </ScrollReveal>
-      </div>
-    </section>
+          <SectionHeader
+            id={TITLE_ID}
+            align="center"
+            title="Come home."
+            className="relative mt-8 md:mt-10"
+          />
+          <Lead className="relative mt-8 max-w-xl">
+            We built this because we needed it. We keep building it because you
+            might need it too. The fire is lit.{" "}
+            {"The mirror is free, and always will be."}
+          </Lead>
+          <div className="relative mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+            <GetAppLink
+              className={cn(
+                ledgerButton.primary,
+                "border border-transparent font-medium sm:px-8"
+              )}
+            />
+            <Link
+              href="/#flow"
+              className={cn(ledgerButton.secondary, "font-medium sm:px-8")}
+            >
+              See how it works
+            </Link>
+          </div>
+        </div>
+      </Reveal>
+    </Section>
   )
 }

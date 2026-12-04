@@ -1,83 +1,64 @@
-"use client"
-
-import { ScrollReveal } from "@/components/manifesto/v2/shared/scroll-reveal"
+import { cn } from "@/lib/utils"
+import { HABITS } from "@/lib/manifesto"
+import { Reveal } from "@/components/shared/reveal"
 import {
   Body,
   CardHeading,
-  LedgerSection,
-  Lead,
+  Section,
   SectionHeading,
+  textStyles,
 } from "@/components/shared/ledger"
+import { CareWeek } from "./care-week"
 
-// docs/xolace.md §4: the two habits behind the vision
-const habits = [
-  {
-    title: "Daily maintenance",
-    body: "Checking in when nothing is wrong. This is where we want everyone to end up.",
-  },
-  {
-    title: "Reaching early",
-    body: "Opening Xolace the moment something feels slightly off, not once it’s grown. This is usually how people start.",
-  },
-]
-
+// docs/xolace.md §4: the vision (care as ordinary as skincare) and the two habits behind it
 export function QuietPart() {
   return (
-    <LedgerSection label="The Quiet Part">
-      <ScrollReveal className="max-w-2xl space-y-6">
-        <Body>
-          We don&apos;t talk about this much, but it&apos;s the reason
-          we&apos;re building this.
-        </Body>
-        <SectionHeading>
-          We want mental health care to become as ordinary as skincare.
-        </SectionHeading>
-        <Body>
-          Nobody waits for their skin to get bad before they look after it.
-          It&apos;s a small routine, done whether or not anything is wrong. We
-          want caring for your mind to work the same way: a few minutes, most
-          days, part of normal life.
-        </Body>
-        <Body>Two habits make that real.</Body>
-      </ScrollReveal>
+    <Section
+      id="skincare"
+      width="landing"
+      title="Skincare for your mind."
+      description="Nobody waits for their skin to get bad before they look after it. Your mind deserves the same small, daily care."
+    >
+      <CareWeek />
 
-      <div className="mt-10 grid max-w-2xl gap-x-8 gap-y-8 sm:grid-cols-2">
-        {habits.map((habit, i) => (
-          <ScrollReveal key={habit.title} delay={0.1 + i * 0.08}>
-            <div className="h-full space-y-3 rounded-2xl border border-border/70 bg-xo-surface-lowest p-6">
-              <CardHeading>{habit.title}</CardHeading>
-              <Body className="md:text-base">{habit.body}</Body>
-            </div>
-          </ScrollReveal>
+      <ul className="mt-4 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+        {HABITS.map(({ icon: Icon, title, text, note }, i) => (
+          <li key={title}>
+            <Reveal
+              delay={i * 0.08}
+              className="flex h-full flex-col gap-4 rounded-2xl border border-border/60 bg-xo-surface-lowest p-6 md:p-8"
+            >
+              <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Icon aria-hidden className="size-5" strokeWidth={1.5} />
+              </span>
+              <div className="flex flex-col gap-1">
+                <CardHeading>{title}</CardHeading>
+                <span className="text-xs text-muted-foreground">{note}</span>
+              </div>
+              <Body>{text}</Body>
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <ScrollReveal className="mt-14 max-w-2xl space-y-6">
+      <Reveal className="mt-16 flex max-w-3xl flex-col gap-4 md:mt-24">
         <Body>
-          In ten years, we want someone lying in bed at night with that weight
-          on their chest to have an instinct that isn&apos;t
-          &ldquo;scroll&rdquo; or &ldquo;push it down.&rdquo; We want it to be:{" "}
-          <em className="text-foreground">
+          In ten years, we want the instinct on a heavy night to change.
+        </Body>
+        <p className={cn(textStyles.sectionHeading, "text-muted-foreground")}>
+          <span className="line-through decoration-primary decoration-2">
+            Scroll.
+          </span>{" "}
+          <span className="line-through decoration-primary decoration-2">
+            Push it down.
+          </span>
+        </p>
+        <SectionHeading as="p">
+          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             &ldquo;Let me go to Xolace.&rdquo;
-          </em>
-        </Body>
-        <Body>
-          Not to be diagnosed. To find the words, catch it while it&apos;s
-          small, and know they&apos;re not the only one.
-        </Body>
-        <Lead className="text-foreground">
-          Skincare for your mind. That&apos;s the whole thing.
-        </Lead>
-      </ScrollReveal>
-
-      <ScrollReveal delay={0.2} className="mt-16 max-w-3xl md:mt-24">
-        <p className="text-[2rem] leading-[1.1] font-medium tracking-[-0.02em] text-foreground md:text-5xl md:leading-[1.05]">
-          We built this because we needed it.
-        </p>
-        <p className="mt-2 text-[2rem] leading-[1.1] font-medium tracking-[-0.02em] text-muted-foreground/60 md:text-5xl md:leading-[1.05]">
-          We keep building it because you might need it too.
-        </p>
-      </ScrollReveal>
-    </LedgerSection>
+          </span>
+        </SectionHeading>
+      </Reveal>
+    </Section>
   )
 }

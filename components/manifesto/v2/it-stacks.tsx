@@ -1,50 +1,68 @@
-"use client"
+import { Check, X } from "lucide-react"
+import { Reveal } from "@/components/shared/reveal"
+import { Body, CardHeading, Lead, Section } from "@/components/shared/ledger"
+import { StackCurve } from "./stack-curve"
 
-import { ScrollReveal } from "@/components/manifesto/v2/shared/scroll-reveal"
-import {
-  Body,
-  LedgerSection,
-  Lead,
-  SectionHeading,
-} from "@/components/shared/ledger"
-
-// Copy follows docs/xolace.md §2 and §3: compounding, and "fewer people reach the queue" framed as a bet.
-const paragraphs = [
-  "It stacks: one hard week on another, one unspoken thing under the next. We call this compounding.",
-  "By the time it's big enough to have a name, it's often big enough to need a professional. And the queue for that is long.",
-  "The usual answer is to move the queue faster: more therapists, quicker triage, shorter waitlists. That matters. But a queue that keeps refilling never empties.",
+// docs/xolace.md §3: the guardrail under the bet, which doesn't bend
+const GUARDRAIL = [
+  { win: true, text: "Fewer people needing care is a win." },
+  {
+    win: false,
+    text: "People who need care and don't get it is a failure, however good our other numbers look.",
+  },
 ]
 
+// Copy follows docs/xolace.md §2 and §3: compounding, and "fewer people reach the queue" framed as a bet.
 export function ItStacks() {
   return (
-    <LedgerSection label="It Stacks">
-      <ScrollReveal>
-        <SectionHeading>And it doesn&apos;t stay small.</SectionHeading>
-      </ScrollReveal>
+    <Section
+      id="it-stacks"
+      width="landing"
+      title="It doesn't stay small."
+      description="It stacks: one hard week on another, one unspoken thing under the next. By the time it has a name, it often needs a professional, and the queue for that is long."
+    >
+      <StackCurve />
 
-      <div className="mt-10 max-w-2xl space-y-6">
-        {paragraphs.map((text, i) => (
-          <ScrollReveal key={text} delay={0.1 + i * 0.05}>
-            <Body>{text}</Body>
-          </ScrollReveal>
-        ))}
+      <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <Reveal className="flex flex-col gap-4">
+          <CardHeading>We work the other end.</CardHeading>
+          <Lead className="text-foreground">
+            Others work on moving the queue faster. We think that when Xolace
+            works,{" "}
+            <span className="text-primary">
+              fewer people ever reach the queue
+            </span>
+            , because what they carried got caught while it was small.
+          </Lead>
+        </Reveal>
+        <Reveal
+          delay={0.1}
+          className="rounded-2xl border border-border/60 bg-xo-surface-lowest p-6 md:p-8"
+        >
+          <Body>It&apos;s a bet we have to prove, with one line under it:</Body>
+          <ul className="mt-6 flex flex-col gap-4">
+            {GUARDRAIL.map(({ win, text }) => (
+              <li key={text} className="flex gap-4">
+                <span
+                  className={
+                    win
+                      ? "flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-foreground"
+                      : "flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                  }
+                >
+                  {win ? (
+                    <Check aria-hidden className="size-4" strokeWidth={2} />
+                  ) : (
+                    <X aria-hidden className="size-4" strokeWidth={2} />
+                  )}
+                  <span className="sr-only">{win ? "Win:" : "Failure:"}</span>
+                </span>
+                <Body className="text-foreground">{text}</Body>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
-
-      <ScrollReveal delay={0.15} className="mt-16 max-w-2xl md:mt-20">
-        <Lead className="text-foreground">
-          We work the other end. We think that when Xolace works,{" "}
-          <span className="text-primary">
-            fewer people ever reach the queue
-          </span>
-          , because what they were carrying got caught while it was still small.
-        </Lead>
-        <Body className="mt-6">
-          That&apos;s a conviction, and a bet we have to prove. One line under
-          it doesn&apos;t bend: fewer people needing care is a win. People who
-          need care and don&apos;t get it is a failure, however good our other
-          numbers look.
-        </Body>
-      </ScrollReveal>
-    </LedgerSection>
+    </Section>
   )
 }
