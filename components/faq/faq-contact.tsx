@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { LifeBuoy, Mail } from "lucide-react"
+import { ArrowRight, Mail } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Section, ledgerButton } from "@/components/shared/ledger"
 import { MascotPanel } from "@/components/shared/mascot-panel"
@@ -12,23 +12,23 @@ export function FaqContact() {
         title="Still have a question?"
         description="Write to us and a person on the team will answer."
       >
-        <Link
-          href="/support"
+        <a
+          href="mailto:support@xolaceinc.com"
           className={cn(
             ledgerButton.primary,
             "border border-transparent font-medium"
           )}
         >
-          <LifeBuoy aria-hidden className="size-4" />
-          Get support
-        </Link>
-        <a
-          href="mailto:support@xolaceinc.com"
+          <Mail aria-hidden className="size-4" />
+          Email support
+        </a>
+        <Link
+          href="/about#contact"
           className={cn(ledgerButton.secondary, "font-medium")}
         >
-          <Mail aria-hidden className="size-4" />
-          support@xolaceinc.com
-        </a>
+          Other ways to reach us
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
       </MascotPanel>
     </Section>
   )
