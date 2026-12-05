@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, BookOpen } from "lucide-react"
 import { m as motion } from "motion/react"
@@ -15,10 +14,10 @@ import {
   DisplayHeading,
   Lead,
   Section,
-  SectionHeader,
   ledgerButton,
 } from "@/components/shared/ledger"
 import { Reveal } from "@/components/shared/reveal"
+import { MascotPanel } from "@/components/shared/mascot-panel"
 
 const WAYS_ID = "ways-to-help"
 
@@ -134,40 +133,19 @@ export function SupportUsPage() {
       </Section>
 
       <Section width="landing" labelledBy="support-close-title">
-        {/* Option B: the message beside the mascot (above it, centred, on phones) */}
-        <div className="relative grid gap-8 overflow-hidden rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 text-center md:grid-cols-[minmax(0,1fr)_14rem] md:items-center md:gap-14 md:p-12 md:text-left">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-primary/[0.06] blur-[120px]"
-          />
-          <Image
-            src="/logo/favicon.png"
-            alt=""
-            width={455}
-            height={549}
-            sizes="(min-width: 768px) 200px, 96px"
-            className="animate-drift relative mx-auto w-24 md:order-last md:w-48"
-          />
-          <div className="relative">
-            <Reveal>
-              <SectionHeader
-                id="support-close-title"
-                title="Want to help us build what comes next?"
-                description="We are still early. The people who care enough to reach out will help shape what Xolace becomes."
-                className="items-center text-center md:items-start md:text-left"
-              />
-            </Reveal>
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 md:max-w-lg">
-              <SupportContactDialog />
-              <a
-                href="mailto:hello@xolaceinc.com"
-                className={cn(ledgerButton.secondary, "font-medium")}
-              >
-                hello@xolaceinc.com
-              </a>
-            </div>
-          </div>
-        </div>
+        <MascotPanel
+          titleId="support-close-title"
+          title="Want to help us build what comes next?"
+          description="We are still early. The people who care enough to reach out will help shape what Xolace becomes."
+        >
+          <SupportContactDialog />
+          <a
+            href="mailto:hello@xolaceinc.com"
+            className={cn(ledgerButton.secondary, "font-medium")}
+          >
+            hello@xolaceinc.com
+          </a>
+        </MascotPanel>
       </Section>
     </main>
   )
