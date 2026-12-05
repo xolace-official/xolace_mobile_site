@@ -69,7 +69,8 @@ person's audio.
 
 *Safety* — Every message is screened before the AI responds, by
 safety rules and an outside moderation service. When a message reads
-as a crisis, the session stops and crisis lines are shown instead.
+as a crisis, the reflection still comes back, followed by a card
+that puts crisis lines first.
 When safety should lead, Kindling makes no suggestions. Xolace has no
 clinical reviewer yet; the founders review every support tool and
 how the AI behaves. Details: https://www.xolaceinc.com/safety
