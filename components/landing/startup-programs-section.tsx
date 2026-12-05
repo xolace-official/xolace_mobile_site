@@ -69,7 +69,7 @@ export function StartupProgramsSection() {
       aria-label="Startup programs Xolace is a member of"
       className="relative overflow-hidden bg-xo-surface-lowest pt-[var(--section-py)]"
     >
-      <div className="section-spacing-x section-container relative z-10">
+      <div className="section-container-landing relative z-10">
         <Reveal>
           <Eyebrow className="text-center">
             Member of these startup programs

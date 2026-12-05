@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
+import { centreOf, revealTheme } from "@/lib/theme-transition"
 
 function ThemeProvider({
   children,
@@ -54,7 +55,21 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      const next = resolvedTheme === "dark" ? "light" : "dark"
+      // The same reveal as the switch, spreading from the switch's button for the new theme (the screen's centre if
+      // it isn't on screen)
+      const button = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          `button[aria-label="${next === "dark" ? "Dark" : "Light"} theme"]`
+        )
+      ).find((el) => el.offsetParent !== null)
+      revealTheme(
+        setTheme,
+        next,
+        button
+          ? centreOf(button)
+          : { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+      )
     }
 
     window.addEventListener("keydown", onKeyDown)

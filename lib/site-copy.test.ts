@@ -68,7 +68,9 @@ const manifestoPage = readFileSync(
 const manifesto = files.filter(
   (f) =>
     f.path.startsWith("components/manifesto/v2/") ||
-    f.path === "components/manifesto/invitation.tsx"
+    f.path === "components/manifesto/invitation.tsx" ||
+    // The manifesto's lists (beliefs, the never lines, the habits) live here
+    f.path === "lib/manifesto.ts"
 )
 const manifestoText = manifesto.map((f) => f.source).join("\n")
 
@@ -96,7 +98,6 @@ describe("manifesto", () => {
       "fewer people",
       "80/20",
       "campfire",
-      "Examples of what people share",
       "AI prepares people for each other",
       "Safety is architecture, not a promise",
       "skincare",

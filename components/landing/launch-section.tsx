@@ -1,15 +1,22 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { m as motion } from "motion/react"
+import { billingSummary, plusPrices } from "@/lib/pricing"
 import { DownloadButtons } from "@/components/shared/download-buttons"
 import { ProductHuntBadge } from "@/components/shared/product-hunt-badge"
-import { Section } from "@/components/shared/ledger"
+import { Section, ledgerButton } from "@/components/shared/ledger"
+import { cn } from "@/lib/utils"
 import { usePrefersReducedMotion } from "@/hooks/use-media-query"
 
 const ease = [0.16, 1, 0.3, 1] as const
 // The section's anchor: the hero's "Get the app" fallback and MobileDownloadBar both use it
 const DOWNLOAD_ID = "download"
+// The one price on the home page, read from lib/pricing.ts like the pricing page, so the two never disagree
+const monthly = billingSummary(plusPrices.global, "monthly").amount
+const annual = billingSummary(plusPrices.global, "annual").amount
 
 // "Carry it with you.": the payoff. A full-screen video with the message and the official store badges anchored at
 // the bottom; this is the one place the badges appear (plus the phone's bottom bar).
@@ -75,6 +82,15 @@ export function LaunchSection() {
         className="flex flex-col items-center"
       >
         <DownloadButtons align="center" />
+        {/* Answers "what does it cost?" at the moment someone decides to download */}
+        <p className="mt-6 max-w-md text-center text-ui-sm text-muted-foreground">
+          Xolace Plus adds more for {monthly} a month or {annual} a year (US
+          price; it varies by country).
+        </p>
+        <Link href="/pricing" className={cn(ledgerButton.link, "min-h-11")}>
+          See what&apos;s included
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
         <ProductHuntBadge placement="launch-section" className="mt-6" />
       </motion.div>
     </Section>

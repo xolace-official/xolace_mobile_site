@@ -1,90 +1,84 @@
-"use client"
+import Image from "next/image"
+import { ArrowDown, Mail } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { PRESS_EMAIL, PRESS_FILES } from "@/lib/press"
+import { Iphone } from "@/components/ui/iphone"
+import {
+  DisplayHeading,
+  HeroGlow,
+  Lead,
+  Section,
+  ledgerButton,
+} from "@/components/shared/ledger"
 
-import { m as motion } from "motion/react"
+const SCREENS = PRESS_FILES.find((g) => g.id === "screens")!.files
+// The middle phone stands tall; the two beside it tilt out and sit lower
+const FAN = [
+  { file: SCREENS[1], className: "mt-8 w-28 -rotate-6 md:mt-12 md:w-48" },
+  { file: SCREENS[0], className: "w-32 md:w-56" },
+  { file: SCREENS[2], className: "mt-8 w-28 rotate-6 md:mt-12 md:w-48" },
+]
 
+// Centred like every page hero; the h1 and its line render at once. Under the buttons, three real app screens fan
+// out and fade into the page, so the first thing a journalist sees is the product.
 export function PressHero() {
   return (
-    <section className="hero-pb relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="animate-gentle-pulse absolute top-1/2 left-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[140px]" />
-        <div className="animate-gentle-pulse absolute top-1/4 right-1/4 h-[400px] w-[400px] rounded-full bg-accent/[0.05] blur-[110px] [animation-delay:2.5s]" />
-        <div className="animate-gentle-pulse absolute bottom-0 left-1/4 h-[350px] w-[350px] rounded-full bg-chart-2/[0.04] blur-[100px] [animation-delay:5s]" />
+    <Section
+      width="landing"
+      className="overflow-hidden"
+      backdrop={
+        <div aria-hidden className="absolute inset-0 mask-b-from-40%">
+          <HeroGlow />
+        </div>
+      }
+    >
+      <div className="flex flex-col items-center text-center">
+        <DisplayHeading className="max-w-3xl">
+          Writing about Xolace?
+        </DisplayHeading>
+        <Lead className="mt-8 max-w-2xl">
+          What Xolace is, the facts, the people and the files, ready to use.
+        </Lead>
+        <div className="mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+          <a
+            href={`mailto:${PRESS_EMAIL}`}
+            className={cn(
+              ledgerButton.primary,
+              "border border-transparent font-medium sm:px-8"
+            )}
+          >
+            <Mail aria-hidden className="size-4" />
+            Email the press team
+          </a>
+          <a
+            href="#files"
+            className={cn(ledgerButton.secondary, "font-medium sm:px-8")}
+          >
+            Get the files
+            <ArrowDown aria-hidden className="size-4" />
+          </a>
+        </div>
       </div>
 
-      <div className="section-container relative z-10 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8 font-mono text-[11px] tracking-[0.24em] text-muted-foreground/50 uppercase"
-        >
-          Press &amp; Media
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.0, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-5xl leading-[1.1] font-semibold text-foreground md:text-6xl lg:text-[4.25rem]"
-        >
-          Everything you need
-          <br />
-          to tell our story.
-        </motion.h1>
-
-        {/* Signature-style flourish — matches the mark under the about/trust headings */}
-        <motion.svg
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          aria-hidden
-          width="140"
-          height="16"
-          viewBox="0 0 140 16"
-          fill="none"
-          className="mx-auto mt-5"
-        >
-          <path
-            d="M2 10c10-8 20-8 28 0s18 8 28 0 18-8 28 0 18 8 28 0 14-6 24-2"
-            stroke="url(#press-signature-gradient)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <defs>
-            <linearGradient
-              id="press-signature-gradient"
-              x1="0"
-              y1="0"
-              x2="140"
-              y2="0"
-            >
-              <stop offset="0%" stopColor="var(--primary)" />
-              <stop offset="100%" stopColor="var(--accent)" />
-            </linearGradient>
-          </defs>
-        </motion.svg>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-6 max-w-lg text-base leading-relaxed font-light text-muted-foreground/60 md:text-lg"
-        >
-          Boilerplate copy, brand assets, and press contact — ready to use
-          without emailing us first.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 flex origin-center items-center justify-center gap-4"
-        >
-          <div className="h-px w-16 bg-gradient-to-r from-transparent to-border/30" />
-          <div className="size-1.5 rounded-full bg-primary/40" />
-          <div className="h-px w-16 bg-gradient-to-l from-transparent to-border/30" />
-        </motion.div>
+      <div
+        aria-hidden
+        className="mt-12 flex h-56 justify-center gap-4 overflow-hidden mask-b-from-50% md:mt-16 md:h-80 md:gap-7"
+      >
+        {FAN.map(({ file, className }) => (
+          <div key={file.href} className={cn("shrink-0", className)}>
+            <Iphone>
+              <Image
+                src={file.href}
+                alt=""
+                width={720}
+                height={1565}
+                sizes="(min-width: 768px) 224px, 128px"
+                className="size-full object-cover object-top"
+              />
+            </Iphone>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

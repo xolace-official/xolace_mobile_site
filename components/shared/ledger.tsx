@@ -10,6 +10,9 @@ type TextProps = { children: ReactNode; className?: string; id?: string }
 // The same styles as CardHeading and Body, for elements that can't be those components (an accordion trigger,
 // a paragraph a shared renderer already owns). One source, so they never drift from the components.
 export const textStyles = {
+  // 36px phones, 48px tablet, 56px desktop: always one step under the home hero (40 / 56 / 72px)
+  sectionHeading:
+    "text-[2.25rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.05] lg:text-[3.5rem] lg:tracking-[-0.025em]",
   cardHeading:
     "text-xl leading-snug font-medium tracking-[-0.01em] text-foreground md:text-[1.625rem] md:leading-[1.15]",
   body: "text-base leading-relaxed text-muted-foreground md:text-[1.0625rem]",
@@ -42,22 +45,16 @@ export function DisplayHeading({ children, className }: TextProps) {
   )
 }
 
-// `as="h3"` gives a sub-heading the section-title size (e.g. the steps in "Inside the app") while keeping the outline right
+// `as="h3"` gives a sub-heading the section-title size (e.g. the steps in "Inside the app") while keeping the outline right;
+// `as="p"` gives a line the section-title size without making it a heading (e.g. the manifesto's "Let me go to Xolace.")
 export function SectionHeading({
   children,
   className,
   id,
   as: Tag = "h2",
-}: TextProps & { as?: "h2" | "h3" }) {
+}: TextProps & { as?: "h2" | "h3" | "p" }) {
   return (
-    <Tag
-      id={id}
-      className={cn(
-        // 36px phones, 48px tablet, 56px desktop: always one step under the home hero (40 / 56 / 72px)
-        "text-[2.25rem] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.05] lg:text-[3.5rem] lg:tracking-[-0.025em]",
-        className
-      )}
-    >
+    <Tag id={id} className={cn(textStyles.sectionHeading, className)}>
       {children}
     </Tag>
   )
@@ -141,6 +138,8 @@ const sectionWidths = {
   default: "section-container",
   wide: "section-container-wide",
   narrow: "section-container-narrow",
+  // The home page from #felt to #faq: 67rem of content, the width of the #flow pipeline row
+  landing: "section-container-landing",
 } as const
 
 type SectionProps = {

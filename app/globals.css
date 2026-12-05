@@ -241,9 +241,59 @@
     animation: breathe-ring 3.2s ease-in-out infinite;
 }
 
+/* Manifesto: stars and lights that twinkle, a fire that glows, voices that drift. Visible elements, unlike
+   gentle-pulse (glow orbs only: faint, and hidden on phones), so they stay on every screen size. */
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Animates `scale` on its own, so Tailwind's `translate` utilities (a separate property in v4) still centre it */
+@keyframes ember {
+    0%,
+    100% {
+        opacity: 0.85;
+        scale: 1;
+    }
+    50% {
+        opacity: 1;
+        scale: 1.06;
+    }
+}
+
+@keyframes drift {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.animate-twinkle {
+    animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-ember {
+    animation: ember 3.2s ease-in-out infinite;
+}
+
+.animate-drift {
+    animation: drift 7s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .animate-nudge-down,
-    .animate-breathe {
+    .animate-breathe,
+    .animate-twinkle,
+    .animate-ember,
+    .animate-drift {
         animation: none;
     }
 }
@@ -334,6 +384,7 @@
     --content-w:        64rem;   /* 1024px — standard content width            */
     --content-w-wide:   80rem;   /* 1280px — wide two-column layouts           */
     --content-w-narrow: 48rem;   /* 768px  — focused single-column (download)  */
+    --content-w-landing: 67rem;  /* 1072px — home sections from #felt to #faq: the width of the #flow pipeline row */
 }
 
 /* Desktop: more vertical breathing room (96px) */
@@ -388,21 +439,11 @@
             linear-gradient(180deg, oklch(from var(--foreground) l c h / 0.05), transparent 60%);
     }
 
-    /* The groove the nav links sit in: recessed, so the raised pill inside it reads clearly */
+    /* The track the nav links, the theme switch and the menu button sit in: the phone menu's solid background with a
+       hairline, so it reads clearly over any page or hero image. The raised pill inside it is a step apart (`bg-secondary`). */
     .liquid-glass-track {
-        background: oklch(from var(--xo-surface-lowest) l c h / 0.75);
-        border: 1px solid oklch(from var(--foreground) l c h / 0.12);
-        box-shadow:
-            inset 0 1px 3px 0 oklch(from var(--foreground) l c h / 0.08),
-            0 1px 0 0 oklch(from var(--primary-foreground) l c h / 0.7);
-    }
-
-    .dark .liquid-glass-track {
-        background: oklch(from var(--xo-surface-lowest) l c h / 0.7);
-        border-color: oklch(from var(--foreground) l c h / 0.14);
-        box-shadow:
-            inset 0 1px 3px 0 oklch(from var(--xo-surface-lowest) l c h / 0.9),
-            0 1px 0 0 oklch(from var(--foreground) l c h / 0.06);
+        background: var(--background);
+        border: 1px solid var(--border);
     }
 }
 
@@ -463,6 +504,16 @@
         padding-right: var(--section-px);
     }
 
+    .section-container-landing {
+        width: 100%;
+        /* The content (not the box) is 67rem, so it lines up with the pipeline row exactly */
+        max-width:    calc(var(--content-w-landing) + 2 * var(--section-px));
+        margin-left:  auto;
+        margin-right: auto;
+        padding-left:  var(--section-px);
+        padding-right: var(--section-px);
+    }
+
     /* Bottom-only padding for page hero sections — main's pt-32 handles the top. */
     .hero-pb {
         padding-bottom: var(--section-py);
@@ -495,7 +546,7 @@
     }
 }
 
-/* View Transition API: the default cross-fade is off; ThemeSwitch runs its own fade on ::view-transition-new(root) */
+/* View Transition API: the default cross-fade is off; theme changes run their own circular reveal (lib/theme-transition.ts) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;

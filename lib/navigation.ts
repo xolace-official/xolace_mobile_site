@@ -12,7 +12,6 @@ import {
   HeartHandshake,
   Info,
   Library,
-  LifeBuoy,
   MessageCircleQuestion,
   Newspaper,
   ScanFace,
@@ -20,7 +19,6 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
-  UsersRound,
   Wind,
   Megaphone,
   type LucideIcon,
@@ -61,7 +59,7 @@ export const PRIMARY_NAV: NavEntry[] = [
       { href: "/xolacers", label: "Xolacers", icon: Users, soon: true },
       { href: "/lantern", label: "Lantern", icon: BookOpen, soon: true },
       { href: "/vent", label: "Vent", icon: Wind, soon: true },
-      { href: "/pricing", label: "Xolace Plus", icon: Gem },
+      { href: "/pricing", label: "Pricing", icon: Gem },
     ],
   },
   {
@@ -91,7 +89,7 @@ export const PRIMARY_NAV: NavEntry[] = [
       { href: "/about", label: "Our story", icon: BookHeart },
       { href: "/manifesto", label: "Our approach", icon: ScrollText },
       { href: "/safety", label: "Safety & privacy", icon: ShieldCheck },
-      { href: "/team", label: "Team", icon: UsersRound, soon: true },
+      { href: "/press", label: "Press", icon: Megaphone },
     ],
   },
   {
@@ -107,14 +105,12 @@ export const PRIMARY_NAV: NavEntry[] = [
         soon: true,
       },
       { href: "/faq", label: "FAQ", icon: MessageCircleQuestion },
-      { href: "/support", label: "Help & support", icon: LifeBuoy },
       {
         href: WHITEPAPER_URL,
         label: "Whitepaper",
         icon: FileText,
         external: true,
       },
-      { href: "/press", label: "Press", icon: Megaphone },
     ],
   },
 ]
@@ -136,3 +132,51 @@ export const GET_APP_LINK: NavLink = {
   label: "Get the app",
   icon: Download,
 }
+
+// Every link in the bar and its dropdowns, flattened
+const NAV_LINKS: NavLink[] = PRIMARY_NAV.flatMap((e) =>
+  isNavGroup(e) ? e.children : [e]
+)
+
+// A footer link is the nav's own entry, so a page has one name everywhere; a missing href fails at build time
+function fromNav(href: string): NavLink {
+  const link = NAV_LINKS.find((l) => l.href === href)
+  if (!link || link.soon) throw new Error(`No live nav link for ${href}`)
+  return link
+}
+
+export type FooterLink = NavLink & { getApp?: true }
+
+// The footer's three columns (chosen 2026-12-05). Pages come from PRIMARY_NAV; only legal pages and emails are footer-only
+export const FOOTER_NAV: { label: string; links: FooterLink[] }[] = [
+  {
+    label: "Xolace",
+    links: [
+      { ...GET_APP_LINK, getApp: true },
+      fromNav("/pricing"),
+      fromNav("/about"),
+      fromNav("/manifesto"),
+      fromNav("/safety"),
+    ],
+  },
+  {
+    label: "Help",
+    links: [
+      fromNav("/faq"),
+      fromNav(WHITEPAPER_URL),
+      fromNav("/press"),
+      fromNav("https://ambassador.xolaceinc.com"),
+      fromNav("/support-us"),
+    ],
+  },
+  {
+    label: "Legal & contact",
+    links: [
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
+      { href: "mailto:hello@xolaceinc.com", label: "hello@xolaceinc.com" },
+      { href: "mailto:press@xolaceinc.com", label: "press@xolaceinc.com" },
+      { href: "mailto:support@xolaceinc.com", label: "support@xolaceinc.com" },
+    ],
+  },
+]

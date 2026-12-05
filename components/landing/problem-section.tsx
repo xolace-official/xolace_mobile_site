@@ -109,7 +109,7 @@ export function ProblemSection() {
   return (
     <Section
       id="felt"
-      width="default"
+      width="landing"
       className="overflow-hidden bg-xo-surface-lowest"
       title={
         <>

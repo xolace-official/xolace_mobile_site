@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 import { NOTIFICATION_SCREEN } from "./beats"
 
 const DIR = "/app-images/caught-early"
-// The screen inside the frame: 90% of the frame's 248px on phones and 288px on desktop
-const SIZES = "(min-width: 1024px) 260px, 224px"
+// The screen inside the frame: 90% of the frame's 208px on phones and 272px on desktop
+const SIZES = "(min-width: 1024px) 245px, 188px"
 
 // A real app screen in both themes. The page's theme shows one; the other is display:none, so the browser never
 // fetches it (lazy images outside the layout aren't loaded).
@@ -57,7 +57,8 @@ export function ScreenFrame({
   children?: ReactNode
 }) {
   return (
-    <div className="w-62 shrink-0 lg:w-72">
+    // The same size as the phone in "A few minutes, most days." (how-it-works: max-w-52, a 17rem column from lg)
+    <div className="w-52 shrink-0 lg:w-68">
       <Iphone className="[&>svg]:pointer-events-none">
         <ThemedImage
           name={name}

@@ -1,11 +1,11 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
-import { flushSync } from "react-dom"
 import { motion } from "motion/react"
 import { Moon, Sun, type LucideIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
+import { centreOf, revealTheme } from "@/lib/theme-transition"
 
 const OPTIONS: { value: "light" | "dark"; label: string; icon: LucideIcon }[] =
   [
@@ -28,24 +28,10 @@ export function ThemeSwitch({ className }: { className?: string }) {
   )
   const current = mounted ? resolvedTheme : undefined
 
-  const choose = (value: string) => {
+  // The new theme spreads out as a circle from the option that was tapped
+  const choose = (value: string, button: HTMLElement) => {
     if (value === current) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (!document.startViewTransition || reduce) return setTheme(value)
-    // globals.css turns off the default view-transition animation, so the new theme fades in here
-    const transition = document.startViewTransition(() =>
-      flushSync(() => setTheme(value))
-    )
-    transition.ready.then(() =>
-      document.documentElement.animate(
-        { opacity: [0, 1] },
-        {
-          duration: 300,
-          easing: "ease-out",
-          pseudoElement: "::view-transition-new(root)",
-        }
-      )
-    )
+    revealTheme(setTheme, value, centreOf(button))
   }
 
   return (
@@ -66,7 +52,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
             type="button"
             aria-label={`${label} theme`}
             aria-pressed={active}
-            onClick={() => choose(value)}
+            onClick={(e) => choose(value, e.currentTarget)}
             className={cn(
               "relative isolate grid size-8 place-items-center rounded-full transition-colors outline-none [-webkit-tap-highlight-color:transparent] after:absolute after:-inset-1.5 focus-visible:ring-2 focus-visible:ring-ring/50 md:size-9",
               active
@@ -80,7 +66,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
                 aria-hidden
                 initial={false}
                 transition={{ type: "spring", bounce: 0.2, duration: 0.45 }}
-                className="absolute inset-0 -z-10 rounded-full bg-background shadow-sm ring-1 shadow-foreground/10 ring-border"
+                className="absolute inset-0 -z-10 rounded-full bg-secondary shadow-sm ring-1 shadow-foreground/10 ring-border"
               />
             )}
             <Icon aria-hidden className="size-4" />

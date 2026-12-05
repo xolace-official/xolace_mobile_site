@@ -12,7 +12,6 @@ import {
 import { cn } from "@/lib/utils"
 import { SoonTag } from "@/components/shared/soon-tag"
 import { CrisisLineList } from "@/components/shared/crisis-lines"
-import { DANGER_LINE } from "@/lib/crisis-resources"
 import { useStoreUrl } from "@/hooks/use-store-url"
 import {
   Accordion,
@@ -229,7 +228,6 @@ export function MobileMenu({
             className="mt-2 flex flex-col gap-1 text-ui text-muted-foreground"
             linkClassName="font-medium text-foreground underline underline-offset-2"
           />
-          <p className="mt-3 text-xs text-muted-foreground">{DANGER_LINE}</p>
         </motion.section>
       </nav>
     </motion.div>

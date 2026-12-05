@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { Share2 } from "lucide-react"
 import { toast } from "sonner"
+import { cn } from "@/lib/utils"
+import { ledgerButton } from "@/components/shared/ledger"
 
 export function ShareXolaceButton() {
   const [isSharing, setIsSharing] = useState(false)
@@ -36,10 +38,13 @@ export function ShareXolaceButton() {
       type="button"
       onClick={share}
       disabled={isSharing}
-      className="mt-7 flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-50"
-      aria-label="Share Xolace"
+      className={cn(
+        ledgerButton.secondary,
+        "px-5 py-2.5 font-medium disabled:opacity-50"
+      )}
     >
-      <ArrowUpRight className="size-4" />
+      <Share2 aria-hidden className="size-4" />
+      Share Xolace
     </button>
   )
 }

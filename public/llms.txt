@@ -69,7 +69,8 @@ person's audio.
 
 *Safety* — Every message is screened before the AI responds, by
 safety rules and an outside moderation service. When a message reads
-as a crisis, the session stops and crisis lines are shown instead.
+as a crisis, the reflection still comes back, followed by a card
+that puts crisis lines first.
 When safety should lead, Kindling makes no suggestions. Xolace has no
 clinical reviewer yet; the founders review every support tool and
 how the AI behaves. Details: https://www.xolaceinc.com/safety
@@ -187,7 +188,6 @@ mental health Ghana, mental health Africa.
 - [Pricing](https://www.xolaceinc.com/pricing): What is free and what Xolace Plus adds.
 - [Safety](https://www.xolaceinc.com/safety): How every message is checked, what happens at crisis, who Xolacers are, the age policy, and what isn't built yet.
 - [FAQ](https://www.xolaceinc.com/faq): Common questions about privacy, safety, and how Xolace works.
-- [Support](https://www.xolaceinc.com/support): Contact and help.
 - [Press](https://www.xolaceinc.com/press): Press kit and boilerplate.
 - [Privacy Policy](https://www.xolaceinc.com/privacy): How Xolace handles user data.
 - [Terms of Service](https://www.xolaceinc.com/terms): The terms for using Xolace.

@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, ArrowUpRight, Loader2 } from "lucide-react"
+import { ArrowRight, Loader2, Mail } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { ledgerButton, textStyles } from "@/components/shared/ledger"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -79,26 +81,29 @@ export function SupportContactDialog({
         {compact ? (
           <button
             type="button"
-            className="mt-7 flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-            aria-label="Contact Xolace about supporting the company"
+            className={cn(ledgerButton.secondary, "px-5 py-2.5 font-medium")}
           >
-            <ArrowUpRight className="size-4" />
+            <Mail aria-hidden className="size-4" />
+            Write to us
           </button>
         ) : (
           <button
             type="button"
-            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-background px-5 py-3 text-sm font-semibold text-foreground transition-transform hover:-translate-y-0.5"
+            className={cn(
+              ledgerButton.primary,
+              "border border-transparent font-medium"
+            )}
           >
-            Write to us <ArrowRight className="size-4" />
+            Write to us <ArrowRight aria-hidden className="size-4" />
           </button>
         )}
       </DialogTrigger>
       <DialogContent className="max-w-lg rounded-2xl border-border/60 bg-background p-6 sm:max-w-lg md:p-8">
         <DialogHeader className="pr-8">
-          <DialogTitle className="font-serif text-3xl">
+          <DialogTitle className={textStyles.cardHeading}>
             Tell us how you want to help.
           </DialogTitle>
-          <DialogDescription className="pt-2 text-sm leading-relaxed">
+          <DialogDescription className={cn(textStyles.body, "pt-2")}>
             Fill this in and your email app will open with your message ready to
             send to our team.
           </DialogDescription>

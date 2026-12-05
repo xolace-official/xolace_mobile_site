@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, BookOpen } from "lucide-react"
 import { m as motion } from "motion/react"
 import { SUPPORT_WAYS } from "@/lib/support-ways"
 import { ShareXolaceButton } from "@/components/support-us/share-xolace-button"
@@ -9,11 +9,15 @@ import { SupportContactDialog } from "@/components/support-us/support-contact-di
 import { SCENES, SceneImage } from "@/components/shared/scene-image"
 import { cn } from "@/lib/utils"
 import {
+  Body,
+  CardHeading,
   DisplayHeading,
-  Eyebrow,
   Lead,
+  Section,
   ledgerButton,
 } from "@/components/shared/ledger"
+import { Reveal } from "@/components/shared/reveal"
+import { MascotPanel } from "@/components/shared/mascot-panel"
 
 const WAYS_ID = "ways-to-help"
 
@@ -45,13 +49,10 @@ export function SupportUsPage() {
           <div className="absolute inset-0 hidden bg-linear-to-r from-background from-5% via-background/80 via-35% to-transparent to-65% lg:block" />
         </div>
 
-        <div className="section-container relative z-10 lg:mt-20">
+        <div className="section-container-landing relative z-10 lg:mt-20">
           <div className="max-w-xl">
-            <Eyebrow>For the ones who see it</Eyebrow>
             {/* The title and its line are the page's largest text, so they render at once; only the button fades in */}
-            <DisplayHeading className="mt-6">
-              Keep the fire going.
-            </DisplayHeading>
+            <DisplayHeading>Keep the fire going.</DisplayHeading>
             <Lead className="mt-8 max-w-md">
               You do not have to subscribe to Xolace Plus to believe in what we
               are building. Some people help by being here, sharing the idea, or
@@ -82,139 +83,70 @@ export function SupportUsPage() {
         </div>
       </section>
 
-      <section className="border-y border-border/20 bg-background">
-        <div className="section-container grid divide-y divide-border/20 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {[
-            ["01", "Free to begin", "The Mirror is free, and always will be."],
-            [
-              "02",
-              "Built with care",
-              "A calmer place for the moments in between.",
-            ],
-            [
-              "03",
-              "Still growing",
-              "Every thoughtful supporter helps us go further.",
-            ],
-          ].map(([number, title, text]) => (
-            <div
-              key={number}
-              className="flex gap-5 py-7 first:pt-0 last:pb-0 md:flex-col md:px-8 md:py-8 md:first:pt-8 md:first:pl-0 md:last:pr-0 md:last:pb-8"
-            >
-              <span className="font-mono text-[10px] tracking-[0.2em] text-primary/60">
-                {number}
-              </span>
-              <div>
-                <p className="text-sm font-medium text-foreground">{title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {text}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section
+      <Section
         id={WAYS_ID}
-        className="section-spacing relative scroll-mt-20 bg-xo-surface-lowest"
+        width="landing"
+        className="scroll-mt-20 bg-xo-surface-lowest"
+        title="Every kind of support gives it another day."
+        description="There is no single right way to stand behind an idea. Choose what feels natural to you."
       >
-        <div className="section-container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
-          >
-            <div>
-              <p className="section-label">Ways to help</p>
-              <h2 className="mt-5 max-w-2xl font-serif text-4xl leading-tight md:text-6xl">
-                Every kind of support gives it another day.
-              </h2>
-            </div>
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              There is no single right way to stand behind an idea. Choose what
-              feels natural to you.
-            </p>
-          </motion.div>
-
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {SUPPORT_WAYS.map(
-              ({ number, icon: Icon, title, text, action }, index) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{
-                    duration: 0.6,
-                    delay: index * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-2xl border border-border/50 bg-background p-6 transition-colors duration-500 hover:border-primary/30 md:p-7"
+        <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {SUPPORT_WAYS.map(
+            ({ number, icon: Icon, title, text, action }, index) => (
+              <li key={title}>
+                <Reveal
+                  delay={index * 0.08}
+                  className="flex h-full flex-col gap-4 rounded-2xl border border-border/60 bg-background p-6 md:p-8"
                 >
-                  <div className="relative z-10 flex items-start justify-between gap-5">
-                    <div className="flex size-11 items-center justify-center rounded-full border border-primary/20 bg-primary/[0.06] text-primary">
-                      <Icon className="size-5" strokeWidth={1.5} />
-                    </div>
-                    <span className="font-mono text-xs tracking-[0.2em] text-muted-foreground/30">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Icon aria-hidden className="size-5" strokeWidth={1.5} />
+                    </span>
+                    <span aria-hidden className="text-xs text-muted-foreground">
                       {number}
                     </span>
                   </div>
-                  <div className="relative z-10 mt-12">
-                    <h3 className="font-serif text-2xl md:text-3xl">{title}</h3>
-                    <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">
-                      {text}
-                    </p>
+                  <CardHeading className="mt-4">{title}</CardHeading>
+                  <Body className="flex-1">{text}</Body>
+                  {/* A labelled button at rest, not an arrow that only explains itself on hover */}
+                  <div className="pt-2">
                     {action === "manifesto" && (
                       <Link
                         href="/manifesto"
-                        className="mt-7 flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                        aria-label="Read the Xolace manifesto"
+                        className={cn(
+                          ledgerButton.secondary,
+                          "px-5 py-2.5 font-medium"
+                        )}
                       >
-                        <ArrowUpRight className="size-4" />
+                        <BookOpen aria-hidden className="size-4" />
+                        Read our approach
                       </Link>
                     )}
                     {action === "share" && <ShareXolaceButton />}
                     {action === "email" && <SupportContactDialog compact />}
                   </div>
-                  <div
-                    aria-hidden
-                    className="absolute -right-16 -bottom-20 size-56 rounded-full bg-primary/[0.04] blur-3xl transition-colors duration-500 group-hover:bg-primary/[0.09]"
-                  />
-                </motion.div>
-              )
-            )}
-          </div>
-        </div>
-      </section>
+                </Reveal>
+              </li>
+            )
+          )}
+        </ul>
+      </Section>
 
-      <section className="section-spacing">
-        <div className="section-container">
-          <div className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-12 text-background md:px-12 md:py-16">
-            <div
-              aria-hidden
-              className="absolute -top-32 -right-20 size-96 rounded-full bg-primary/20 blur-[100px]"
-            />
-            <div className="relative z-10 flex flex-col justify-between gap-10 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-background/45 uppercase">
-                  Come closer
-                </p>
-                <h2 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">
-                  Want to help us build what comes next?
-                </h2>
-                <p className="mt-5 max-w-lg leading-relaxed text-background/60">
-                  We are still early. The people who care enough to reach out
-                  will help shape what Xolace becomes.
-                </p>
-              </div>
-              <SupportContactDialog />
-            </div>
-          </div>
-        </div>
-      </section>
+      <Section width="landing" labelledBy="support-close-title">
+        <MascotPanel
+          titleId="support-close-title"
+          title="Want to help us build what comes next?"
+          description="We are still early. The people who care enough to reach out will help shape what Xolace becomes."
+        >
+          <SupportContactDialog />
+          <a
+            href="mailto:hello@xolaceinc.com"
+            className={cn(ledgerButton.secondary, "font-medium")}
+          >
+            hello@xolaceinc.com
+          </a>
+        </MascotPanel>
+      </Section>
     </main>
   )
 }

@@ -22,7 +22,7 @@ export function LandingFaq() {
   return (
     <Section
       id="faq"
-      width="default"
+      width="landing"
       className="overflow-hidden"
       title="Questions, answered."
       description="The ones people ask before they download."

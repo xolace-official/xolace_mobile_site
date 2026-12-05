@@ -1,4 +1,12 @@
-import { DANGER_LINE, getCrisisTier } from "@/lib/crisis-resources"
+import {
+  Gem,
+  Layers,
+  Lock,
+  Rocket,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react"
+import { getCrisisTier } from "@/lib/crisis-resources"
 import { billingSummary, plusPrices, type PlusPrice } from "@/lib/pricing"
 
 // Wording settled in #31 and checked against docs/xolace.md §7, §9, §11 and xolace-technical.md §8.
@@ -21,6 +29,8 @@ export type FaqItem = {
 export type FaqCategory = {
   id: string
   label: string
+  // Shown beside the topic on /faq
+  icon: LucideIcon
   items: FaqItem[]
 }
 
@@ -34,6 +44,7 @@ export function buildFaqCategories(
     {
       id: "getting-started",
       label: "Getting started",
+      icon: Rocket,
       items: [
         {
           id: "what",
@@ -90,6 +101,7 @@ export function buildFaqCategories(
     {
       id: "how-it-works",
       label: "How it works",
+      icon: Layers,
       items: [
         {
           id: "mirror",
@@ -133,6 +145,7 @@ export function buildFaqCategories(
     {
       id: "free-and-plus",
       label: "Free and Plus",
+      icon: Gem,
       items: [
         {
           id: "free",
@@ -171,6 +184,7 @@ export function buildFaqCategories(
     {
       id: "privacy",
       label: "Privacy and your data",
+      icon: Lock,
       items: [
         {
           id: "share",
@@ -198,7 +212,7 @@ export function buildFaqCategories(
           question: "Can I delete my data?",
           answer: [
             "Yes: in the app, go to Settings, then Privacy & Data, to delete all your data or your whole account. Some records are handled separately, such as those at our sign-in, subscription and analytics services and reflections you shared anonymously, so ",
-            { text: "contact us", href: "/support" },
+            { text: "contact us", href: "mailto:support@xolaceinc.com" },
             " about those.",
           ],
         },
@@ -207,12 +221,13 @@ export function buildFaqCategories(
     {
       id: "safety",
       label: "Safety",
+      icon: ShieldCheck,
       items: [
         {
           id: "crisis",
           question: "What if I'm in crisis?",
           answer: [
-            `${DANGER_LINE} Xolace isn't a crisis service, but you can talk to someone now: `,
+            `Xolace isn't a crisis service, but you can talk to someone now: `,
             { crisisLines: true },
             ".",
           ],
