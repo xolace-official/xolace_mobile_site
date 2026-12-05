@@ -165,7 +165,6 @@ export const FOOTER_NAV: { label: string; links: FooterLink[] }[] = [
     label: "Help",
     links: [
       fromNav("/faq"),
-      fromNav("/support"),
       fromNav(WHITEPAPER_URL),
       fromNav("/press"),
       fromNav("https://ambassador.xolaceinc.com"),
