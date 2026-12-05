@@ -1,4 +1,4 @@
-import { DANGER_LINE, getCrisisTier } from "@/lib/crisis-resources"
+import { getCrisisTier } from "@/lib/crisis-resources"
 import { billingSummary, plusPrices, type PlusPrice } from "@/lib/pricing"
 
 // Wording settled in #31 and checked against docs/xolace.md §7, §9, §11 and xolace-technical.md §8.
@@ -212,7 +212,7 @@ export function buildFaqCategories(
           id: "crisis",
           question: "What if I'm in crisis?",
           answer: [
-            `${DANGER_LINE} Xolace isn't a crisis service, but you can talk to someone now: `,
+            `Xolace isn't a crisis service, but you can talk to someone now: `,
             { crisisLines: true },
             ".",
           ],
