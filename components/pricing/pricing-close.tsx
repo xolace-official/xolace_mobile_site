@@ -7,7 +7,6 @@ import { FadeIn } from "@/components/shared/fade-in"
 import { GetHelpPhone } from "@/components/shared/get-help-phone"
 import { CardHeading, Hairline } from "@/components/shared/ledger"
 import { useRegion } from "@/hooks/use-region"
-import { DANGER_LINE } from "@/lib/crisis-resources"
 import { getPlusPrice } from "@/lib/pricing"
 
 export function PricingClose() {
@@ -32,7 +31,7 @@ export function PricingClose() {
                 className="mt-0.5 size-4 shrink-0 text-accent"
               />
               <span>
-                {DANGER_LINE} To talk to someone now: <CrisisLineInline />.
+                To talk to someone now: <CrisisLineInline />.
               </span>
             </p>
           </div>
