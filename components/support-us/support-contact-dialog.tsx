@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, ArrowUpRight, Loader2 } from "lucide-react"
+import { ArrowRight, Loader2, Mail } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { ledgerButton } from "@/components/shared/ledger"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -79,10 +81,10 @@ export function SupportContactDialog({
         {compact ? (
           <button
             type="button"
-            className="mt-7 flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-            aria-label="Contact Xolace about supporting the company"
+            className={cn(ledgerButton.secondary, "px-5 py-2.5 font-medium")}
           >
-            <ArrowUpRight className="size-4" />
+            <Mail aria-hidden className="size-4" />
+            Write to us
           </button>
         ) : (
           <button
