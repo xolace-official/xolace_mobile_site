@@ -133,31 +133,42 @@ export function SupportUsPage() {
         </ul>
       </Section>
 
-      <section className="section-spacing">
-        <div className="section-container">
-          <div className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-12 text-background md:px-12 md:py-16">
-            <div
-              aria-hidden
-              className="absolute -top-32 -right-20 size-96 rounded-full bg-primary/20 blur-[100px]"
-            />
-            <div className="relative z-10 flex flex-col justify-between gap-10 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-background/45 uppercase">
-                  Come closer
-                </p>
-                <h2 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">
-                  Want to help us build what comes next?
-                </h2>
-                <p className="mt-5 max-w-lg leading-relaxed text-background/60">
-                  We are still early. The people who care enough to reach out
-                  will help shape what Xolace becomes.
-                </p>
-              </div>
+      <Section width="landing" labelledBy="support-close-title">
+        {/* Option B: the message beside the mascot (above it, centred, on phones) */}
+        <div className="relative grid gap-8 overflow-hidden rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 text-center md:grid-cols-[minmax(0,1fr)_14rem] md:items-center md:gap-14 md:p-12 md:text-left">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-primary/[0.06] blur-[120px]"
+          />
+          <Image
+            src="/logo/favicon.png"
+            alt=""
+            width={455}
+            height={549}
+            sizes="(min-width: 768px) 200px, 96px"
+            className="animate-drift relative mx-auto w-24 md:order-last md:w-48"
+          />
+          <div className="relative">
+            <Reveal>
+              <SectionHeader
+                id="support-close-title"
+                title="Want to help us build what comes next?"
+                description="We are still early. The people who care enough to reach out will help shape what Xolace becomes."
+                className="items-center text-center md:items-start md:text-left"
+              />
+            </Reveal>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 md:max-w-lg">
               <SupportContactDialog />
+              <a
+                href="mailto:hello@xolaceinc.com"
+                className={cn(ledgerButton.secondary, "font-medium")}
+              >
+                hello@xolaceinc.com
+              </a>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </main>
   )
 }
