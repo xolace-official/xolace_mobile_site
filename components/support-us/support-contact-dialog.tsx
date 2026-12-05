@@ -89,9 +89,12 @@ export function SupportContactDialog({
         ) : (
           <button
             type="button"
-            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-background px-5 py-3 text-sm font-semibold text-foreground transition-transform hover:-translate-y-0.5"
+            className={cn(
+              ledgerButton.primary,
+              "border border-transparent font-medium"
+            )}
           >
-            Write to us <ArrowRight className="size-4" />
+            Write to us <ArrowRight aria-hidden className="size-4" />
           </button>
         )}
       </DialogTrigger>
