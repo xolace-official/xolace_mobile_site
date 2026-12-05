@@ -1,7 +1,9 @@
 "use client"
 
+import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, BookOpen } from "lucide-react"
 import { m as motion } from "motion/react"
 import { SUPPORT_WAYS } from "@/lib/support-ways"
 import { ShareXolaceButton } from "@/components/support-us/share-xolace-button"
@@ -9,11 +11,15 @@ import { SupportContactDialog } from "@/components/support-us/support-contact-di
 import { SCENES, SceneImage } from "@/components/shared/scene-image"
 import { cn } from "@/lib/utils"
 import {
+  Body,
+  CardHeading,
   DisplayHeading,
-  Eyebrow,
   Lead,
+  Section,
+  SectionHeader,
   ledgerButton,
 } from "@/components/shared/ledger"
+import { Reveal } from "@/components/shared/reveal"
 
 const WAYS_ID = "ways-to-help"
 
@@ -45,13 +51,10 @@ export function SupportUsPage() {
           <div className="absolute inset-0 hidden bg-linear-to-r from-background from-5% via-background/80 via-35% to-transparent to-65% lg:block" />
         </div>
 
-        <div className="section-container relative z-10 lg:mt-20">
+        <div className="section-container-landing relative z-10 lg:mt-20">
           <div className="max-w-xl">
-            <Eyebrow>For the ones who see it</Eyebrow>
             {/* The title and its line are the page's largest text, so they render at once; only the button fades in */}
-            <DisplayHeading className="mt-6">
-              Keep the fire going.
-            </DisplayHeading>
+            <DisplayHeading>Keep the fire going.</DisplayHeading>
             <Lead className="mt-8 max-w-md">
               You do not have to subscribe to Xolace Plus to believe in what we
               are building. Some people help by being here, sharing the idea, or
