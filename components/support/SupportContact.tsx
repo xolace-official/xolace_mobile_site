@@ -5,7 +5,6 @@ import { m as motion } from "motion/react"
 import { Mail, FileText, Shield, ArrowRight } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { CrisisLineList } from "@/components/shared/crisis-lines"
-import { DANGER_LINE } from "@/lib/crisis-resources"
 
 type QuickLink = {
   Icon: LucideIcon
@@ -159,8 +158,7 @@ export function SupportContact() {
             If you are in crisis
           </p>
           <p className="font-serif text-sm leading-relaxed text-foreground/80">
-            Xolace is not a crisis service. {DANGER_LINE} To talk to someone
-            now:
+            Xolace is not a crisis service. To talk to someone now:
           </p>
           <CrisisLineList
             className="mt-3 space-y-1.5 font-serif text-sm leading-relaxed text-foreground/80"
