@@ -5,7 +5,7 @@ import { faqJsonLd } from "@/lib/faq-data"
 
 export function FaqPage() {
   return (
-    <main className="pt-32">
+    <main className="pt-16 md:pt-20">
       <script
         type="application/ld+json"
         // Escape "<" so answer text can never close the script tag.
