@@ -5,7 +5,7 @@ import { PressContact } from "@/components/press/press-contact"
 
 export function PressPage() {
   return (
-    <main className="pt-32">
+    <main className="pt-16 md:pt-20">
       <PressHero />
       <PressBoilerplate />
       <PressAssets />
