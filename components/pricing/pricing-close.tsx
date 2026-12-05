@@ -4,6 +4,7 @@ import { LifeBuoy } from "lucide-react"
 import { CrisisLineInline } from "@/components/shared/crisis-lines"
 import { DownloadButtons } from "@/components/shared/download-buttons"
 import { FadeIn } from "@/components/shared/fade-in"
+import { GetHelpPhone } from "@/components/shared/get-help-phone"
 import { CardHeading, Hairline } from "@/components/shared/ledger"
 import { useRegion } from "@/hooks/use-region"
 import { DANGER_LINE } from "@/lib/crisis-resources"
@@ -18,6 +19,7 @@ export function PricingClose() {
         <Hairline className="mb-10 md:mb-14" />
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">
           <div className="flex flex-col gap-4">
+            <GetHelpPhone className="mx-0 mb-4 w-40 lg:w-48" />
             <CardHeading>Crisis support is never behind Plus.</CardHeading>
             <p className="text-muted-foreground">
               When a session needs it, Xolace shows crisis resources, on Free
