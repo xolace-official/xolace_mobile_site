@@ -12,7 +12,6 @@ import {
   HeartHandshake,
   Info,
   Library,
-  LifeBuoy,
   MessageCircleQuestion,
   Newspaper,
   ScanFace,
@@ -106,7 +105,6 @@ export const PRIMARY_NAV: NavEntry[] = [
         soon: true,
       },
       { href: "/faq", label: "FAQ", icon: MessageCircleQuestion },
-      { href: "/support", label: "Help & support", icon: LifeBuoy },
       {
         href: WHITEPAPER_URL,
         label: "Whitepaper",
