@@ -348,6 +348,16 @@ AboutPage.tsx — every section is `Section width="landing"`, no eyebrows (redes
 
 The layout was kept as it was (user, 2026-12-05; the promises strip under the hero was then removed at their request) and moved onto the shared system: the shelter-scene hero (no eyebrow, `section-container-landing`), the ways to help as `Section width="landing"` with cards on `CardHeading`/`Body`, each with a labelled `ledgerButton.secondary` (Read our approach, Share Xolace, Write to us) in place of the old 36px arrow circles, and the closing card as option B from the artifact: a faint rose panel (`border-primary/20 bg-primary/[0.04]`) with the header and two equal buttons ("Write to us" opens the form, hello@ as a mailto) beside the mascot (`/logo/favicon.png`, `animate-drift`), the mascot above and everything centred on phones. Not the old inverted `bg-foreground` card. The contact form's title and text use `textStyles`. The closing panel is `MascotPanel` (components/shared/mascot-panel.tsx), shared with /faq.
 
+### FAQ (/faq)
+
+```
+FaqPage.tsx — redesigned 2026-12-05 from an artifact (hero C, questions C, closing B; questions A was built first and swapped for C); main.pt-16 md:pt-20, every section Section width="landing"
+  ├── FaqBrowser — client: one Section (HeroGlow backdrop) for the hero and the questions, so the search sits near what it filters (mt-16 md:mt-20 down to the tabs, user, 2026-12-05); holds their shared query. Everything stays in the container: no row bleeds past the side padding
+  │   ├── FaqHero  — centred h1 + Lead + a search box (role="search", 44px clear button) that filters questions and answers by every word typed
+  │   └── FaqList  — topic tabs (role="tablist", arrow keys; each topic has a lucide `icon` in lib/faq-data.ts) over one topic's questions, a sideways-scrolling row on phones. Every topic and answer is in the server HTML (the others `hidden`). A search sets the tabs aside and shows matches from every topic under their names. /faq#<question> or #<topic> opens that topic and question. Questions are native <details name="faq">: one answer open at a time across the page (user, 2026-12-05). Topic names are h2 (sr-only beside the tabs), questions h3, both at textStyles.cardHeading
+  └── FaqContact — MascotPanel: "Still have a question?", Get support (/support) + support@ mailto
+```
+
 ### Press Section Order
 
 ```
