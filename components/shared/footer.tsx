@@ -11,8 +11,8 @@ import { DANGER_LINE } from "@/lib/crisis-resources"
 import { ProductHuntBadge } from "@/components/shared/product-hunt-badge"
 import { SOCIAL_URLS } from "@/lib/socials"
 import { Body, Eyebrow } from "@/components/shared/ledger"
-
-type NavLink = { label: string; href: string; external?: boolean }
+import { GetAppLink } from "@/components/shared/get-app-link"
+import { FOOTER_NAV } from "@/lib/navigation"
 
 const socials = [
   {
@@ -47,38 +47,8 @@ const socials = [
   },
 ]
 
-const links: Record<"explore" | "legal" | "contact", NavLink[]> = {
-  explore: [
-    { label: "About", href: "/about" },
-    { label: "Manifesto", href: "/manifesto" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Support Xolace", href: "/support-us" },
-    {
-      label: "Ambassadors",
-      href: "https://ambassador.xolaceinc.com",
-      external: true,
-    },
-    { label: "Press", href: "/press" },
-  ],
-  legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-    { label: "Safety", href: "/safety" },
-    { label: "Support", href: "/support" },
-  ],
-  contact: [
-    { label: "hello@xolaceinc.com", href: "mailto:hello@xolaceinc.com" },
-    { label: "press@xolaceinc.com", href: "mailto:press@xolaceinc.com" },
-    { label: "support@xolaceinc.com", href: "mailto:support@xolaceinc.com" },
-  ],
-}
-
-const sections = [
-  { key: "explore" as const, label: "Explore" },
-  { key: "legal" as const, label: "Legal" },
-  { key: "contact" as const, label: "Contact" },
-]
+const linkClass =
+  "inline-flex min-h-11 items-center gap-1 rounded-sm text-ui break-words text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0"
 
 // On every page. Shares the navbar's container, so the logo and columns line up with it and with page content;
 // all type comes from the shared roles (Eyebrow labels, text-ui links, Body tagline, 12px fine print).
@@ -124,27 +94,31 @@ export function Footer() {
             aria-label="Footer"
             className="grid grid-cols-2 gap-10 md:grid-cols-3 md:gap-12"
           >
-            {sections.map(({ key, label }) => (
-              <div key={key} className="flex flex-col gap-4">
+            {FOOTER_NAV.map(({ label, links }) => (
+              <div key={label} className="flex flex-col gap-4">
                 <Eyebrow>{label}</Eyebrow>
                 {/* 44px rows on phones (the touch minimum); tighter on desktop where a pointer is precise */}
                 <ul className="flex flex-col md:gap-2.5">
-                  {links[key].map((l) => (
-                    <li key={l.label}>
-                      <Link
-                        href={l.href}
-                        target={l.external ? "_blank" : undefined}
-                        rel={l.external ? "noopener noreferrer" : undefined}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-sm text-ui break-words text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0"
-                      >
-                        {l.label}
-                        {l.external && (
-                          <ArrowUpRight
-                            aria-hidden
-                            className="size-3.5 shrink-0"
-                          />
-                        )}
-                      </Link>
+                  {links.map((l) => (
+                    <li key={l.href}>
+                      {l.getApp ? (
+                        <GetAppLink className={linkClass}>{l.label}</GetAppLink>
+                      ) : (
+                        <Link
+                          href={l.href}
+                          target={l.external ? "_blank" : undefined}
+                          rel={l.external ? "noopener noreferrer" : undefined}
+                          className={linkClass}
+                        >
+                          {l.label}
+                          {l.external && (
+                            <ArrowUpRight
+                              aria-hidden
+                              className="size-3.5 shrink-0"
+                            />
+                          )}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -156,8 +130,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center">
           {/* Full muted colour, not faded: this is crisis information and must stay readable in light mode */}
           <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Xolace is not a crisis service. {DANGER_LINE} To talk to someone
-            now:{" "}
+            Xolace is not a crisis service. {DANGER_LINE} To talk to someone now:{" "}
             <CrisisLineInline linkClassName="transition-colors duration-300 hover:text-foreground" />
             .
           </p>
