@@ -344,6 +344,21 @@ AboutPage.tsx — every section is `Section width="landing"`, no eyebrows (redes
   └── ContactSection — #contact, "Get in touch.": two whole-card `mailto:` links (`ABOUT_CONTACTS` in lib/about.ts) with a pink send circle, then Press kit and whitepaper buttons
 ```
 
+### Safety Section Order
+
+```
+SafetyPage.tsx — every section is `Section width="landing"`, no eyebrows (redesigned 2026-12-05 from an artifact: A, C, A, A, A, A, A). Every claim comes from lib/safety.ts word for word; a claim's `label` and `icon` are only for its drawn version
+  ├── SafetyHero     — the region's crisis line first (SafetyCrisisCard: a card on phones, one strip from md), then centred h1 + Lead + "What's in place" (#check) / "Not built yet" (#gaps)
+  ├── SafetyCheck    — #check: four level cards, each one bar fuller (SafetyLevels; crisis in rose), then the other claims as icon + label + text
+  ├── SafetyCrisis   — #crisis: CrisisFlow (one phone stepping through the real screens in `CRISIS_FLOW`: thinking, the reflection with its “I hear you.” offer, the people who answer; it steps on while in view, a tap on a step stops it there), then `GetHelpGuide` (the app's Get help now page with numbered pins, `GET_HELP_POINTS`, matching a numbered list), then three promises. Screens are in public/crisis (591×1280, the frame's screen ratio); the words typed on them are a real test entry, kept by the user's choice (2026-12-05), and the in-session lines on them (112, “Free, 24/7”) are shown as the app has them, also the user's choice, though lib/crisis-resources.ts still holds those back
+  ├── SafetyXolacers — #xolacers: the four steps before the role (XolacerPath, a line drawing down) beside an example chat and what guards it
+  ├── SafetyAge      — #age: AgeLine (under 13 dashed, 13+ rose, 18+ rose into teal), then the age gap from GAPS, linked to #gaps
+  ├── SafetyNot      — #not: crossed out in pink with the reason (the manifesto's Never pattern), then the no-clinician line in a rose panel
+  └── SafetyGaps     — #gaps: GAPS as open circles in a rose panel
+```
+
+`SafetyBackdrop` (an icon in rings, centred behind the content and faint) is on three sections only: the hero, #xolacers and #not; the user asked for it beneath the content, not on every section or pushed to an edge. The topic ids (#crisis, #age, #xolacers, #not) are linked from lib/faq-data.ts: keep them. A client component can't take a claim with its `icon` from a server one (lucide icons are functions), so client components read lib/safety.ts themselves (`XolacerPath`). `GetHelpPhone` (components/shared) is also on /pricing, in its crisis panel. At crisis the app still reflects, then offers help (founder-confirmed 2026-12-05 from the screens); docs/xolace.md §8 and §9 still say the session is replaced. `safety-ledger.tsx`, `safety-nav.tsx`, `safety-topics.tsx` and `hooks/use-active-section.ts` are unused since the redesign and kept until the user decides to delete them.
+
 Founder photos: `headshot` in lib/team.ts points at 400×400 face-centred crops in `public/founders/headshots/` (the full photos put the face at the top of a square frame). Anything clickable must look clickable at rest, not only on hover: phones have no hover.
 
 `Experience` was cut (it duplicated How it works). The v1 files at the top of `components/manifesto/` are unused, except `invitation.tsx`.
