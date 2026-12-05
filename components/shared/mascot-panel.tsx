@@ -2,19 +2,23 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import { Reveal } from "@/components/shared/reveal"
 import { SectionHeader } from "@/components/shared/ledger"
+import { cn } from "@/lib/utils"
 
 // A page's closing panel: a faint rose card with the header and two equal buttons beside the mascot (above it,
-// centred, on phones). Put it in a `Section labelledBy={titleId}`. Used by /support-us and /faq.
+// centred, on phones). Put it in a `Section labelledBy={titleId}`. Used by /support-us, /faq and /pricing.
+// `actionsClassName` restyles the row the buttons sit in (/pricing puts the store badges there).
 export function MascotPanel({
   titleId,
   title,
   description,
   children,
+  actionsClassName,
 }: {
   titleId: string
   title: string
   description: string
   children: ReactNode
+  actionsClassName?: string
 }) {
   return (
     <div className="relative grid gap-8 overflow-hidden rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 text-center md:grid-cols-[minmax(0,1fr)_14rem] md:items-center md:gap-14 md:p-12 md:text-left">
@@ -39,7 +43,12 @@ export function MascotPanel({
             className="items-center text-center md:items-start md:text-left"
           />
         </Reveal>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 md:max-w-lg">
+        <div
+          className={cn(
+            "mt-10 grid gap-3 sm:grid-cols-2 md:max-w-lg",
+            actionsClassName
+          )}
+        >
           {children}
         </div>
       </div>
