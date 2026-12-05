@@ -358,6 +358,8 @@ FaqPage.tsx — redesigned 2026-12-05 from an artifact (hero C, questions C, clo
   └── FaqContact — MascotPanel: "Still have a question?", Get support (/support) + support@ mailto
 ```
 
+`PlusMinus` takes `on="details"` for a native <details> (`group/faq` on it, `group/faq-q` on its summary).
+
 ### Press Section Order
 
 ```
