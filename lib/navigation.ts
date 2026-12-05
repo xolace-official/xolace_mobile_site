@@ -20,7 +20,6 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
-  UsersRound,
   Wind,
   Megaphone,
   type LucideIcon,
@@ -91,7 +90,6 @@ export const PRIMARY_NAV: NavEntry[] = [
       { href: "/about", label: "Our story", icon: BookHeart },
       { href: "/manifesto", label: "Our approach", icon: ScrollText },
       { href: "/safety", label: "Safety & privacy", icon: ShieldCheck },
-      { href: "/team", label: "Team", icon: UsersRound, soon: true },
     ],
   },
   {
