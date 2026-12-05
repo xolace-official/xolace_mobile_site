@@ -2,6 +2,10 @@
 const nextConfig = {
   compress: true,
   poweredByHeader: false,
+  // /support was folded into /faq and /about (2026-12-05); old links land on the FAQ
+  async redirects() {
+    return [{ source: "/support", destination: "/faq", permanent: true }]
+  },
   // Keeps the whitepaper link on xolaceinc.com while the PDF is still published on GitHub Pages.
   async rewrites() {
     return [
