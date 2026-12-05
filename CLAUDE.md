@@ -347,6 +347,16 @@ AboutPage.tsx — every section is `Section width="landing"`, no eyebrows (redes
 
 The layout was kept as it was (user, 2026-12-05; the promises strip under the hero was then removed at their request) and moved onto the shared system: the shelter-scene hero (no eyebrow, `section-container-landing`), the ways to help as `Section width="landing"` with cards on `CardHeading`/`Body`, each with a labelled `ledgerButton.secondary` (Read our approach, Share Xolace, Write to us) in place of the old 36px arrow circles, and the closing card as option B from the artifact: a faint rose panel (`border-primary/20 bg-primary/[0.04]`) with the header and two equal buttons ("Write to us" opens the form, hello@ as a mailto) beside the mascot (`/logo/favicon.png`, `animate-drift`), the mascot above and everything centred on phones. Not the old inverted `bg-foreground` card. The contact form's title and text use `textStyles`. The closing panel is `MascotPanel` (components/shared/mascot-panel.tsx), shared with /faq.
 
+### Pricing (/pricing)
+
+```
+PricingPage.tsx — redesigned 2026-12-05 from an artifact (hero B, plans B, no questions section, closing A); the nav calls it "Pricing"
+  ├── PricingPlans — client, one Section for the hero and the table (holds the billing choice and the region's price)
+  │   ├── PricingHero — centred h1 + Lead + BillingToggle (the theme switch's look, "Save N%" on Yearly, 44px on phones)
+  │   └── PlanTable   — one grid: the section header beside the Free and Plus price cards from lg (above them on phones), then every row of lib/plans.ts with Free and Plus in line; each cell names its plan on phones. Plus is the only pink (its card's border and tint, its name). Both buttons are GetAppLink ("Get the app", "Try Plus"): Plus is bought in the app
+  └── PricingClose — the crisis promise as an accent panel, then MascotPanel "Start free." with the store badges and the price fine print (`actionsClassName`, `note`)
+```
+
 ### FAQ (/faq)
 
 ```
