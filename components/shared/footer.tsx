@@ -7,7 +7,6 @@ import { WhatsApp } from "@/components/socials/whatsapp-icon"
 import { TikTokLight } from "@/components/socials/tiktok-icon-light"
 import { Reddit } from "@/components/socials/reddit-icon"
 import { CrisisLineInline } from "@/components/shared/crisis-lines"
-import { DANGER_LINE } from "@/lib/crisis-resources"
 import { ProductHuntBadge } from "@/components/shared/product-hunt-badge"
 import { SOCIAL_URLS } from "@/lib/socials"
 import { Body, Eyebrow } from "@/components/shared/ledger"
@@ -130,7 +129,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center">
           {/* Full muted colour, not faded: this is crisis information and must stay readable in light mode */}
           <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Xolace is not a crisis service. {DANGER_LINE} To talk to someone now:{" "}
+            Xolace is not a crisis service. To talk to someone now:{" "}
             <CrisisLineInline linkClassName="transition-colors duration-300 hover:text-foreground" />
             .
           </p>
