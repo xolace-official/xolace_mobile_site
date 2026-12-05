@@ -249,7 +249,6 @@ app/pricing/page.tsx      →  components/pricing/page/PricingPage.tsx
 app/safety/page.tsx       →  components/safety/page/SafetyPage.tsx
 app/privacy/page.tsx      →  components/privacy/page/PrivacyPage.tsx
 app/terms/page.tsx        →  components/terms/page/TermsPage.tsx
-app/support/page.tsx      →  components/support/page/SupportPage.tsx
 app/lantern/[slug]/page.tsx → components/lantern/page/LanternEntryPage.tsx
 ```
 
