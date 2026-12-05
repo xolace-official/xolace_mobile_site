@@ -1,8 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { Mail } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { FaqCategory } from "@/lib/faq-data"
 import { FaqAnswer } from "@/components/faq/faq-answer"
@@ -115,13 +114,13 @@ export function FaqList({ categories, matches, query }: Props) {
             Nothing matches &ldquo;{query.trim()}&rdquo;. Ask us, and a person
             on the team will answer.
           </Body>
-          <Link
-            href="/support"
+          <a
+            href="mailto:support@xolaceinc.com"
             className={cn(ledgerButton.secondary, "font-medium")}
           >
-            Get support
-            <ArrowRight aria-hidden className="size-4" />
-          </Link>
+            <Mail aria-hidden className="size-4" />
+            Email support
+          </a>
         </div>
       )}
 
