@@ -41,7 +41,7 @@ describe("faqCategories", () => {
     }
   })
 
-  test("links only go to pages on this site that own the detail", () => {
+  test("links only go to pages on this site that own the detail, or to the support inbox", () => {
     const hrefs = items.flatMap((item) =>
       item.answer.flatMap((s) =>
         typeof s === "object" && "href" in s ? [s.href] : []
@@ -49,7 +49,9 @@ describe("faqCategories", () => {
     )
     expect(hrefs.length).toBeGreaterThan(0)
     for (const href of hrefs) {
-      expect(href).toMatch(/^\/(pricing|safety|support)(#[a-z-]+)?$/)
+      expect(href).toMatch(
+        /^(\/(pricing|safety)(#[a-z-]+)?|mailto:support@xolaceinc\.com)$/
+      )
     }
   })
 })

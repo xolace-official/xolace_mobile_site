@@ -212,7 +212,7 @@ export function buildFaqCategories(
           question: "Can I delete my data?",
           answer: [
             "Yes: in the app, go to Settings, then Privacy & Data, to delete all your data or your whole account. Some records are handled separately, such as those at our sign-in, subscription and analytics services and reflections you shared anonymously, so ",
-            { text: "contact us", href: "/support" },
+            { text: "contact us", href: "mailto:support@xolaceinc.com" },
             " about those.",
           ],
         },
