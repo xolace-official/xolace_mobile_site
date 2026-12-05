@@ -1,41 +1,56 @@
-"use client"
-
-import { m as motion } from "motion/react"
+import { ArrowDown, ShieldCheck } from "lucide-react"
+import { SafetyBackdrop } from "./safety-backdrop"
+import { cn } from "@/lib/utils"
+import { CHECK_ID, GAPS_ID } from "@/lib/safety"
 import { SafetyCrisisCard } from "@/components/safety/safety-crisis-card"
 import {
   DisplayHeading,
-  Eyebrow,
-  Lead,
   HeroGlow,
+  Lead,
+  Section,
+  ledgerButton,
 } from "@/components/shared/ledger"
 
-// Crisis lines come before the title in the DOM: on phones someone in danger sees them first; from lg they sit beside it.
+// Help comes first: someone in danger sees the crisis line before anything else. The h1 and its line render at once
 export function SafetyHero() {
   return (
-    <section className="section-spacing relative">
-      <HeroGlow />
-      <div className="section-container-wide relative z-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:order-2"
-        >
-          <SafetyCrisisCard />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <Eyebrow>Safety</Eyebrow>
-          <DisplayHeading className="mt-6">Safety at Xolace</DisplayHeading>
-          <Lead className="mt-8 max-w-xl">
-            What is in place today, and what we haven&rsquo;t built yet. We
-            would rather you hear the second list from us.
-          </Lead>
-        </motion.div>
+    <Section
+      width="landing"
+      className="overflow-hidden"
+      backdrop={
+        <div aria-hidden className="absolute inset-0 mask-b-from-40%">
+          <HeroGlow />
+          <SafetyBackdrop icon={ShieldCheck} />
+        </div>
+      }
+    >
+      <SafetyCrisisCard />
+      <div className="mt-12 flex flex-col items-center text-center md:mt-16">
+        <DisplayHeading className="max-w-3xl">Safety at Xolace.</DisplayHeading>
+        <Lead className="mt-8 max-w-2xl">
+          What is in place today, and what we haven&rsquo;t built yet. We would
+          rather you hear the second list from us.
+        </Lead>
+        <div className="mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+          <a
+            href={`#${CHECK_ID}`}
+            className={cn(
+              ledgerButton.primary,
+              "border border-transparent font-medium sm:px-8"
+            )}
+          >
+            What&rsquo;s in place
+            <ArrowDown aria-hidden className="size-4" />
+          </a>
+          <a
+            href={`#${GAPS_ID}`}
+            className={cn(ledgerButton.secondary, "font-medium sm:px-8")}
+          >
+            Not built yet
+            <ArrowDown aria-hidden className="size-4" />
+          </a>
+        </div>
       </div>
-    </section>
+    </Section>
   )
 }
