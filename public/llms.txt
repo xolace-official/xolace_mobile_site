@@ -188,7 +188,6 @@ mental health Ghana, mental health Africa.
 - [Pricing](https://www.xolaceinc.com/pricing): What is free and what Xolace Plus adds.
 - [Safety](https://www.xolaceinc.com/safety): How every message is checked, what happens at crisis, who Xolacers are, the age policy, and what isn't built yet.
 - [FAQ](https://www.xolaceinc.com/faq): Common questions about privacy, safety, and how Xolace works.
-- [Support](https://www.xolaceinc.com/support): Contact and help.
 - [Press](https://www.xolaceinc.com/press): Press kit and boilerplate.
 - [Privacy Policy](https://www.xolaceinc.com/privacy): How Xolace handles user data.
 - [Terms of Service](https://www.xolaceinc.com/terms): The terms for using Xolace.
