@@ -59,7 +59,7 @@ export const PRIMARY_NAV: NavEntry[] = [
       { href: "/xolacers", label: "Xolacers", icon: Users, soon: true },
       { href: "/lantern", label: "Lantern", icon: BookOpen, soon: true },
       { href: "/vent", label: "Vent", icon: Wind, soon: true },
-      { href: "/pricing", label: "Xolace Plus", icon: Gem },
+      { href: "/pricing", label: "Pricing", icon: Gem },
     ],
   },
   {
