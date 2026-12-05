@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { ArrowRight, Loader2, Mail } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ledgerButton } from "@/components/shared/ledger"
+import { ledgerButton, textStyles } from "@/components/shared/ledger"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -100,10 +100,10 @@ export function SupportContactDialog({
       </DialogTrigger>
       <DialogContent className="max-w-lg rounded-2xl border-border/60 bg-background p-6 sm:max-w-lg md:p-8">
         <DialogHeader className="pr-8">
-          <DialogTitle className="font-serif text-3xl">
+          <DialogTitle className={textStyles.cardHeading}>
             Tell us how you want to help.
           </DialogTitle>
-          <DialogDescription className="pt-2 text-sm leading-relaxed">
+          <DialogDescription className={cn(textStyles.body, "pt-2")}>
             Fill this in and your email app will open with your message ready to
             send to our team.
           </DialogDescription>
