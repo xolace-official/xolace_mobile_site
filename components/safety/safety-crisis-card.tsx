@@ -3,7 +3,7 @@
 import { ArrowUpRight, LifeBuoy, Phone } from "lucide-react"
 import { CrisisLink } from "@/components/shared/crisis-lines"
 import { useRegion } from "@/hooks/use-region"
-import { getCrisisTier } from "@/lib/crisis-resources"
+import { DANGER_LINE, getCrisisTier } from "@/lib/crisis-resources"
 import { cn } from "@/lib/utils"
 
 // The region's crisis lines, first thing on the page: a card on phones, one strip from md.
@@ -52,6 +52,7 @@ export function SafetyCrisisCard() {
           })}
         </ul>
       </div>
+      <p className="text-center text-xs text-muted-foreground">{DANGER_LINE}</p>
     </div>
   )
 }
