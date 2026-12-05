@@ -1,3 +1,11 @@
+import {
+  Gem,
+  Layers,
+  Lock,
+  Rocket,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react"
 import { getCrisisTier } from "@/lib/crisis-resources"
 import { billingSummary, plusPrices, type PlusPrice } from "@/lib/pricing"
 
@@ -21,6 +29,8 @@ export type FaqItem = {
 export type FaqCategory = {
   id: string
   label: string
+  // Shown beside the topic on /faq
+  icon: LucideIcon
   items: FaqItem[]
 }
 
@@ -34,6 +44,7 @@ export function buildFaqCategories(
     {
       id: "getting-started",
       label: "Getting started",
+      icon: Rocket,
       items: [
         {
           id: "what",
@@ -90,6 +101,7 @@ export function buildFaqCategories(
     {
       id: "how-it-works",
       label: "How it works",
+      icon: Layers,
       items: [
         {
           id: "mirror",
@@ -133,6 +145,7 @@ export function buildFaqCategories(
     {
       id: "free-and-plus",
       label: "Free and Plus",
+      icon: Gem,
       items: [
         {
           id: "free",
@@ -171,6 +184,7 @@ export function buildFaqCategories(
     {
       id: "privacy",
       label: "Privacy and your data",
+      icon: Lock,
       items: [
         {
           id: "share",
@@ -207,6 +221,7 @@ export function buildFaqCategories(
     {
       id: "safety",
       label: "Safety",
+      icon: ShieldCheck,
       items: [
         {
           id: "crisis",
