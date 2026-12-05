@@ -354,7 +354,7 @@ FaqPage.tsx — redesigned 2026-12-05 from an artifact (hero C, questions C, clo
   ├── FaqBrowser — client: one Section (HeroGlow backdrop) for the hero and the questions, so the search sits near what it filters (mt-16 md:mt-20 down to the tabs, user, 2026-12-05); holds their shared query. Everything stays in the container: no row bleeds past the side padding
   │   ├── FaqHero  — centred h1 + Lead + a search box (role="search", 44px clear button) that filters questions and answers by every word typed
   │   └── FaqList  — topic tabs (role="tablist", arrow keys; each topic has a lucide `icon` in lib/faq-data.ts) over one topic's questions, a sideways-scrolling row on phones. Every topic and answer is in the server HTML (the others `hidden`). A search sets the tabs aside and shows matches from every topic under their names. /faq#<question> or #<topic> opens that topic and question. Questions are native <details name="faq">: one answer open at a time across the page (user, 2026-12-05). Topic names are h2 (sr-only beside the tabs), questions h3, both at textStyles.cardHeading
-  └── FaqContact — MascotPanel: "Still have a question?", Get support (/support) + support@ mailto
+  └── FaqContact — MascotPanel: "Still have a question?", "Email support" (support@ mailto) + "Other ways to reach us" (/about#contact). /support was taken off (2026-12-05, its content repeated /faq and /about) and redirects to /faq
 ```
 
 `PlusMinus` takes `on="details"` for a native <details> (`group/faq` on it, `group/faq-q` on its summary).
