@@ -85,39 +85,6 @@ export function SupportUsPage() {
         </div>
       </section>
 
-      <section className="border-y border-border/20 bg-background">
-        <div className="section-container grid divide-y divide-border/20 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {[
-            ["01", "Free to begin", "The Mirror is free, and always will be."],
-            [
-              "02",
-              "Built with care",
-              "A calmer place for the moments in between.",
-            ],
-            [
-              "03",
-              "Still growing",
-              "Every thoughtful supporter helps us go further.",
-            ],
-          ].map(([number, title, text]) => (
-            <div
-              key={number}
-              className="flex gap-5 py-7 first:pt-0 last:pb-0 md:flex-col md:px-8 md:py-8 md:first:pt-8 md:first:pl-0 md:last:pr-0 md:last:pb-8"
-            >
-              <span className="font-mono text-[10px] tracking-[0.2em] text-primary/60">
-                {number}
-              </span>
-              <div>
-                <p className="text-sm font-medium text-foreground">{title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {text}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section
         id={WAYS_ID}
         className="section-spacing relative scroll-mt-20 bg-xo-surface-lowest"
