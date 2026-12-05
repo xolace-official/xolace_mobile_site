@@ -344,6 +344,10 @@ AboutPage.tsx — every section is `Section width="landing"`, no eyebrows (redes
   └── ContactSection — #contact, "Get in touch.": two whole-card `mailto:` links (`ABOUT_CONTACTS` in lib/about.ts) with a pink send circle, then Press kit and whitepaper buttons
 ```
 
+### Support Xolace (/support-us)
+
+The layout was kept as it was (user, 2026-12-05; the promises strip under the hero was then removed at their request) and moved onto the shared system: the shelter-scene hero (no eyebrow, `section-container-landing`), the ways to help as `Section width="landing"` with cards on `CardHeading`/`Body`, each with a labelled `ledgerButton.secondary` (Read our approach, Share Xolace, Write to us) in place of the old 36px arrow circles. The contact form's title and text use `textStyles`.
+
 ### Press Section Order
 
 ```
