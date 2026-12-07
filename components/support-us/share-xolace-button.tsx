@@ -5,6 +5,7 @@ import { Share2 } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { ledgerButton } from "@/components/shared/ledger"
+import { SITE_URL } from "@/lib/site"
 
 export function ShareXolaceButton() {
   const [isSharing, setIsSharing] = useState(false)
@@ -16,8 +17,9 @@ export function ShareXolaceButton() {
     try {
       const shareData = {
         title: "Xolace",
-        text: "A quiet place for the moments that do not have a name yet.",
-        url: window.location.href,
+        text: "For the moments that don't have a name yet. Free to start.",
+        // The home page, not this one: the person it's sent to should meet the app, not a request to support it
+        url: SITE_URL,
       }
 
       if (navigator.share) {
