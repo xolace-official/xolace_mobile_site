@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/manifesto" },
   title: "Manifesto",
   description:
-    "Why Xolace exists. We built this because we needed it. Because nothing else did what we were looking for.",
+    "Why Xolace exists: most of what we carry never gets a name, so it stacks. Xolace helps you catch it early and reach people when you need them.",
 }
 
 export default function Manifesto() {

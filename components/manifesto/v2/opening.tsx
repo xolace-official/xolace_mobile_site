@@ -32,8 +32,8 @@ export function OpeningV2() {
           Why Xolace exists.
         </DisplayHeading>
         <Lead className="mt-8 max-w-2xl">
-          We built the place we wished existed, for the nights something sits on
-          your chest and there&apos;s no one to call.
+          Most of what weighs on us never gets a name, so it never gets dealt
+          with. We built Xolace to catch it while it&apos;s still small.
         </Lead>
         <div className="mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
           <GetAppLink

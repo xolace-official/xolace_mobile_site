@@ -38,9 +38,9 @@ export function Invitation() {
             className="relative mt-8 md:mt-10"
           />
           <Lead className="relative mt-8 max-w-xl">
-            We built this because we needed it. We keep building it because you
-            might need it too. The fire is lit.{" "}
-            {"The mirror is free, and always will be."}
+            Start on an ordinary day, before anything feels wrong. Looking after
+            your mind is care for you, and for the people who love you. The fire
+            is lit. {"The mirror is free, and always will be."}
           </Lead>
           <div className="relative mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
             <GetAppLink

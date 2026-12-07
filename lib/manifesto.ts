@@ -1,4 +1,5 @@
 import {
+  BellRing,
   Droplets,
   Feather,
   Hourglass,
@@ -59,12 +60,18 @@ export const BELIEFS: Belief[] = [
   {
     icon: Sunrise,
     title: "Healing happens in honest moments.",
-    text: "Not in grand breakthroughs, but in the small act of telling the truth to yourself. The moment you spend naming what you feel matters more than you think.",
+    text: "It rarely comes in one big breakthrough. It comes in the small act of telling yourself the truth. The moment you spend naming what you feel matters more than you think.",
   },
   {
     icon: Droplets,
     title: "Skincare for your mind.",
     text: "You don’t wait for your skin to get bad before you look after it. Your mind deserves the same small, daily care, whether or not anything is wrong.",
+  },
+  {
+    icon: BellRing,
+    title: "Support shouldn’t wait for you to ask.",
+    // Follow-up check-ins and memory across sessions, both Shipped in docs/xolace.md
+    text: "Reaching out is hardest when you need it most. So Xolace checks back on you after something heavy, and notices when the same thing keeps coming up.",
   },
   {
     icon: Users,

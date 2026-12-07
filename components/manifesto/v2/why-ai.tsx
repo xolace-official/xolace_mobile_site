@@ -30,7 +30,7 @@ export function WhyAI() {
       id="why-ai"
       width="landing"
       title="We need to be honest about something."
-      description="An AI has never felt the weight on its own chest at 2am. We built on it anyway, because we think of it as 80/20."
+      description="An AI has never felt the weight on its own chest at 2am. We built on it anyway, as 80/20: AI carries most of the load, and people give what it can't."
     >
       <SplitBar />
 
