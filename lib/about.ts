@@ -8,7 +8,7 @@ export const FOUNDER_LETTER = {
     "We kept looking outward for ideas and ignored what was right in front of us. School and life were weighing on us too, just never badly enough to take seriously, so it was easy to brush off. And health felt off-limits: too hard, especially where we live, where mental health barely gets talked about.",
     "Then you watch someone you care about go through it. You look for something, anything, to help them, and nothing fits. You feel powerless. That changes you. It changed us.",
     "After that, hard stopped mattering. We weren't going to feel that helpless again, for ourselves or for the people closest to us. So we built it for them first. Our own campfire.",
-    "Somewhere along the way we realised this was a different way to look after your mind, and it shouldn't stay ours.",
+    "Somewhere along the way we realised it worked best on ordinary days, catching what was building while it was still small. That shouldn't stay ours.",
     "So here it is. We're sharing that campfire with you, and we're glad you're here.",
   ],
 } as const
