@@ -34,7 +34,7 @@ export function AgeLine({ texts }: { texts: [string, string, string] }) {
     },
     {
       from: "18+",
-      label: "Xolacer chat too",
+      label: "Xolacers and letters too",
       text: texts[2],
       fill: "bg-linear-to-r from-primary/60 to-accent/70",
       tone: "text-foreground",

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/safety" },
   title: "Safety",
   description:
-    "How Xolace checks every message, what happens at crisis, who Xolacers are, the age policy, what Xolace is not, and what isn't built yet.",
+    "What keeps you safe on Xolace: every message checked before a reply, help first at a crisis, vetted peer listeners, and an honest list of what isn't built yet.",
 }
 
 export default function Safety() {

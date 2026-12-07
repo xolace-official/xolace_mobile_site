@@ -28,8 +28,9 @@ export function SafetyHero() {
       <div className="mt-12 flex flex-col items-center text-center md:mt-16">
         <DisplayHeading className="max-w-3xl">Safety at Xolace.</DisplayHeading>
         <Lead className="mt-8 max-w-2xl">
-          What is in place today, and what we haven&rsquo;t built yet. We would
-          rather you hear the second list from us.
+          So you can be honest here: what keeps you safe today, and what we
+          haven&rsquo;t built yet. We&rsquo;d rather you hear the second list
+          from us.
         </Lead>
         <div className="mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
           <a

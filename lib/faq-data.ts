@@ -82,9 +82,9 @@ export function buildFaqCategories(
           id: "age",
           question: "How old do I need to be?",
           answer: [
-            "You need to be 13 or older, and chatting with Xolacers is for people 18 and over. The app doesn't check your age yet, as ",
+            "You need to be 13 or older, and Xolacer chats and letters are for people 18 and over. The app asks your date of birth before you open either one; ",
             { text: "our age policy", href: "/safety#age" },
-            " explains.",
+            " says more.",
           ],
         },
         {

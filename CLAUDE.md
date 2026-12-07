@@ -390,7 +390,7 @@ SafetyPage.tsx — every section is `Section width="landing"`, no eyebrows (rede
   ├── SafetyCheck    — #check: four level cards, each one bar fuller (SafetyLevels; crisis in rose), then the other claims as icon + label + text
   ├── SafetyCrisis   — #crisis: CrisisFlow (one phone stepping through the real screens in `CRISIS_FLOW`: thinking, the reflection with its “I hear you.” offer, the people who answer; it steps on while in view, a tap on a step stops it there), then `GetHelpGuide` (the app's Get help now page with numbered pins, `GET_HELP_POINTS`, matching a numbered list), then three promises. Screens are in public/crisis (591×1280, the frame's screen ratio); the words typed on them are a real test entry, kept by the user's choice (2026-12-05), and the in-session lines on them (112, “Free, 24/7”) are shown as the app has them, also the user's choice, though lib/crisis-resources.ts still holds those back
   ├── SafetyXolacers — #xolacers: the four steps before the role (XolacerPath, a line drawing down) beside an example chat and what guards it
-  ├── SafetyAge      — #age: AgeLine (under 13 dashed, 13+ rose, 18+ rose into teal), then the age gap from GAPS, linked to #gaps
+  ├── SafetyAge      — #age: AgeLine (under 13 dashed, 13+ rose, 18+ rose into teal). The age gap was closed and removed on 2026-12-07: the app asks a date of birth before Xolacer chats and letters and refuses under-18s (checked in the app's code)
   ├── SafetyNot      — #not: crossed out in pink with the reason (the manifesto's Never pattern), then the no-clinician line in a rose panel
   └── SafetyGaps     — #gaps: GAPS as open circles in a rose panel
 ```
