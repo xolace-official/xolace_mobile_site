@@ -29,8 +29,9 @@ export function AboutHero() {
           We built the room we couldn&apos;t find.
         </DisplayHeading>
         <Lead className="mt-8 max-w-2xl">
-          Xolace exists for the space between feeling something and knowing what
-          to do with it.
+          A place to name what you&apos;re feeling while it&apos;s still small.
+          It checks back on you after, and helps you reach people when you need
+          more.
         </Lead>
         {/* Two equal columns from sm, so both buttons take the wider one's width (as on the home hero) */}
         <div className="mt-10 grid w-full gap-3 sm:w-auto sm:grid-cols-2">

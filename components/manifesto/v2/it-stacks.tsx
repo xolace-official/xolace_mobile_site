@@ -8,7 +8,7 @@ const GUARDRAIL = [
   { win: true, text: "Fewer people needing care is a win." },
   {
     win: false,
-    text: "People who need care and don't get it is a failure, however good our other numbers look.",
+    text: "If you need care and don't get it, we've failed, however good our other numbers look.",
   },
 ]
 

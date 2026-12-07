@@ -19,7 +19,7 @@ import {
 
 const TITLE_ID = "beliefs-title"
 
-// Five beliefs, one open at a time, the first open to start with. Header beside the list from lg up.
+// Six beliefs, one open at a time, the first open to start with. Header beside the list from lg up.
 export function Beliefs() {
   return (
     <Section id="beliefs" width="landing" labelledBy={TITLE_ID}>
@@ -28,7 +28,7 @@ export function Beliefs() {
           <SectionHeader
             id={TITLE_ID}
             title="What we believe."
-            description="Five things we hold to, whatever we build next."
+            description="Six things we hold to, whatever we build next."
           />
         </Reveal>
         <Accordion

@@ -7,7 +7,7 @@ import { founders } from "@/lib/team"
 export const PRESS_EMAIL = "press@xolaceinc.com"
 
 export const PRESS_SUMMARY =
-  "Xolace is skincare for your mind. It helps people reflect on what they're feeling in the moment, understand what's underneath it and catch what's building up, before it has a name. Its AI writes a short reflection called a Mirror, and Kindling routes people to support the team built, from guided exercises to trained peer listeners. Free to download on iOS and Android."
+  "Xolace is skincare for your mind: an app that helps people catch what they're carrying while it's still small, before it has a name. People put what they feel into words, and Xolace writes back a short reflection of what's underneath, called a Mirror. It checks back on them after something heavy, shows which part of life is getting heavier, and connects them to support the team built, from guided exercises to trained volunteer peer listeners. Free to download on iOS and Android."
 
 const monthly = billingSummary(plusPrices.global, "monthly").amount
 const annual = billingSummary(plusPrices.global, "annual").amount
@@ -16,7 +16,7 @@ export const PRESS_FACTS: { label: string; value: string }[] = [
   {
     label: "What it is",
     value:
-      "An app to put what you feel into words and catch what's building, early.",
+      "An app that helps you catch what's building early, checks back on you, and connects you with people when you need more.",
   },
   {
     label: "What it isn't",

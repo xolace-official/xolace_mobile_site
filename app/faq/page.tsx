@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
   title: "FAQ",
   description:
-    "Short, honest answers about Xolace: what it is, how the Mirror, Kindling and Vent work, Free and Plus, your data, and safety.",
+    "Short, honest answers about Xolace: how it helps you catch what's building, what's free, what happens to what you share, and how it keeps you safe.",
 }
 
 export default function Faq() {

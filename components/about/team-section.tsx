@@ -32,7 +32,7 @@ export function TeamSection() {
       id="team"
       width="landing"
       title="The people behind it."
-      description="We built Xolace for ourselves first. Every decision starts with the same question: would we have trusted this?"
+      description="We built Xolace for ourselves and the people closest to us first. Every decision starts with one question: would we trust this with them?"
     >
       <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
         {founders.map((founder) => (

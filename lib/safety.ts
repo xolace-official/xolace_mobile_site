@@ -228,13 +228,15 @@ export const TOPICS: Topic[] = [
       },
       {
         id: "age-18chat",
-        text: "Chatting with Xolacers is for people 18 and over.",
-        source: "#30 claim 7",
+        text: "Talking with Xolacers and sending letters is for people 18 and over. The app won't open them for anyone younger.",
+        source:
+          "app code, 2026-12-07: age/gate.ts requireAdult on xolacerChat and letters",
       },
       {
         id: "age-range",
-        text: "When you sign up, the app asks your age range.",
-        source: "#30 claim 8",
+        text: "Before you talk to a Xolacer or send a letter, the app asks your date of birth.",
+        source:
+          "app code, 2026-12-07: connect/age-gate (the sign-up age range is no longer read)",
       },
     ],
   },
@@ -285,8 +287,9 @@ export const GAPS: Gap[] = [
   },
   {
     id: "app-lines",
-    text: "During a session, the app's crisis screen shows only Ghana lines, plus a link to find help anywhere.",
-    source: "xolace.md §9 gap 2; site wording, paraphrasing #30 claim 2",
+    text: "During a session, the crisis card lists Ghana lines and a link to find help anywhere. Get help now, one tap away, has lines for 10 countries.",
+    source:
+      "app code, 2026-12-07: ai/safeguard.ts CRISIS_RESOURCES is still Ghana-only; the session help button opens Get help now",
   },
   {
     id: "clinician",
@@ -297,11 +300,6 @@ export const GAPS: Gap[] = [
     id: "chat-after",
     text: "Chat messages are checked after they are sent, not before.",
     source: "xolace.md §9 gap 5",
-  },
-  {
-    id: "age",
-    text: "The app doesn't act on your age yet. Under-18s aren't kept out of Xolacer chat.",
-    source: "#30 claim 8",
   },
 ]
 

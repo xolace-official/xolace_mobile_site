@@ -54,9 +54,8 @@ export function SupportUsPage() {
             {/* The title and its line are the page's largest text, so they render at once; only the button fades in */}
             <DisplayHeading>Keep the fire going.</DisplayHeading>
             <Lead className="mt-8 max-w-md">
-              You do not have to subscribe to Xolace Plus to believe in what we
-              are building. Some people help by being here, sharing the idea, or
-              helping us take the next step.
+              Every share, kind word and introduction helps someone name what
+              they&apos;re feeling before it stacks up.
             </Lead>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -73,10 +72,11 @@ export function SupportUsPage() {
                 onClick={toWays}
                 className={cn(ledgerButton.primary, "min-h-11 font-medium")}
               >
-                Find your way in <ArrowRight aria-hidden className="size-4" />
+                See how you can help{" "}
+                <ArrowRight aria-hidden className="size-4" />
               </a>
               <p className="text-xs text-muted-foreground">
-                No Plus plan required.
+                You don&apos;t need Plus.
               </p>
             </motion.div>
           </div>
@@ -87,8 +87,8 @@ export function SupportUsPage() {
         id={WAYS_ID}
         width="landing"
         className="scroll-mt-20 bg-xo-surface-lowest"
-        title="Every kind of support gives it another day."
-        description="There is no single right way to stand behind an idea. Choose what feels natural to you."
+        title="Help someone find it sooner."
+        description="Each one helps someone catch what they're carrying earlier, get checked on, or find a person to talk to. Pick whatever feels natural."
       >
         <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
           {SUPPORT_WAYS.map(
@@ -135,8 +135,8 @@ export function SupportUsPage() {
       <Section width="landing" labelledBy="support-close-title">
         <MascotPanel
           titleId="support-close-title"
-          title="Want to help us build what comes next?"
-          description="We are still early. The people who care enough to reach out will help shape what Xolace becomes."
+          title="Help shape what comes next."
+          description="We're still early, so the people who write to us now help decide what Xolace becomes and who it reaches first."
         >
           <SupportContactDialog />
           <a

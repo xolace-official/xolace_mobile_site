@@ -38,7 +38,7 @@ export function PlanTable({
               <span className="text-muted-foreground">forever</span>
             </p>
             <p className="text-sm text-muted-foreground">
-              Everything you need to reflect.
+              Reflect, vent, and talk to a real person, free.
             </p>
           </div>
           <GetAppLink
@@ -51,6 +51,9 @@ export function PlanTable({
         <div className="flex flex-col gap-4 rounded-2xl border border-primary/30 bg-primary/[0.04] p-4 md:p-6">
           <CardHeading className="text-primary">Xolace Plus</CardHeading>
           <PriceLine billing={billing} price={price} size="sm" />
+          <p className="text-sm text-muted-foreground">
+            Support for your day, and a clearer view of what&rsquo;s building.
+          </p>
           <GetAppLink
             className={cn(
               ledgerButton.primary,
