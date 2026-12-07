@@ -7,6 +7,8 @@ type DownloadButtonsProps = {
   align?: "start" | "center"
   // "sm" is for the phone's bottom bar, where the badges must not eat the screen
   size?: "default" | "sm"
+  // A gift page passes a Play link carrying its install referrer
+  playStoreUrl?: string
 }
 
 // unoptimized: the badges are small PNGs, and the optimiser's AVIF step has hung on them, leaving blank badges
@@ -14,6 +16,7 @@ export function DownloadButtons({
   className,
   align = "center",
   size = "default",
+  playStoreUrl = PLAY_STORE_URL,
 }: DownloadButtonsProps) {
   const badge = size === "sm" ? "h-10" : "h-11"
   return (
@@ -51,7 +54,7 @@ export function DownloadButtons({
       </a>
 
       <a
-        href={PLAY_STORE_URL}
+        href={playStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get Xolace on Google Play"

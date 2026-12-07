@@ -4,21 +4,22 @@ import {
   ANDROID_SHA256_CERT_FINGERPRINT,
   appSchemeUrl,
   appleAppSiteAssociation,
+  giftSchemeUrl,
   assetLinks,
   isCertFingerprint,
 } from "./app-links"
-import { PLAY_STORE_URL } from "./links"
+import { PLAY_STORE_URL, playStoreUrlForGift } from "./links"
 
 const FINGERPRINT = Array.from({ length: 32 }, () => "AB").join(":")
 
 describe("apple-app-site-association", () => {
-  test("opens only /lantern/* in the production app", () => {
+  test("opens only /lantern/* and /gift/* in the production app", () => {
     expect(appleAppSiteAssociation()).toEqual({
       applinks: {
         details: [
           {
             appIDs: ["KH72W5N8KJ.com.xolaceincorg.xolace"],
-            components: [{ "/": "/lantern/*" }],
+            components: [{ "/": "/lantern/*" }, { "/": "/gift/*" }],
           },
         ],
       },
@@ -64,5 +65,17 @@ describe("assetlinks.json", () => {
 describe("appSchemeUrl", () => {
   test("opens the entry through the app's own scheme", () => {
     expect(appSchemeUrl("loud-at-night")).toBe("xolace://library/loud-at-night")
+  })
+})
+
+describe("gift links", () => {
+  test("open the gift through the app's own scheme", () => {
+    expect(giftSchemeUrl("K7QX-29PM")).toBe("xolace://gift/K7QX-29PM")
+  })
+
+  test("the Play button carries gift_<code> as the install referrer", () => {
+    const url = new URL(playStoreUrlForGift("K7QX-29PM"))
+    expect(url.searchParams.get("id")).toBe(ANDROID_PACKAGE)
+    expect(url.searchParams.get("referrer")).toBe("gift_K7QX-29PM")
   })
 })

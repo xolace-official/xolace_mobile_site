@@ -1,7 +1,7 @@
 import { PRESS_FACTS, PRESS_SUMMARY } from "@/lib/press"
 import { cn } from "@/lib/utils"
 import { Lead, Section, textStyles } from "@/components/shared/ledger"
-import { CopyButton } from "./copy-button"
+import { CopyButton } from "@/components/shared/copy-button"
 
 // The paragraph to copy, then the facts as a list (label left, value right from md)
 export function PressBoilerplate() {
