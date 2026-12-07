@@ -57,7 +57,7 @@ export const planRows: PlanRow[] = [
     about:
       "After a heavy session, a few small steps for your day, built from what you said.",
     free: "You'll see where your steps would appear, with an invitation to Plus.",
-    plus: "Up to one set a day, three small steps, each with the reason it's there.",
+    plus: "Up to one set a day, three or four small steps, each with the reason it's there.",
   },
   {
     id: "bridge",

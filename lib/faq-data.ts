@@ -50,7 +50,7 @@ export function buildFaqCategories(
           id: "what",
           question: "What is Xolace?",
           answer: [
-            "Xolace helps you reflect on what you're feeling in the moment, so you get clarity on it, understand what's underneath it and catch what's building up. Then it points you to support that fits: the tools we built inside the app, or a trusted person or clinical care when that's what you need.",
+            "Xolace helps you put what you're feeling into words while it's still small, understand what's underneath it, and notice what keeps coming back. It checks back on you after something heavy and points you to support that fits, from tools in the app to a trained peer listener, someone you trust, or clinical care.",
           ],
         },
         {
@@ -75,7 +75,7 @@ export function buildFaqCategories(
           id: "account",
           question: "Do I need an account?",
           answer: [
-            "Yes. You sign in so Xolace can remember what you've shared and keep your reflections from one session to the next.",
+            "Yes. Signing in lets Xolace remember what you've shared, notice what keeps coming up, and check back on you.",
           ],
         },
         {
@@ -114,14 +114,14 @@ export function buildFaqCategories(
           id: "after-mirror",
           question: "What happens after the Mirror?",
           answer: [
-            "You can sit with a short exercise, see reflections from people who felt something similar, or close. If the session shows you could use support, that's where Kindling comes in, as part of Xolace Plus.",
+            "You can sit with a short exercise, read how others put the same feeling into words, or close. After a heavy session, Xolace checks back on you later, and with Plus it builds a few small steps for your day.",
           ],
         },
         {
           id: "kindling",
           question: "What is Kindling?",
           answer: [
-            "Kindling builds a set of three or four supports for your day from our support sandbox, each with the reason it's there. It's part of ",
+            "After a heavy session, Kindling builds three or four small steps for your day from what you said, each with the reason it's there. It's part of ",
             { text: "Xolace Plus", href: "/pricing" },
             ".",
           ],
@@ -137,7 +137,7 @@ export function buildFaqCategories(
           id: "speak",
           question: "Can I speak instead of type?",
           answer: [
-            "Yes. Speak your reflection and it's turned into text, and every Mirror can be played aloud if you'd rather listen.",
+            "Yes: speak your reflection and it's turned into text, or talk it through out loud with Ember, your companion. Every Mirror can be played aloud too, if you'd rather listen.",
           ],
         },
       ],
@@ -151,9 +151,9 @@ export function buildFaqCategories(
           id: "free",
           question: "Is Xolace free?",
           answer: [
-            "Yes, reflecting and getting your Mirror is free, always, within fair-use limits. ",
+            "Yes: putting what you feel into words and getting your Mirror is free, always, within fair-use limits. ",
             { text: "Xolace Plus", href: "/pricing" },
-            " adds a few small things set up for your day after a hard session, a closer look at what's building over time, and your full history.",
+            " adds support set up for your day, a clearer view of what's building, and every reflection you've ever written.",
           ],
         },
         {
@@ -245,7 +245,7 @@ export function buildFaqCategories(
           id: "xolacers",
           question: "Who are Xolacers?",
           answer: [
-            "Volunteer peer listeners trained by a partner organisation, not therapists, each vetted in person by our founders and supervised by our team. In a chat you can report or block anyone, and ",
+            "Real people you can talk to, on Free and Plus: volunteer peer listeners trained by a partner organisation, not therapists, each vetted in person by our founders and supervised by our team. In a chat you can report or block anyone, and ",
             { text: "our safety page", href: "/safety#xolacers" },
             " says more.",
           ],
