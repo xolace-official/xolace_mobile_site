@@ -5,8 +5,20 @@ import { Check, Copy } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ledgerButton } from "@/components/shared/ledger"
 
+type CopyButtonProps = {
+  text: string
+  // Read after the visible text by screen readers ("Copy the paragraph"); leave out when the visible text says it
+  label?: string
+  // The visible text before copying
+  idleText?: string
+}
+
 // Copies the text and says so for two seconds; the live region tells screen readers too
-export function CopyButton({ text, label }: { text: string; label: string }) {
+export function CopyButton({
+  text,
+  label,
+  idleText = "Copy",
+}: CopyButtonProps) {
   const [copied, setCopied] = useState(false)
 
   async function copy() {
@@ -26,8 +38,8 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       ) : (
         <Copy aria-hidden className="size-4" />
       )}
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-      <span className="sr-only"> {label}</span>
+      <span aria-live="polite">{copied ? "Copied" : idleText}</span>
+      {label && <span className="sr-only"> {label}</span>}
     </button>
   )
 }

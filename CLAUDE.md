@@ -95,7 +95,8 @@ Do not:
 ```
 NEXT_PUBLIC_SUPABASE_URL
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_OR_ANON_KEY
-XOLACE_CONVEX_SITE_URL   # server-only; the app's Convex HTTP site, read by /lantern/[slug]
+XOLACE_CONVEX_SITE_URL   # server-only; the app's Convex HTTP site, read by /lantern/[slug] and /gift/[code]
+GIFT_LOOKUP_SECRET       # server-only; the bearer the app's backend expects on POST /gifts/lookup (the same value as its Convex env)
 ```
 
 The committed `.env` points at a local Supabase instance. Override with production values via Vercel. Phase 2 will add `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, and — when the mini-Mirror API is built — `ANTHROPIC_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`.
@@ -250,6 +251,7 @@ app/safety/page.tsx       →  components/safety/page/SafetyPage.tsx
 app/privacy/page.tsx      →  components/privacy/page/PrivacyPage.tsx
 app/terms/page.tsx        →  components/terms/page/TermsPage.tsx
 app/lantern/[slug]/page.tsx → components/lantern/page/LanternEntryPage.tsx
+app/gift/[code]/page.tsx  →  components/gift/page/GiftPage.tsx
 ```
 
 ### Provider Stack (`layout.tsx`)
@@ -375,7 +377,7 @@ FaqPage.tsx — redesigned 2026-12-05 from an artifact (hero C, questions C, clo
 ```
 PressPage.tsx — every section is Section width="landing", no eyebrows (redesigned 2026-12-05 from an artifact: hero B, brief A, files C, contact A). Every fact and file lives in lib/press.ts (price from pricing.ts, founders from team.ts)
   ├── PressHero        — centred h1 "Writing about Xolace?" + Lead, "Email the press team" (mailto) / "Get the files" (#files), then three real app screens fanned out in the site's iPhone frame, fading into the page
-  ├── PressBoilerplate — #brief, "Xolace, in brief.": the paragraph to copy (CopyButton) in one card, then PRESS_FACTS as a dl, label left from md
+  ├── PressBoilerplate — #brief, "Xolace, in brief.": the paragraph to copy (`CopyButton`, components/shared/copy-button.tsx, also on /gift) in one card, then PRESS_FACTS as a dl, label left from md
   ├── PressAssets      — #files: one list, a row per file (logos, then app screens, then founders): a small preview (no tile behind the logos; the founder's round headshot, while the full photo downloads), name and details, and a Download button (an icon circle on phones)
   └── PressContact     — #contact: ContactCards, the same two mailto cards as /about (components/shared/contact-cards.tsx)
 ```
@@ -411,8 +413,17 @@ A Lantern entry shared from the app is `https://www.xolaceinc.com/lantern/<slug>
 
 - `lib/lantern-preview.ts` reads the preview server-side from `GET {XOLACE_CONVEX_SITE_URL}/lantern/preview?slug=`, with a 3s timeout, `revalidate: 3600` and zod validation. It returns `ok`, `not_found` (404/400, or a slug that isn't kebab-case, checked before any request) or `unavailable` (env missing, timeout, 5xx, bad body). `not_found` → `notFound()`; `unavailable` → the generic "This piece lives in the Xolace app" page. Never let it throw.
 - The page is `noindex` through metadata, not `robots.txt`: a robots.txt Disallow would also stop X's unfurl bot. Don't add `/lantern/*` to the sitemap.
-- `lib/app-links.ts` holds the Team ID, bundle id, Android package and the Play app-signing SHA-256, and builds `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` (route handlers in `app/.well-known/`, so the content type is always `application/json`). Only `/lantern/*` opens the app. The fingerprint is Google's app signing key from the Play Console, not the EAS upload key; if it's ever malformed, `assetlinks.json` falls back to `[]`.
+- `lib/app-links.ts` holds the Team ID, bundle id, Android package and the Play app-signing SHA-256, and builds `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` (route handlers in `app/.well-known/`, so the content type is always `application/json`). Only `/lantern/*` and `/gift/*` open the app. The fingerprint is Google's app signing key from the Play Console, not the EAS upload key; if it's ever malformed, `assetlinks.json` falls back to `[]`.
 - Covers render with `next/image` `unoptimized`, since their host isn't in `remotePatterns`.
+
+### Gift links
+
+A gift bought in the app is shared as `https://www.xolaceinc.com/gift/<code>` (codes like `K7QX-29PM`). With the app installed the phone opens it directly; otherwise `/gift/[code]` shows what the gift gives, the name and note its giver signed it with, the code with "Copy code", how to claim it, the store buttons and "Open in Xolace" (`xolace://gift/<code>`). Never anything about an account.
+
+- `lib/gift-lookup.ts` reads the gift server-side with `POST {XOLACE_CONVEX_SITE_URL}/gifts/lookup` (code in the body, `Authorization: Bearer GIFT_LOOKUP_SECRET`, the visitor's address in `X-Visitor-Ip` so the backend rate-limits per visitor), 3s timeout, never cached, zod-validated. It returns `ok`, `not_found` (malformed codes are checked before any request) or `unavailable` (env missing, rate limited, timeout, 5xx, bad body). Never let it throw. Unavailable still shows the code: it may be good.
+- A gift that can't be claimed (claimed or cancelled) and an unknown code each get one plain message, no buttons into the app.
+- The Play button carries `&referrer=gift_<code>` (`playStoreUrlForGift` in `lib/links.ts`): the app reads Play's install referrer after sign-up and opens the gift. The App Store has no equivalent, so iOS visitors enter the code.
+- The metadata never reads the gift, so chat unfurls show nothing the giver wrote. `noindex, nofollow`, `referrer: no-referrer` (the code never leaves as a Referer). Don't add `/gift/*` to the sitemap.
 
 ### Region swap
 
