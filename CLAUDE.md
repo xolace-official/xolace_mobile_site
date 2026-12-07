@@ -354,6 +354,7 @@ PricingPage.tsx — redesigned 2026-12-05 from an artifact (hero B, plans B, no 
   ├── PricingPlans — client, one Section for the hero and the table (holds the billing choice and the region's price)
   │   ├── PricingHero — centred h1 + Lead + BillingToggle (the theme switch's look, "Save N%" on Yearly, 44px on phones)
   │   └── PlanTable   — one grid: the section header beside the Free and Plus price cards from lg (above them on phones), then every row of lib/plans.ts with Free and Plus in line; each cell names its plan on phones. Plus is the only pink (its card's border and tint, its name). Both buttons are GetAppLink ("Get the app", "Try Plus"): Plus is bought in the app
+  │   (lib/plans.ts follows the app's code for 1.18, checked 2026-12-07, not docs/xolace.md §11, which is stale. Talk and Pieces run on credits: show credits, never talk minutes. Credit packs get their own section later.)
   └── PricingClose — the crisis promise as an accent panel, then MascotPanel "Start free." with the store badges and the price fine print (`actionsClassName`, `note`)
 ```
 

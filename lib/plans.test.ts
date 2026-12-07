@@ -8,8 +8,15 @@ describe("planRows", () => {
     expect(planRows.find((r) => r.id === "bridge")?.free).toBeNull()
   })
 
-  test("leaves out Insights, which are still being built", () => {
-    expect(planRows.some((r) => /insight/i.test(r.name))).toBe(false)
+  test("talk and music are counted in credits, never minutes", () => {
+    const credited = planRows.filter((r) =>
+      ["talk", "pieces", "credits"].includes(r.id)
+    )
+    expect(credited).toHaveLength(3)
+    for (const row of credited)
+      expect([row.about, row.free ?? "", row.plus].join(" ")).not.toMatch(
+        /minute/i
+      )
   })
 
   test("crisis support is never a plan row", () => {

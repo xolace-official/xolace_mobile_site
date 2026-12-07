@@ -18,12 +18,13 @@ export function PricingHero({
   return (
     <div className="flex flex-col items-center text-center">
       <DisplayHeading className="max-w-3xl">
-        Your mirror is free. It always will be.
+        Putting what you feel into words is free. It always will be.
       </DisplayHeading>
       <Lead className="mt-8 max-w-2xl">
         Understanding what you feel shouldn&rsquo;t depend on whether you can
-        pay. Xolace Plus is for what comes after the mirror: Kindling, more room
-        to reflect, and your full history.
+        pay. Plus helps with what comes next: support set up for your day, a
+        clearer view of what&rsquo;s building, and every reflection you&rsquo;ve
+        ever written.
       </Lead>
       <BillingToggle
         billing={billing}
