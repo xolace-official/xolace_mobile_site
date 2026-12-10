@@ -11,7 +11,7 @@ import { getCrisisTier } from "@/lib/crisis-resources"
 import {
   billingSummary,
   pieceCredits,
-  piecePrice,
+  pieceRange,
   plusPrices,
   type PieceCredits,
   type PlusPrice,
@@ -42,16 +42,13 @@ export type FaqCategory = {
   items: FaqItem[]
 }
 
-const credits = (n: number) => n.toLocaleString("en-US")
-
 export function buildFaqCategories(
   price: PlusPrice = plusPrices.global,
   pieces: PieceCredits = pieceCredits
 ): FaqCategory[] {
   const monthly = billingSummary(price, "monthly").amount
   const annual = billingSummary(price, "annual").amount
-  const shortestS = pieces.lengthsS[0]
-  const longestS = pieces.lengthsS[pieces.lengthsS.length - 1]
+  const piece = pieceRange(pieces)
 
   return [
     {
@@ -175,8 +172,8 @@ export function buildFaqCategories(
           question:
             "How many credits does a piece cost, and do I get them back if it fails?",
           answer: [
-            `Each minute of music costs ${credits(pieces.perMinute)} credits, from ${credits(piecePrice(shortestS, pieces))} for a ${shortestS}-second piece to ${credits(piecePrice(longestS, pieces))} for the longest, paid from the `,
-            { text: "credits that come with Free and Plus", href: "/pricing" },
+            `Each minute of music costs ${piece.perMinute} credits, from ${piece.shortest} for a ${piece.shortestS}-second piece to ${piece.longest} for the longest, paid from your `,
+            { text: "credits", href: "/pricing" },
             ". If a piece doesn't come through, your credits come back, and words Xolace can't make a piece from cost nothing.",
           ],
         },
@@ -198,7 +195,7 @@ export function buildFaqCategories(
           id: "piece-delete",
           question: "Can I download or delete a piece?",
           answer: [
-            "You can't download one yet: you play your pieces in the app, and each stays yours until you delete it or your account. To delete a piece, tap ⋯ on it and choose Delete; it's gone for good, and its credits don't come back.",
+            "You can't download one yet: you play your pieces in the app, and each stays yours until you delete it, all your data or your account. To delete a piece, tap ⋯ on it and choose Delete; it's gone for good, and its credits don't come back.",
           ],
         },
       ],

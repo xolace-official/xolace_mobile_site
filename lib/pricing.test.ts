@@ -5,6 +5,7 @@ import {
   getPlusPrice,
   pieceCredits,
   piecePrice,
+  pieceRange,
   plusPrices,
   pricingDescription,
 } from "./pricing"
@@ -75,5 +76,22 @@ describe("piecePrice", () => {
 
   test("follows a different rate", () => {
     expect(piecePrice(30, { ...pieceCredits, perMinute: 120 })).toBe(60)
+  })
+})
+
+describe("pieceRange", () => {
+  test("gives the rate and the shortest and longest prices, ready to show", () => {
+    expect(pieceRange()).toEqual({
+      perMinute: "100",
+      shortestS: 30,
+      shortest: "50",
+      longest: "300",
+    })
+  })
+
+  test("formats thousands", () => {
+    expect(pieceRange({ perMinute: 1200, lengthsS: [15, 600] }).longest).toBe(
+      "12,000"
+    )
   })
 })

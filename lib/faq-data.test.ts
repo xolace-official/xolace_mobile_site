@@ -30,7 +30,6 @@ describe("faqCategories", () => {
     expect(items).toHaveLength(27)
   })
 
-  // The app's Help link on the Pieces composer opens /faq#pieces
   test("has a Pieces topic at #pieces with its five questions", () => {
     const pieces = faqCategories.find((c) => c.id === "pieces")!
     expect(pieces.label).toBe("Pieces")

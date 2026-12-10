@@ -86,6 +86,27 @@ export const pieceCredits: PieceCredits = {
 }
 
 // Rounded as the app rounds it
-export function piecePrice(lengthS: number, credits = pieceCredits) {
-  return Math.round((lengthS * credits.perMinute) / 60)
+export function piecePrice(lengthS: number, rates = pieceCredits) {
+  return Math.round((lengthS * rates.perMinute) / 60)
+}
+
+const formatCredits = (n: number) => n.toLocaleString("en-US")
+
+export type PieceRange = {
+  perMinute: string
+  shortestS: number
+  shortest: string
+  longest: string
+}
+
+// The figures the FAQ shows: the rate, and what the shortest and longest pieces cost
+export function pieceRange(rates = pieceCredits): PieceRange {
+  const shortestS = rates.lengthsS[0]
+  const longestS = rates.lengthsS[rates.lengthsS.length - 1]
+  return {
+    perMinute: formatCredits(rates.perMinute),
+    shortestS,
+    shortest: formatCredits(piecePrice(shortestS, rates)),
+    longest: formatCredits(piecePrice(longestS, rates)),
+  }
 }
