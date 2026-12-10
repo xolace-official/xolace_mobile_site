@@ -10,7 +10,7 @@ import {
   homeFaqItems,
 } from "./faq-data"
 import { getCrisisTier } from "./crisis-resources"
-import { plusPrices } from "./pricing"
+import { pieceCredits, plusPrices } from "./pricing"
 
 const items = faqCategories.flatMap((c) => c.items)
 const allText = items
@@ -18,15 +18,36 @@ const allText = items
   .join("\n")
 
 describe("faqCategories", () => {
-  test("has five groups and 22 questions", () => {
+  test("has six groups and 27 questions", () => {
     expect(faqCategories.map((c) => c.label)).toEqual([
       "Getting started",
       "How it works",
+      "Pieces",
       "Free and Plus",
       "Privacy and your data",
       "Safety",
     ])
-    expect(items).toHaveLength(22)
+    expect(items).toHaveLength(27)
+  })
+
+  // The app's Help link on the Pieces composer opens /faq#pieces
+  test("has a Pieces topic at #pieces with its five questions", () => {
+    const pieces = faqCategories.find((c) => c.id === "pieces")!
+    expect(pieces.label).toBe("Pieces")
+    expect(pieces.icon).toBeDefined()
+    expect(pieces.items.map((i) => i.question)).toEqual([
+      "What is a piece?",
+      "How many credits does a piece cost, and do I get them back if it fails?",
+      "Can I use my own lyrics?",
+      "Who can hear my piece?",
+      "Can I download or delete a piece?",
+    ])
+  })
+
+  // /faq#<id> finds a topic or a question by the same hash, so the two can't share an id
+  test("no question shares an id with a topic", () => {
+    const topicIds = new Set(faqCategories.map((c) => c.id))
+    for (const item of items) expect(topicIds.has(item.id)).toBe(false)
   })
 
   test("every question and id is unique", () => {
@@ -81,6 +102,34 @@ describe("prices", () => {
   })
 })
 
+describe("piece credits", () => {
+  const answer = (categories = faqCategories) =>
+    faqAnswerText(
+      categories.flatMap((c) => c.items).find((i) => i.id === "piece-credits")!
+    )
+
+  test("the piece price answer uses lib/pricing.ts", () => {
+    expect(answer()).toContain("Each minute of music costs 100 credits")
+    expect(answer()).toContain("from 50 for a 30-second piece to 300")
+  })
+
+  test("follows a change to the rate or the lengths", () => {
+    const text = answer(
+      buildFaqCategories(plusPrices.global, {
+        ...pieceCredits,
+        perMinute: 120,
+        lengthsS: [15, 600],
+      })
+    )
+    expect(text).toContain("costs 120 credits")
+    expect(text).toContain("from 30 for a 15-second piece to 1,200")
+  })
+
+  test("says credits are back when a piece fails", () => {
+    expect(answer()).toContain("your credits come back")
+  })
+})
+
 describe("crisis answer", () => {
   test("reads the global crisis lines in plain text, matching the server HTML", () => {
     const crisis = items.find((i) => i.id === "crisis")!
@@ -128,13 +177,19 @@ describe("faqJsonLd", () => {
     const ld = faqJsonLd()
     expect(ld["@context"]).toBe("https://schema.org")
     expect(ld["@type"]).toBe("FAQPage")
-    expect(ld.mainEntity).toHaveLength(22)
+    expect(ld.mainEntity).toHaveLength(27)
     ld.mainEntity.forEach((q, i) => {
       expect(q["@type"]).toBe("Question")
       expect(q.name).toBe(items[i].question)
       expect(q.acceptedAnswer["@type"]).toBe("Answer")
       expect(q.acceptedAnswer.text).toBe(faqAnswerText(items[i]))
     })
+  })
+
+  test("includes the Pieces questions", () => {
+    const names = faqJsonLd().mainEntity.map((q) => q.name)
+    expect(names).toContain("What is a piece?")
+    expect(names).toContain("Can I download or delete a piece?")
   })
 })
 

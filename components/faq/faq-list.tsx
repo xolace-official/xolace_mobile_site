@@ -36,6 +36,15 @@ export function FaqList({ categories, matches, query }: Props) {
       )
       if (!owner) return
       setTopic(owner.id)
+      // On phones the tabs scroll sideways: bring this topic's tab into view, moving only the row (the app's Pieces
+      // Help link lands here on a phone)
+      const row = tabs.current
+      const tab = row?.querySelector<HTMLElement>(`#tab-${owner.id}`)
+      if (row && tab) {
+        const r = row.getBoundingClientRect()
+        const t = tab.getBoundingClientRect()
+        row.scrollLeft += t.left - r.left - (r.width - t.width) / 2
+      }
       const item = document.getElementById(id)
       if (item instanceof HTMLDetailsElement) item.open = true
       requestAnimationFrame(() =>

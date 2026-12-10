@@ -275,7 +275,7 @@ components/
   socials/        # Brand SVG icons (TikTok, Instagram, LinkedIn, WhatsApp) — no lucide equivalent
 providers/        # MotionProvider (and future PostHogProvider)
 lib/              # utils.ts (cn helper). site.ts's SITE_DESCRIPTION is also the home hero's subline (rendered from it). structured-data.ts builds the home schema.org graph; socials.ts holds the social profile URLs. store.ts picks the visitor's app store from the user agent (store URLs stay in links.ts). Any "Get the app" outside the phone menu uses `GetAppLink` (`components/shared/get-app-link.tsx`): the visitor's store on iPhone/iPad and Android, `/#download` elsewhere. kindlings.ts is the shelf of five named Kindlings. team.ts is the single source for founder data — import from here, not from component files.
-                  # navigation.ts (navbar + mobile menu links), links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 22 FAQ answers as segments; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
+                  # navigation.ts (navbar + mobile menu links), links.ts (store + whitepaper URLs), site.ts (default description), region.ts, crisis-resources.ts, pricing.ts, plans.ts (Free vs Plus rows), safety.ts (every /safety claim and the "Not built yet" gaps, each with its source), product-hunt.ts (post ID, launch window, badge URLs; `ProductHuntBadge` renders nothing while the ID is null), faq-data.ts (the 27 FAQ answers as segments, in six topics; /faq, the landing FAQ and the FAQPage JSON-LD all read it, prices and piece credits come from pricing.ts, the crisis answer swaps region in the browser) — single sources, never inline these values.
 hooks/            # use-region.ts — the browser half of the region swap; use-active-section.ts — scroll-spy for sticky menus; use-scroll-lock.ts and use-inert-outside.ts — for overlays like the phone menu
 utils/supabase/   # Browser client factory — getSupabaseBrowserClient()
 ```
@@ -370,6 +370,8 @@ FaqPage.tsx — redesigned 2026-12-05 from an artifact (hero C, questions C, clo
   └── FaqContact — MascotPanel: "Still have a question?", "Email support" (support@ mailto) + "Other ways to reach us" (/about#contact). /support was taken off (2026-12-05, its content repeated /faq and /about) and redirects to /faq
 ```
 
+The app's Help item on the Pieces composer opens `/faq#pieces`, so keep the Pieces topic's id. A question id must never equal a topic id: /faq#<id> looks up both (tested). Opening a topic from the hash also scrolls the phone's tab row to its tab.
+
 `PlusMinus` takes `on="details"` for a native <details> (`group/faq` on it, `group/faq-q` on its summary).
 
 ### Press Section Order
@@ -430,7 +432,7 @@ A gift bought in the app is shared as `https://www.xolaceinc.com/gift/<code>` (c
 Pages render the `global` region on the server and stay static. In the browser, `useRegion()` (`hooks/use-region.ts`) asks `GET /api/region` once per page load (it maps Vercel's `x-vercel-ip-country` header: GH → `gh`, US → `us`, anything else → `global`) and swaps regional blocks in. `?region=gh|us|global` forces a region for checking.
 
 - Crisis lines come only from `lib/crisis-resources.ts` (verified tiers; 0244 471 279, 112, 18555 and other unverified numbers must not be added back). Render them with `CrisisLineList` / `CrisisLineInline` from `components/shared/crisis-lines.tsx`.
-- Prices come only from `lib/pricing.ts` via `getPlusPrice(region)`. Each region stores only `monthlyAmount` and `annualAmount`; every displayed figure (via `billingSummary()`, `annualSavingPercent()`, `pricingDescription()`) is derived, never typed by hand.
+- Prices come only from `lib/pricing.ts` via `getPlusPrice(region)`. Each region stores only `monthlyAmount` and `annualAmount`; every displayed figure (via `billingSummary()`, `annualSavingPercent()`, `pricingDescription()`) is derived, never typed by hand. A piece's credit price comes from `pieceCredits` / `piecePrice()` in the same file, a copy of the app's `PIECE_CREDITS_PER_MINUTE` and `PIECE_LENGTHS_S` (its backend `lib/shared.ts`): change it when the app does.
 
 ### Supabase
 
