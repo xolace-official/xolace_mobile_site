@@ -3,6 +3,9 @@ import {
   annualSavingPercent,
   billingSummary,
   getPlusPrice,
+  pieceCredits,
+  piecePrice,
+  pieceRange,
   plusPrices,
   pricingDescription,
 } from "./pricing"
@@ -60,5 +63,35 @@ describe("a price change is a one-line edit", () => {
 describe("pricingDescription", () => {
   test("is built from the global price, so the metadata follows a price change", () => {
     expect(pricingDescription()).toContain("$9.99 a month or $49.99 a year")
+  })
+})
+
+// The app's prices (backend lib/shared.ts, checked 2026-12-10): 30 s, 1, 2 and 3 min pieces.
+describe("piecePrice", () => {
+  test("costs what the app charges for each length", () => {
+    expect(pieceCredits.lengthsS.map((s) => piecePrice(s))).toEqual([
+      50, 100, 200, 300,
+    ])
+  })
+
+  test("follows a different rate", () => {
+    expect(piecePrice(30, { ...pieceCredits, perMinute: 120 })).toBe(60)
+  })
+})
+
+describe("pieceRange", () => {
+  test("gives the rate and the shortest and longest prices, ready to show", () => {
+    expect(pieceRange()).toEqual({
+      perMinute: "100",
+      shortestS: 30,
+      shortest: "50",
+      longest: "300",
+    })
+  })
+
+  test("formats thousands", () => {
+    expect(pieceRange({ perMinute: 1200, lengthsS: [15, 600] }).longest).toBe(
+      "12,000"
+    )
   })
 })

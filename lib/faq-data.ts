@@ -2,12 +2,20 @@ import {
   Gem,
   Layers,
   Lock,
+  Music,
   Rocket,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react"
 import { getCrisisTier } from "@/lib/crisis-resources"
-import { billingSummary, plusPrices, type PlusPrice } from "@/lib/pricing"
+import {
+  billingSummary,
+  pieceCredits,
+  pieceRange,
+  plusPrices,
+  type PieceCredits,
+  type PlusPrice,
+} from "@/lib/pricing"
 
 // Wording settled in #31 and checked against docs/xolace.md §7, §9, §11 and xolace-technical.md §8.
 // /faq, the landing FAQ and the FAQPage JSON-LD all render this array, so schema and text can't drift.
@@ -35,10 +43,12 @@ export type FaqCategory = {
 }
 
 export function buildFaqCategories(
-  price: PlusPrice = plusPrices.global
+  price: PlusPrice = plusPrices.global,
+  pieces: PieceCredits = pieceCredits
 ): FaqCategory[] {
   const monthly = billingSummary(price, "monthly").amount
   const annual = billingSummary(price, "annual").amount
+  const piece = pieceRange(pieces)
 
   return [
     {
@@ -138,6 +148,54 @@ export function buildFaqCategories(
           question: "Can I speak instead of type?",
           answer: [
             "Yes: speak your reflection and it's turned into text, or talk it through out loud with Ember, your companion. Every Mirror can be played aloud too, if you'd rather listen.",
+          ],
+        },
+      ],
+    },
+    {
+      // The app's Help link on the Pieces composer opens /faq#pieces. Checked against the app's code on 2026-12-10:
+      // prices in lib/pricing.ts, the rest in its Pieces feature (copy.ts, menu-items.ts) and backend (failure.ts,
+      // pieces.ts remove, erasure.ts).
+      id: "pieces",
+      label: "Pieces",
+      icon: Music,
+      items: [
+        {
+          id: "piece",
+          question: "What is a piece?",
+          answer: [
+            "A short piece of music Xolace makes for you, so what you're feeling becomes something you can listen to. Describe what you'd like to hear, keep it instrumental or add lyrics, and choose how long it runs.",
+          ],
+        },
+        {
+          id: "piece-credits",
+          question:
+            "How many credits does a piece cost, and do I get them back if it fails?",
+          answer: [
+            `Each minute of music costs ${piece.perMinute} credits, from ${piece.shortest} for a ${piece.shortestS}-second piece to ${piece.longest} for the longest, paid from your `,
+            { text: "credits", href: "/pricing" },
+            ". If a piece doesn't come through, your credits come back, and words Xolace can't make a piece from cost nothing.",
+          ],
+        },
+        {
+          id: "piece-lyrics",
+          question: "Can I use my own lyrics?",
+          answer: [
+            "Yes: turn on Lyrics and write your own, or tap Draft for me and Xolace drafts some for free. Your description and lyrics go to our music partner to make the piece, and it can't use the names of artists, songs or labels, or lines from existing songs.",
+          ],
+        },
+        {
+          id: "piece-listen",
+          question: "Who can hear my piece?",
+          answer: [
+            "Only you, its maker: a piece stays in your account, and there's no way to share one yet.",
+          ],
+        },
+        {
+          id: "piece-delete",
+          question: "Can I download or delete a piece?",
+          answer: [
+            "You can't download one yet: you play your pieces in the app, and each stays yours until you delete it, all your data or your account. To delete a piece, tap ⋯ on it and choose Delete; it's gone for good, and its credits don't come back.",
           ],
         },
       ],

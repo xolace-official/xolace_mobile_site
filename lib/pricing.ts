@@ -71,3 +71,42 @@ export function billingSummary(
 export function pricingDescription(price: PlusPrice = plusPrices.global) {
   return `Reflecting with Xolace is free, always. Xolace Plus adds a few small things set up for your day after a hard session, a closer look at what's building over time, and your full history, for ${formatPrice(price, price.monthlyAmount)} a month or ${formatPrice(price, price.annualAmount)} a year.`
 }
+
+// What a piece of music costs in credits, the same on Free and Plus. Mirrors the app's PIECE_CREDITS_PER_MINUTE and
+// PIECE_LENGTHS_S (packages/backend/convex/lib/shared.ts in the app repo): change it when they change.
+export type PieceCredits = {
+  perMinute: number
+  // The lengths the app offers, in seconds, shortest first
+  lengthsS: readonly number[]
+}
+
+export const pieceCredits: PieceCredits = {
+  perMinute: 100,
+  lengthsS: [30, 60, 120, 180],
+}
+
+// Rounded as the app rounds it
+export function piecePrice(lengthS: number, rates = pieceCredits) {
+  return Math.round((lengthS * rates.perMinute) / 60)
+}
+
+const formatCredits = (n: number) => n.toLocaleString("en-US")
+
+export type PieceRange = {
+  perMinute: string
+  shortestS: number
+  shortest: string
+  longest: string
+}
+
+// The figures the FAQ shows: the rate, and what the shortest and longest pieces cost
+export function pieceRange(rates = pieceCredits): PieceRange {
+  const shortestS = rates.lengthsS[0]
+  const longestS = rates.lengthsS[rates.lengthsS.length - 1]
+  return {
+    perMinute: formatCredits(rates.perMinute),
+    shortestS,
+    shortest: formatCredits(piecePrice(shortestS, rates)),
+    longest: formatCredits(piecePrice(longestS, rates)),
+  }
+}

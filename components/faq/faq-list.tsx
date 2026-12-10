@@ -27,6 +27,16 @@ export function FaqList({ categories, matches, query }: Props) {
   const tabs = useRef<HTMLDivElement>(null)
   const searching = matches !== null
 
+  // Centres a topic's tab in the row, which scrolls sideways on phones, without moving the page
+  const centreTab = (id: string) => {
+    const row = tabs.current
+    const tab = row?.querySelector<HTMLElement>(`#tab-${id}`)
+    if (!row || !tab) return
+    const r = row.getBoundingClientRect()
+    const t = tab.getBoundingClientRect()
+    row.scrollLeft += t.left - r.left - (r.width - t.width) / 2
+  }
+
   // A link to /faq#<question> or /faq#<topic> opens that topic, and that question
   useEffect(() => {
     const open = () => {
@@ -36,6 +46,7 @@ export function FaqList({ categories, matches, query }: Props) {
       )
       if (!owner) return
       setTopic(owner.id)
+      centreTab(owner.id)
       const item = document.getElementById(id)
       if (item instanceof HTMLDetailsElement) item.open = true
       requestAnimationFrame(() =>
@@ -60,9 +71,8 @@ export function FaqList({ categories, matches, query }: Props) {
     e.preventDefault()
     const id = categories[(next + categories.length) % categories.length].id
     setTopic(id)
-    const tab = tabs.current?.querySelector<HTMLElement>(`#tab-${id}`)
-    tab?.focus()
-    tab?.scrollIntoView({ block: "nearest", inline: "center" })
+    tabs.current?.querySelector<HTMLElement>(`#tab-${id}`)?.focus()
+    centreTab(id)
   }
 
   return (
